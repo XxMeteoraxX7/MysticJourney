@@ -44,6 +44,4 @@ The site runs as plain static files from this repository’s Pages root. All loc
 
 ## Copyright
 
-Copyright 2026 StealthyPsycho (Vioi). All rights reserved in original contributions.
-
 [Copyright, third-party materials, and font licenses](COPYRIGHT.md)

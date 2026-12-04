@@ -9,4 +9,3 @@ The bundled typefaces are distributed under the SIL Open Font License, Version 1
 - DM Sans is credited to the DM Sans Project Authors. [DM Sans copyright and license](assets/fonts/dmsans-OFL.txt)
 - Spectral is credited to the Spectral Project Authors. [Spectral copyright and license](assets/fonts/spectral-OFL.txt)
 
-For future publications and original custom source files, carry forward this notice using each new work's first publication year and retain all existing credits and licenses.

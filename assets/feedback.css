@@ -1,0 +1,43 @@
+/* Copyright 2026 StealthyPsycho (Vioi). All rights reserved in original contributions. */
+.community-board { max-width: 1120px; margin: 0 auto; }
+.board-tabs { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; border-bottom: 1px solid var(--edge); }
+.board-tabs a { padding: .55rem 0; color: var(--mute); }
+.board-tabs a[aria-current] { color: var(--bright); border-bottom: 2px solid var(--bright); font-weight: 600; }
+.board-heading { margin: clamp(1.45rem, 4vw, 3rem) 0 clamp(1.4rem, 3vw, 2.2rem); }
+.board-heading h1 { margin: 0; color: var(--pale); font: 600 clamp(2.05rem, 4.2vw, 3.8rem)/1.07 var(--serif); letter-spacing: -.035em; }
+.board-heading p { margin: .65rem 0 0; color: var(--mute); }
+.board-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3.25rem); }
+.board-columns h2 { margin: 0 0 1rem; color: var(--pale); font: 600 clamp(1.5rem, 2.5vw, 2rem)/1.2 var(--serif); }
+.compose-panel { padding: clamp(1rem, 2.5vw, 1.8rem); background: var(--surface); border: 1px solid var(--edge); border-top: 2px solid #9a8050; border-radius: 6px; }
+.compose-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
+.compose-panel label { display: block; color: var(--pale); font-weight: 600; margin-top: .9rem; }
+.compose-panel label:first-child { margin-top: 0; }
+.compose-panel label span, .reply-fields summary span { color: var(--mute); font-size: .89rem; font-weight: 400; }
+.compose-panel input, .compose-panel textarea, .compose-panel select { display:block; width: 100%; margin-top: .3rem; padding: .6rem .75rem; font: inherit; color: var(--text); background: #10151d; border: 1px solid #555e6b; border-radius: 4px; }
+.compose-panel textarea { min-height: 6rem; resize: vertical; }
+.compose-panel input:focus-visible, .compose-panel textarea:focus-visible, .compose-panel select:focus-visible { outline-offset: 1px; }
+.community-board .field-hint, .public-note { margin: .35rem 0 0; color: var(--mute); font-size: .89rem; }
+.reply-fields { margin: 1rem 0; padding: .7rem 0; border-block: 1px solid var(--edge); }
+.reply-fields summary { color: var(--bright); font-weight: 600; cursor: pointer; }
+.reply-fields[open] { padding-bottom: 1rem; }
+.compose-panel .board-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.board-primary, .board-secondary { min-height: 42px; padding: .52rem .9rem; border-radius: 4px; font: inherit; font-weight: 600; cursor: pointer; }
+.board-primary { margin-top: .95rem; color: #241d13; background: #edcb8b; border: 1px solid #f5d696; }
+.board-secondary { margin-top: .5rem; background: #242a35; border: 1px solid #5a6068; color: var(--bright); }
+.board-primary:hover, .board-secondary:hover { filter: brightness(1.1); }
+.compose-fields:disabled .board-primary, .board-secondary:disabled { opacity: .65; cursor: default; }
+.board-status { margin: .75rem 0 0; color: var(--pale); overflow-wrap: anywhere; }
+.board-status:empty { margin: 0; }
+.comments-panel { padding-top: .5rem; min-width: 0; }
+.comments-panel ol { margin: 0; padding: 0; list-style: none; }
+.comments-panel li { border-top: 1px solid var(--edge); padding: 1rem 0; }
+.comments-panel li header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .65rem; }
+.comment-author { font-weight: 600; color: var(--pale); overflow-wrap: anywhere; }
+.comments-panel li span { font-size: .86rem; color: var(--bright); }
+.comments-panel time { font-size: .86rem; color: var(--mute); margin-left: auto; }
+.comments-panel li p { margin: .35rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.board-jump { display: none; }
+@media(max-width:760px) {
+  .board-columns { grid-template-columns: 1fr; }
+  .board-jump { display: inline-block; margin-top: .45rem; padding: .45rem 0; background: none; border: 0; color: var(--bright); text-decoration: underline; text-underline-offset: .18em; }
+}

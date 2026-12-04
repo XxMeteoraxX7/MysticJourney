@@ -2,7 +2,7 @@
 const el = id => document.getElementById(id);
 const view = el('route-view'), home = el('home'), input = el('global-search'), pop = el('search-pop');
 const navButtons = [el('mobile-nav'),el('all-sections')];
-let spoils = false, renderVersion = 0, searchVersion = 0, atlasCleanup = null, ui, records;
+let spoils = false, renderVersion = 0, searchVersion = 0, routeCleanup = null, ui, records;
 try { spoils = localStorage.getItem('mj.guide.spoilers') === 'yes'; } catch {}
 const resources = new Map();
 function cached(key, get) {
@@ -55,7 +55,8 @@ document.addEventListener('pointerdown',e=>{
 function setSpoilers(value){
   spoils=!!value;el('spoilers').setAttribute('aria-checked',String(spoils));
   try{localStorage.setItem('mj.guide.spoilers',spoils?'yes':'no');}catch{}
-  closeSearch(); void render(true);
+  closeSearch();
+  if (lastSection!=='reviews' && lastSection!=='feedback') void render(true);
 }
 el('spoilers').setAttribute('aria-checked',String(spoils));
 el('spoilers').addEventListener('click',()=>setSpoilers(!spoils));
@@ -104,7 +105,7 @@ document.addEventListener('keydown',e=>{
 });
 el('chapter-menu').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();el('main-content').focus();el('main-content').scrollIntoView();});
-const titles={home:'Home',atlas:'World Atlas',callings:'Callings',disciplines:'Disciplines',spellbook:'Spellbook',equipment:'Equipment',recipes:'Workshop recipes',people:'People & services',cities:'Cities & shops',dungeons:'Dungeons',quests:'Quest journal',bestiary:'Bestiary',merits:'Merits & trophies',seasons:'Seasons',controls:'Controls',lore:'World lore',compare:'Comparison',search:'Search',record:'Record'};
+const titles={home:'Home',atlas:'World Atlas',callings:'Callings',disciplines:'Disciplines',spellbook:'Spellbook',equipment:'Equipment',recipes:'Workshop recipes',people:'People & services',cities:'Cities & shops',dungeons:'Dungeons',quests:'Quest journal',bestiary:'Bestiary',merits:'Merits & trophies',seasons:'Seasons',controls:'Controls',lore:'World lore',compare:'Comparison',search:'Search',record:'Record',reviews:'Player reviews',feedback:'Change requests & bug reports'};
 const kindSection={ability:'spellbook',calling:'callings',city:'cities',dungeon:'dungeons',quest:'quests',item:'equipment',recipe:'recipes',species:'bestiary',merit:'merits',season:'seasons',npc:'people',command:'controls',discipline:'disciplines',lore:'lore'};
 let lastSection='',lastHash='';
 async function render(force=false){
@@ -112,21 +113,27 @@ async function render(force=false){
   if (section==='atlas' && /^(city|dungeon|npc)\./.test(parts[1]||'')) { location.replace('#record/'+parts[1]); return; }
   if(!force && lastHash===hash)return;lastHash=hash;
   const previous=lastSection; lastSection=section; closeMenu(); closeSearch();
-  if(atlasCleanup){atlasCleanup();atlasCleanup=null;}
-  if(ui && (section==='home'||section==='atlas'))ui.destroy();
+  if(routeCleanup){routeCleanup();routeCleanup=null;}
+  const community=section==='reviews'||section==='feedback';
+  if(ui && (section==='home'||section==='atlas'||community))ui.destroy();
   const isHome=section==='home';home.hidden=!isHome;view.hidden=isHome;
   function mark(name,title){
     document.title=(name==='home'?'':(title||titles[name]||'Guide')+' · ')+'Mystic Journey · Player’s Guide';
-    for(const a of document.querySelectorAll('[data-nav]')){if (a.dataset.nav===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
+    for(const a of document.querySelectorAll('[data-nav],[data-community-nav]')){if (a.dataset.nav===name || (community && a.hasAttribute('data-community-nav')))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   }
   mark(section);
   if(!force && previous!==section)window.scrollTo(0,0);
   if(isHome){replace(view);return;}
-  if(!view.firstChild || section==='atlas'||previous==='atlas'){const p=newNode('p','Loading…');p.className='loading';replace(view,p);}
+  if(!view.firstChild || community || previous==='reviews' || previous==='feedback' || section==='atlas'||previous==='atlas'){const p=newNode('p','Loading…');p.className='loading';replace(view,p);}
   try{
+    if(community){
+      const [module] = await Promise.all([import('./feedback.js'),style('assets/feedback.css')]);
+      if(pass!==renderVersion)return;
+      replace(view);routeCleanup=module.mountFeedback(view,section);return;
+    }
     if(section==='atlas'){
       const [module,pins]=await Promise.all([import('./atlas.js'),json('data/pins.json'),style('assets/atlas.css')]);
-      if(pass!==renderVersion)return;replace(view);atlasCleanup=module.mountAtlas(view,{route:hash,pins:pins.pins,records,showSpoilers:spoils,navigate:href=>{location.hash=href;}});return;
+      if(pass!==renderVersion)return;replace(view);routeCleanup=module.mountAtlas(view,{route:hash,pins:pins.pins,records,showSpoilers:spoils,navigate:href=>{location.hash=href;}});return;
     }
     const browser=await getUI();if(pass!==renderVersion)return;
     browser.render(view,hash);

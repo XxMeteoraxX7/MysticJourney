@@ -37,3 +37,6 @@ main:focus{outline:none}.landing{padding-top:clamp(18px,2.1vw,34px);padding-bott
 .copyright-note{display:block;color:var(--mute);font-size:.8rem;line-height:1.5}
 .copyright-note a{white-space:nowrap;text-decoration:underline;text-underline-offset:.15em}
 .cat-dialog .copyright-note{margin-top:1.5rem}
+
+@media(min-width:701px){.community-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:701px) and (max-width:980px){.primary-nav{gap:clamp(12px,1.9vw,18px)}}

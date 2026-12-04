@@ -36,6 +36,12 @@ Each chart is **8000 × 8000** at 32 pixels per map tile. Each layer has a **100
 
 The site runs as plain static files from this repository’s Pages root. All local URLs are relative to that root. To preview the published tree on a computer with Python, run `python -m http.server 8000` in this directory and open `http://localhost:8000/`. Game hosting, authoring sources, private saves, and build tools stay outside this repository.
 
+## Player feedback
+
+[Player reviews](https://xxmeteoraxx7.github.io/MysticJourney/#reviews) and [change requests and bug reports](https://xxmeteoraxx7.github.io/MysticJourney/#feedback) are open to guests. Visitors can leave the name blank to post as Anonymous. The guide publishes the display name and comment. Optional email addresses and Discord handles are private reply details.
+
+[Managing feedback, moderation and the GitHub archive](.github/PLAYER_FEEDBACK.md)
+
 ## Copyright
 
 Copyright 2026 StealthyPsycho (Vioi). All rights reserved in original contributions.

@@ -1,0 +1,29 @@
+name: Archive public player feedback
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/feedback-archive.yml'
+      - '.github/scripts/archive_feedback.py'
+      - 'assets/feedback-service.js'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: player-feedback-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the guide
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: Sync public comments to the player-feedback branch
+        run: python3 .github/scripts/archive_feedback.py

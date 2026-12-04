@@ -1,3 +1,4 @@
+/* Copyright 2026 StealthyPsycho (Vioi). All rights reserved in original contributions. */
 /* Native PNG frames share small transfer packs. Only requested, visible previews are decoded. */
 (() => {
   'use strict';

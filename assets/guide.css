@@ -1,3 +1,4 @@
+/* Copyright 2026 StealthyPsycho (Vioi). All rights reserved in original contributions. */
 @font-face{font-family:DMSans;src:url(fonts/dmsans-normal-400.ttf) format("truetype");font-display:swap;font-weight:400}
 @font-face{font-family:DMSans;src:url(fonts/dmsans-normal-600.ttf) format("truetype");font-display:swap;font-weight:600 800}
 @font-face{font-family:Spectral;src:url(fonts/spectral-normal-600.ttf) format("truetype");font-display:swap;font-weight:500 800}
@@ -31,3 +32,8 @@ main:focus{outline:none}.landing{padding-top:clamp(18px,2.1vw,34px);padding-bott
 .release-links a{font-weight:600;color:var(--bright)}
 .release-links span{display:block;margin-top:4px;color:var(--mute);font-size:.9rem}
 .community-links small{overflow-wrap:anywhere}
+
+.rights-foot{padding-bottom:18px}
+.copyright-note{display:block;color:var(--mute);font-size:.8rem;line-height:1.5}
+.copyright-note a{white-space:nowrap;text-decoration:underline;text-underline-offset:.15em}
+.cat-dialog .copyright-note{margin-top:1.5rem}

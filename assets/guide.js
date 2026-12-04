@@ -1,3 +1,4 @@
+/* Copyright 2026 StealthyPsycho (Vioi). All rights reserved in original contributions. */
 const el = id => document.getElementById(id);
 const view = el('route-view'), home = el('home'), input = el('global-search'), pop = el('search-pop');
 const navButtons = [el('mobile-nav'),el('all-sections')];

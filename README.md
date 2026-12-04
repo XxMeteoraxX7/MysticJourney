@@ -35,3 +35,9 @@ Each chart is **8000 × 8000** at 32 pixels per map tile. Each layer has a **100
 [Download the individual native sprite previews](assets/sprites/native-previews.zip). The archive includes a guide-ID index for finding a specific character, creature, or piece of gear.
 
 The site runs as plain static files from this repository’s Pages root. All local URLs are relative to that root. To preview the published tree on a computer with Python, run `python -m http.server 8000` in this directory and open `http://localhost:8000/`. Game hosting, authoring sources, private saves, and build tools stay outside this repository.
+
+## Copyright
+
+Copyright 2026 StealthyPsycho (Vioi). All rights reserved in original contributions.
+
+[Copyright, third-party materials, and font licenses](COPYRIGHT.md)

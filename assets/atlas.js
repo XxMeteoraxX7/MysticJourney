@@ -1,3 +1,4 @@
+/* Copyright 2026 StealthyPsycho (Vioi). All rights reserved in original contributions. */
 // Coordinates in the Atlas are 1-based and north-positive. The tile pyramid is north-up.
 const MAP_GROUPS = {
   cities: ['Cities & waystones', '◆'],

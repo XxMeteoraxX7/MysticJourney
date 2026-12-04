@@ -1,3 +1,4 @@
+/* Copyright 2026 StealthyPsycho (Vioi). All rights reserved in original contributions. */
 // Public guide records are rendered as text. Source data never becomes markup.
 const SECTIONS = [
   ['callings', 'Callings', 'calling', 'Meet the seven callings. Compare their starting stats, paths and party roles.'],
@@ -504,7 +505,10 @@ export function createGuideUI({records=[],pins=[],spriteFor=()=>'',emblemFor=()=
       }
       body.append(locations);
     }
-    body.append(...relatedGroups(r));d.append(heading,body);container.append(d);dialog=d;
+    body.append(...relatedGroups(r));
+    const rights = document.querySelector('footer .copyright-note');
+    if (rights) body.append(rights.cloneNode(true));
+    d.append(heading,body);container.append(d);dialog=d;
     function leave(){location.hash=(returnTo||'#'+chapterOf.get(r.kind).id).slice(1);}
     d.addEventListener('cancel',evt=>{evt.preventDefault();leave();});
     d.addEventListener('click',evt=>{if(evt.target!==d)return;const rect=d.getBoundingClientRect();if(evt.clientX<rect.left||evt.clientX>rect.right||evt.clientY<rect.top||evt.clientY>rect.bottom)leave();});

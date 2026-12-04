@@ -4,7 +4,7 @@ import { FEEDBACK_ORIGIN } from './feedback-service.js';
 const boards = {
   reviews: {
     title: 'Player reviews',
-    intro: 'Tell other players about your time in Mystic Journey.',
+    intro: 'Tell other players about your time in Meridianscar Online.',
     formTitle: 'Write a review',
     prompt: 'What stood out on your journey?',
     button: 'Post review',

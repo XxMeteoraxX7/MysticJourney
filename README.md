@@ -1,8 +1,8 @@
-# Mystic Journey Player’s Guide
+# Meridianscar Online Player’s Guide
 
 [Open the guide](https://xxmeteoraxx7.github.io/MysticJourney/) · [Play on BYOND](https://www.byond.com/games/StealthyPsycho/MysticJourney) · [Community Discord](https://discord.gg/rsh4f2ZaR) · [Message StealthyPsycho](https://discord.com/users/899316115577114644) · [BYOND forums](https://www.byond.com/forum/StealthyPsycho/MysticJourney)
 
-This is the public companion to **Mystic Journey v509.3.0 / Build 561**. The live host is `StealthyPsycho.MysticJourney` on port **52120**. Choose among seven callings, plan 13 disciplines, find sources for equipment and workshop recipes, and explore ten map layers. The level-300 Meridian Watch leads into progression through level 500. The Halloween and Frostbell Watch chapters describe the independently enabled events.
+Meridianscar Online is the new name for Mystic Journey. This guide documents **v509.3.0 / Build 561**. The live host is `StealthyPsycho.MysticJourney` on port **52120**. Choose among seven callings, plan 13 disciplines, find sources for equipment and workshop recipes, and explore ten map layers. The level-300 Meridian Watch leads into progression through level 500. The Halloween and Frostbell Watch chapters describe the independently enabled events.
 
 ## Build 561 field notes
 
@@ -25,7 +25,7 @@ The catalog contains all **4,552 public Build 561 records** plus **14 guide arti
 
 | Directory | Contents |
 | --- | --- |
-| `assets/` | Application, typefaces and licenses, official Hub illustration, title-folio artwork, regional scenery, and native pixel-art previews |
+| `assets/` | Application, typefaces and licenses, Meridianscar Online branding, title-folio artwork, regional scenery, and native pixel-art previews |
 | `assets/sprites/` | Individual frequently used previews, small lossless PNG packs, artwork index, and a ZIP of individual PNG frames |
 | `data/` | Search index, approved public catalog, acquisition relationships, and Atlas pins |
 | `maps/` | Ten full-resolution charts, overview images, zoom manifest, and content-addressed PNG tile packs |
@@ -42,6 +42,6 @@ The site runs as plain static files from this repository’s Pages root. All loc
 
 [Managing feedback, moderation and the GitHub archive](.github/PLAYER_FEEDBACK.md)
 
-## Copyright
+## Credits and licenses
 
-[Copyright, third-party materials, and font licenses](COPYRIGHT.md)
+[Historical credits, third-party materials, and font licenses](Credits_Licenses.md)

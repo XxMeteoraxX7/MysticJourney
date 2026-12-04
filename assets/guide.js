@@ -1,5 +1,6 @@
 /* Copyright 2026 StealthyPsycho (Vioi). All rights reserved in original contributions. */
 const el = id => document.getElementById(id);
+const guideTitle = document.title;
 const view = el('route-view'), home = el('home'), input = el('global-search'), pop = el('search-pop');
 const navButtons = [el('mobile-nav'),el('all-sections')];
 let spoils = false, renderVersion = 0, searchVersion = 0, routeCleanup = null, ui, records;
@@ -118,7 +119,7 @@ async function render(force=false){
   if(ui && (section==='home'||section==='atlas'||community))ui.destroy();
   const isHome=section==='home';home.hidden=!isHome;view.hidden=isHome;
   function mark(name,title){
-    document.title=(name==='home'?'':(title||titles[name]||'Guide')+' · ')+'Mystic Journey · Player’s Guide';
+    document.title = name === 'home' ? guideTitle : (title || titles[name] || 'Guide') + ' · ' + guideTitle;
     for(const a of document.querySelectorAll('[data-nav],[data-community-nav]')){if (a.dataset.nav===name || (community && a.hasAttribute('data-community-nav')))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   }
   mark(section);
@@ -127,7 +128,7 @@ async function render(force=false){
   if(!view.firstChild || community || previous==='reviews' || previous==='feedback' || section==='atlas'||previous==='atlas'){const p=newNode('p','Loading…');p.className='loading';replace(view,p);}
   try{
     if(community){
-      const [module] = await Promise.all([import('./feedback.js'),style('assets/feedback.css')]);
+      const [module] = await Promise.all([import('./feedback.js?v=meridianscar'),style('assets/feedback.css')]);
       if(pass!==renderVersion)return;
       replace(view);routeCleanup=module.mountFeedback(view,section);return;
     }

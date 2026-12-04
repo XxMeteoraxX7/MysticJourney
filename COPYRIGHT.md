@@ -1,9 +1,5 @@
 # Copyright
 
-Copyright 2026 StealthyPsycho (Vioi). All rights reserved in original contributions.
-
-This notice covers original copyrightable contributions owned by StealthyPsycho (Vioi), including original guide text, artwork, and code.
-
 Legacy Mystic Journey content and third-party material belong to their respective rights holders. Their existing attributions and license terms continue to apply.
 
 The historical BYOND listing credits Gunbuddy13 with the original Mystic Journey and Johan411 and team with the remake. [Historical BYOND listing](https://www.byond.com/games/Inuyashaisbest/MysticJourney)

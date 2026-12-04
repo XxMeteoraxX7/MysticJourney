@@ -2,7 +2,7 @@
 
 [Open the guide](https://xxmeteoraxx7.github.io/MysticJourney/) · [Play on BYOND](https://www.byond.com/games/StealthyPsycho/MysticJourney) · [Community Discord](https://discord.gg/rsh4f2ZaR) · [Message StealthyPsycho](https://discord.com/users/899316115577114644) · [BYOND forums](https://www.byond.com/forum/StealthyPsycho/MysticJourney)
 
-Meridianscar Online is the new name for Mystic Journey. This guide documents **v509.3.0 / Build 561**. The live host is `StealthyPsycho.MysticJourney` on port **52120**. Choose among seven callings, plan 13 disciplines, find sources for equipment and workshop recipes, and explore ten map layers. The level-300 Meridian Watch leads into progression through level 500. The Halloween and Frostbell Watch chapters describe the independently enabled events.
+Meridianscar Online is the new name for this Mystic Journey spinoff. This guide documents **v509.3.0 / Build 561**. The live host is `StealthyPsycho.MysticJourney` on port **52120**. Choose among seven callings, plan 13 disciplines, find sources for equipment and workshop recipes, and explore ten map layers. The level-300 Meridian Watch leads into progression through level 500. The Halloween and Frostbell Watch chapters describe the independently enabled events.
 
 ## Build 561 field notes
 

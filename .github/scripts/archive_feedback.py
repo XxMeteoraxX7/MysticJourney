@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import time
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from uuid import UUID
@@ -93,9 +95,26 @@ def fetch_page(origin, cursor):
     params = {"limit": str(PAGE_SIZE)}
     if cursor is not None:
         params["after"] = cursor
-    request = Request(origin + "/v1/export?" + urlencode(params),
-                      headers={"Accept": "application/json", "Cache-Control": "no-cache"})
-    with urlopen(request, timeout=20) as response:
+    request = Request(origin + "/v1/export?" + urlencode(params), headers={
+        "Accept": "application/json", "Cache-Control": "no-cache",
+        "User-Agent": "MysticJourney-Player-Feedback/1.0",
+    })
+    for attempt in range(3):
+        try:
+            response = urlopen(request, timeout=20)
+            break
+        except HTTPError as error:
+            with error:
+                if attempt == 2 or error.code not in (429, 500, 502, 503, 504, 520, 521, 522, 523, 524):
+                    raise
+                retry_after = error.headers.get("Retry-After")
+                delay = 2 ** (attempt + 1)
+                if retry_after is not None:
+                    if not re.fullmatch(r"[0-9]{1,2}", retry_after) or int(retry_after) > 30:
+                        raise
+                    delay = max(delay, int(retry_after))
+            time.sleep(delay)
+    with response:
         if response.headers.get_content_type() != "application/json":
             raise ValueError("Unexpected export response")
         raw = response.read(4_000_001)

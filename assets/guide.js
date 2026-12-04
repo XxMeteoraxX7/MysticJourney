@@ -29,7 +29,7 @@ function getUI() {
   return cached('guide:ui',async () => {
     const [module,data,pins,icons] = await Promise.all([catalogModule(),json('data/catalog.json'),json('data/pins.json'),json('assets/sprites/index.json'),style('assets/catalog-ui.css')]);
     records=data.records;
-    ui=module.createGuideUI({records,pins:pins.pins,spriteFor:r=>icons.records[r.id] || '',emblemFor:r=>icons.emblems[r.id] || '',showSpoilers:()=>spoils,setSpoilers});
+    ui=module.createGuideUI({records,pins:pins.pins,spriteFor:r=>icons.records[r.id] || icons.records[r.product] || '',emblemFor:r=>icons.emblems[r.id] || '',showSpoilers:()=>spoils,setSpoilers});
     return ui;
   });
 }

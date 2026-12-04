@@ -137,3 +137,8 @@
   .cat-compare-table th,.cat-compare-table td {padding:.5rem .28rem;}
   .cat-compare-table th:first-child {width:21%;}
 }
+
+.cat-service-link {margin:-.4rem 0 1rem;}
+.cat-field-figure {margin:1.2rem 0; padding:0 0 .7rem; background:var(--cat-deep); border:1px solid var(--cat-edge); border-radius:.4rem; overflow:hidden;}
+.cat-field-figure img {display:block; margin:auto; max-width:100%; height:auto; image-rendering:pixelated;}
+.cat-field-figure figcaption {padding:.65rem .85rem 0; color:var(--cat-dim); font-size:.88rem;}

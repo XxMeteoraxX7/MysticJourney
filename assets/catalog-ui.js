@@ -19,6 +19,34 @@ export const CHAPTERS = SECTIONS.map(([id, title, kind, description]) => ({id, t
 const byChapter = new Map(CHAPTERS.map(c => [c.id, c]));
 const chapterOf = new Map(CHAPTERS.map(c => [c.kinds[0], c]));
 const ALIASES = {items:'equipment', gear:'equipment', spells:'spellbook', skills:'disciplines', workshop:'recipes', workshops:'recipes', crafting:'recipes', npcs:'people', places:'cities', monsters:'bestiary', seasons:'seasons', seasonal:'seasons', events:'seasons', trophies:'merits', commands:'controls'};
+// Release illustrations are requested only by the records that display them.
+const FIELD_ART = {
+  ranger: ['ranger-kit', 600, 240, 'The Ranger’s starting gear includes a shortbow, Fletched Arrows, a coat and a quiver.'],
+  workshop: ['anvil-workshop', 600, 240, 'The Grand Smelter and workshop anvil in Nilessi.'],
+  repair: ['repair-preview', 450, 368, 'Repair All lists each piece, its cost and whether you can afford it. This example has enough Iron Ore for two of the three repairs.'],
+  actions: ['actions-preview', 436, 405, 'In Character → Actions → Movement & Travel, click a command to open the Atlas, toggle your torch or use the Sensing Stone.'],
+  encounters: ['frostbell-habitats', 600, 240, 'From left to right, a Tree Hopper, Frostbell Hare and Hollyback Boar.'],
+  outfit: ['winter-outfit', 600, 240, 'The Christmas Hat, Santa Suit and Winter Mantle appear above the Frostbell Band, Christmas Boots and Candy Cane Battle Staff.']
+};
+const RECORD_ART = {
+  'calling.ranger': ['ranger'],
+  'item.ranger.arrow.fletched': ['ranger'],
+  'guide.field.craft': ['workshop'],
+  'interface.menu.craft': ['workshop'],
+  'guide.field.repair': ['repair'],
+  'interface.menu.character': ['actions']
+};
+function fieldFigure([file, width, height, caption]) {
+  const figure = node('figure', 'cat-field-figure');
+  const img = document.createElement('img');
+  img.width = width;
+  img.height = height;
+  img.loading = 'lazy';
+  img.alt = '';
+  img.src = 'assets/art/build561/' + file + '.png';
+  figure.append(img, node('figcaption', '', caption));
+  return figure;
+}
 const CALLINGS = ['Barbarian','Ranger','Bard','Cleric','War Priest','Elementalist','Necromancer'];
 const SLOTS = ['Armor','Helmets','Shields','Boots','Capes','Rings','Weapons','Ammo / Quivers','Gathering Tools','Consumables','Materials','Quest','Trophy'];
 const compareItem = r => r?.kind==='item' && SLOTS.slice(0,9).includes(r.category);
@@ -245,6 +273,11 @@ export function createGuideUI({records=[],pins=[],spriteFor=()=>'',emblemFor=()=
     const compareType=c.id==='equipment'?'equipment':c.id==='callings'?'callings':'';
     const compare=compareType?[anchor('Compare '+(c.id==='callings'?'callings':'equipment'),'#compare?type='+compareType,'cat-outline-link')]:[];
     view.append(pageHeader(c.title,c.description,compare));
+    if(c.id==='recipes'||c.id==='equipment') {
+      const service=node('p','cat-service-link');
+      service.append(anchor('Repair All at a workshop anvil','#record/guide.field.repair','cat-text-link'));
+      view.append(service);
+    }
     const controls=node('div','cat-filters');
     const searchWrap=node('label','cat-search-wrap'), search=node('input','cat-search-input');
     search.type='search';search.setAttribute('aria-label','Search '+c.title);search.placeholder='Search '+c.title.toLowerCase()+'…';search.value=params.get('q')||'';
@@ -458,6 +491,9 @@ export function createGuideUI({records=[],pins=[],spriteFor=()=>'',emblemFor=()=
       actions.append(anchor('Compare '+(t==='callings'?'callings':'equipment'),'#compare?type='+t+'&left='+encodeURIComponent(r.id),'cat-outline-link'));
     }
     if (actions.childNodes.length)body.append(actions);
+    let illustrations = RECORD_ART[r.id] || [];
+    if (r.id === 'season.christmas' && show()) illustrations = ['encounters', 'outfit'];
+    for (const key of illustrations) body.append(fieldFigure(FIELD_ART[key]));
     const facts=recordFields(r);if(facts.childNodes.length)body.append(facts);
     if(allPoints.length>1 || (allPoints.length && ['npc','quest','dungeon','city'].includes(r.kind))) {
       const locations=node('section','cat-related-section'), links=node('div','cat-related-list');

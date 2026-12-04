@@ -25,3 +25,9 @@ main:focus{outline:none}.landing{padding-top:clamp(18px,2.1vw,34px);padding-bott
 @media(max-width:440px){.calling-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero h1{letter-spacing:-.04em}.intro{max-width:300px}.section-title h2{font-size:1.62rem}.portrait{width:66px;height:50px}.portrait img{width:52px;height:52px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media(max-width:700px){.hero-art img{object-position:94% 25%}.section-title .text-link{flex:none}.section-title p{max-width:29em}}
+
+.release-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px 24px;list-style:none;margin:0;padding:0}
+.release-links li{border-top:1px solid var(--edge);padding-top:12px}
+.release-links a{font-weight:600;color:var(--bright)}
+.release-links span{display:block;margin-top:4px;color:var(--mute);font-size:.9rem}
+.community-links small{overflow-wrap:anywhere}

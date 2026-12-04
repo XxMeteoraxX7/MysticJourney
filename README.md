@@ -2,7 +2,7 @@
 
 Searchable public reference for **Mystic Journey**, a classic 2D multiplayer fantasy RPG hosted on BYOND.
 
-- **Live Player’s Guide:** https://YOUR-USERNAME.github.io/YOUR-REPO/
+- **Live Player’s Guide:** [Open the Player’s Guide](https://xxmeteoraxx7.github.io/MysticJourney/)
 - **Play on BYOND:** [Mystic Journey on BYOND Hub](https://www.byond.com/games/StealthyPsycho/MysticJourney)
 
 ## What’s Inside

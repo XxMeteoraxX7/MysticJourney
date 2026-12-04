@@ -1,4 +1,4 @@
-# Copyright
+# Credits and Licenses
 
 Legacy Mystic Journey content and third-party material belong to their respective rights holders. Their existing attributions and license terms continue to apply.
 

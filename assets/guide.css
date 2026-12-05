@@ -53,3 +53,41 @@ main:focus{outline:none}.landing{padding-top:clamp(18px,2.1vw,34px);padding-bott
   .search-box{grid-column:1}
   .spoiler-switch{grid-column:2;grid-row:2}
 }
+
+.christmas-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: clamp(16px, 2.6vw, 36px);
+  padding: clamp(16px, 2.6vw, 36px);
+  border: 1px solid #79633e;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at left top, #25372f 0%, transparent 75%), var(--surface);
+}
+
+.christmas-copy h2 {
+  margin: 0;
+  color: var(--pale);
+  font: 600 clamp(1.6rem, 2.45vw, 2.6rem)/1.15 var(--serif);
+  letter-spacing: -.03em;
+}
+
+.christmas-copy p {
+  max-width: 39ch;
+  margin: .7rem 0 1.1rem;
+}
+
+.christmas-feature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #79633e;
+  border-radius: 5px;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 700px) {
+  .christmas-feature {
+    grid-template-columns: 1fr;
+  }
+}

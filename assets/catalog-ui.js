@@ -26,6 +26,7 @@ const FIELD_ART = {
   workshop: ['anvil-workshop', 600, 240, 'The Grand Smelter and workshop anvil in Nilessi.'],
   repair: ['repair-preview', 450, 368, 'Repair All lists each piece, its cost and whether you can afford it. This example has enough Iron Ore for two of the three repairs.'],
   actions: ['actions-preview', 436, 405, 'In Character → Actions → Movement & Travel, click a command to open the Atlas, toggle your torch or use the Sensing Stone.'],
+  frostbellScreenshot: ['frostbell-watch-screenshot', 1176, 561, 'Frostbell Watch in Loriel. The Frostbell Hare, Hollyback Boar and Old Twelve Bells stand beside the six-piece Christmas set.'],
   encounters: ['frostbell-habitats', 600, 240, 'From left to right, a Tree Hopper, Frostbell Hare and Hollyback Boar.'],
   outfit: ['winter-outfit', 600, 240, 'The Christmas Hat, Santa Suit and Winter Mantle appear above the Frostbell Band, Christmas Boots and Candy Cane Battle Staff.']
 };
@@ -493,7 +494,10 @@ export function createGuideUI({records=[],pins=[],spriteFor=()=>'',emblemFor=()=
     }
     if (actions.childNodes.length)body.append(actions);
     let illustrations = RECORD_ART[r.id] || [];
-    if (r.id === 'season.christmas' && show()) illustrations = ['encounters', 'outfit'];
+    if (r.id === 'season.christmas') {
+      if (show()) illustrations = ['frostbellScreenshot', 'encounters', 'outfit'];
+      else if (setSpoilers) body.append(button('Show spoilers and event images', 'cat-soft-button', () => setSpoilers(true)));
+    }
     for (const key of illustrations) body.append(fieldFigure(FIELD_ART[key]));
     const facts=recordFields(r);if(facts.childNodes.length)body.append(facts);
     if(allPoints.length>1 || (allPoints.length && ['npc','quest','dungeon','city'].includes(r.kind))) {

@@ -26,7 +26,7 @@ function style(path) {
     link.onerror=() => {link.remove();reject(new Error('Styles unavailable'));}; document.head.append(link);
   }));
 }
-function catalogModule() { return cached('guide:module',()=>import('./catalog-ui.js')); }
+function catalogModule() { return cached('guide:module',()=>import('./catalog-ui.js?v=frostbell-watch-screenshot')); }
 function getUI() {
   return cached('guide:ui',async () => {
     const [module,data,pins,icons] = await Promise.all([catalogModule(),json('data/catalog.json'),json('data/pins.json'),json('assets/sprites/index.json'),style('assets/catalog-ui.css')]);

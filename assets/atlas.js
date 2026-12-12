@@ -1,11 +1,15 @@
 /* Copyright 2026 StealthyPsycho (Vioi). All rights reserved in original contributions. */
 // Coordinates in the Atlas are 1-based and north-positive. The tile pyramid is north-up.
 const MAP_GROUPS = {
+  bosses: ['Bosses', '♛'],
+  boards: ['Rumor Boards', '▤'],
+  scouts: ['Field Scouts', '⚑'],
+  expanses: ['Survey sites', '✦'],
   cities: ['Cities & waystones', '◆'],
   dungeons: ['Dungeons', '▲'],
   people: ['NPCs, traders & trainers', '●'],
   workshops: ['Workshops', '✚'],
-  quests: ['Quest givers', '!'],
+  quests: ['Quests & landmarks', '!'],
   fish: ['Fishing waters', '≈'],
   routes: ['Crossings & refuges', '↔'],
   gathering: ['Gathering patches', '✧']
@@ -60,6 +64,50 @@ async function json(url) {
 function tileSource(manifest) {
   const cache = new Map(), pending = new Map(), queue = [];
   let running = 0, stopped = false;
+  // Keep small requests while allowing static hosts that only return complete files.
+  const probes = new Map(), complete = new Map(), ranged = new Set();
+  async function readPack(entry) {
+    const part = manifest.packRanges?.[entry.index];
+    const [file, start, length] = part || [entry.index, 0, 0];
+    const url = manifest.packs[file];
+    const signal = entry.abort.signal;
+    if (!part) {
+      const res = await fetch(url, {signal});
+      if (!res.ok) throw new Error('Map unavailable');
+      return res.blob();
+    }
+    if (probes.has(file)) await probes.get(file);
+    if (stopped) return null;
+    const end = start + length;
+    const slice = blob => {
+      if (end > blob.size) throw new Error('Short map download');
+      // Detach small cache entries from the large backing file.
+      return blob.slice(start,end).arrayBuffer().then(bytes => new Blob([bytes]));
+    };
+    if (complete.has(file)) return slice(complete.get(file));
+    const read = async () => {
+      const res = await fetch(url, {signal, headers:{Range:'bytes='+start+'-'+(end-1)}});
+      if (res.status === 206) {
+        const range = res.headers.get('Content-Range') || '';
+        if (!range.startsWith('bytes '+start+'-'+(end-1)+'/')) throw new Error('Map range mismatch');
+        const blob = await res.blob();
+        if (blob.size !== length) throw new Error('Incomplete map tile');
+        ranged.add(file);
+        return blob;
+      }
+      if (res.status !== 200) throw new Error('Map unavailable');
+      const blob = await res.blob();
+      if (blob.size > length && !stopped) {
+        complete.set(file,blob);
+        if (complete.size > 3) complete.delete(complete.keys().next().value);
+      }
+      return slice(blob);
+    };
+    if (ranged.has(file)) return read();
+    const test = read();
+    probes.set(file,test);
+    try { return await test; } finally { probes.delete(file); }
+  }
   function pump() {
     while (!stopped && running < 5 && queue.length) {
       const entry = queue.shift();
@@ -68,10 +116,7 @@ function tileSource(manifest) {
       }
       running++;
       entry.abort = new AbortController();
-      fetch(manifest.packs[entry.index], {signal:entry.abort.signal}).then(response => {
-        if (!response.ok) throw new Error('Atlas tile pack could not be loaded');
-        return response.blob();
-      }).then(blob => {
+      readPack(entry).then(blob => {
         if (!stopped) {
           cache.set(entry.index, blob);
           if (cache.size > 16) cache.delete(cache.keys().next().value);
@@ -98,7 +143,7 @@ function tileSource(manifest) {
       return blob && needed() && !stopped ? URL.createObjectURL(blob.slice(start,start+length,'image/png')) : null;
     },
     close() {
-      stopped=true;cache.clear();
+      stopped=true;cache.clear();complete.clear();ranged.clear();probes.clear();
       for (const entry of pending.values()) {
         if (entry.abort) entry.abort.abort(); else entry.resolve(null);
       }
@@ -164,7 +209,7 @@ function startAtlas(el, manifest, inputPins, options) {
 
   const header = element('div', 'ma-heading');
   const intro = element('div');
-  intro.append(element('h1', '', 'World Atlas'), element('p', '', 'Explore the roads, settlements, and waters of all ten map layers.'));
+  intro.append(element('h1', '', 'World Atlas'), element('p', '', 'Choose a layer, drag to explore and zoom in for a closer look. Select a pin to share the spot.'));
   const pickerLabel = element('label', 'ma-layer', 'Map layer');
   const picker = element('select', 'ma-control');
   picker.setAttribute('aria-label', 'Map layer');
@@ -233,6 +278,18 @@ function startAtlas(el, manifest, inputPins, options) {
   const index = element('div', 'ma-index');
   const more = button('Show more places', 'ma-more');
   sidebar.append(groups, searchLabel, count, index, more);
+  const find=element('a','ma-detail-link','Passes and tunnels →');find.href='#roads';intro.append(find);
+  const reveal=button('Show hidden discoveries','ma-linkbutton');
+  reveal.onclick=()=>options.reveal();if(!options.showSpoilers)intro.append(reveal);
+  const clean=button('Hide all pins','ma-linkbutton');
+  clean.addEventListener('click',()=>{
+    const off=allowedGroups.size>0;
+    for(const [k,chip] of [...chips.querySelectorAll('.ma-chip')].map(n=>[n.dataset.group,n])){
+     if(off)allowedGroups.delete(k);else allowedGroups.add(k);
+     chip.setAttribute('aria-pressed',String(!off));
+    }
+    clean.textContent=off?'Show all pins':'Hide all pins';closeDetails();rebuildFiltered();
+  });groups.append(clean); chips.addEventListener('click',()=>{clean.textContent=allowedGroups.size?'Hide all pins':'Show all pins';});
   layout.append(main, sidebar); el.append(header, layout);
 
   function getMinScale() { return Math.max(.015, Math.min(w, h) / extent); }
@@ -395,6 +452,24 @@ function startAtlas(el, manifest, inputPins, options) {
       const entry=element('a','ma-detail-link',label);
       entry.href='#record/'+encodeURIComponent(id); return entry;
     }
+    if(p.note)details.append(element('p','ma-story',p.note));
+    if(p.landing){
+      const [x,y,z]=p.landing;
+      const jump=element('a','ma-detail-link','See the far side · Layer '+z+' →');
+      jump.href='#atlas/'+[z,x,y].join('/')+'?zoom=85';details.append(jump);
+    }
+    if(p.twin){
+      const far=visiblePins.find(v=>v.id===p.twin);
+      if(far){
+        const jumper=element('a','ma-detail-link','Far side · '+p.toward+' →');
+        jumper.href='#atlas/'+[far.z,far.x,far.y,far.id].join('/')+'?zoom=85';details.append(jumper);
+        const paths=element('details','ma-lanes');paths.append(element('summary','','See all three paths'));
+        p.lanes.forEach(l=>paths.append(element('div','',l.step.slice(0,2).join(', ')+' → '+l.arrive.slice(0,2).join(', ')+' · Layer '+l.arrive[2])));
+        details.append(paths);
+      }else{
+        const btn=button('Reveal the far side','ma-linkbutton');btn.onclick=()=>options.reveal();details.append(btn);
+      }
+    }
     if (p.records && p.records.length > 1) {
       const list=element('div','ma-shared'); details.append(list);
       if (p.recordId) list.append(recordLink(p.recordId,'Open guide entry →'));
@@ -413,7 +488,7 @@ function startAtlas(el, manifest, inputPins, options) {
   }
   function rebuildFiltered() {
     filteredPins=layerPins.filter(p => allowedGroups.has(p.group) &&
-      (!query || p.name.toLowerCase().includes(query) || MAP_GROUPS[p.group][0].toLowerCase().includes(query)));
+      (!query || (p.name+' '+(p.note||'')).toLowerCase().includes(query) || MAP_GROUPS[p.group][0].toLowerCase().includes(query)));
     renderList();requestPaint();
   }
   function renderList() {
@@ -550,13 +625,17 @@ function startAtlas(el, manifest, inputPins, options) {
     }
   });
   resize();setLayer(mapState.z);
-  const linkedPin = route.pin ? layerPins.find(p=>p.id===route.pin) : null;
+  const linkedPin = route.pin ? layerPins.find(p=>(p.id===route.pin||(p.aliases||[]).includes(route.pin))) : null;
   const atLinkedTile = p=>+p.z===mapState.z && +p.x===route.x && +p.y===route.y;
   const hiddenLocation = !options.showSpoilers && !layerPins.some(atLinkedTile) &&
     allPins.some(p=>isSpoiler(p.spoiler) && atLinkedTile(p));
   if((route.pin && !linkedPin) || hiddenLocation) {
     sr.textContent='Location is unavailable with the current guide settings.';
-    if (/^#\/?atlas/.test(window.location.hash)) history.replaceState(history.state,'','#atlas/'+mapState.z);
+    if(route.pin && allPins.some(p=>(p.id===route.pin||(p.aliases||[]).includes(route.pin))&&isSpoiler(p.spoiler)) && !options.showSpoilers){
+      prepareDetails('A hidden discovery','Enable spoilers to open this shared map pin.');
+      const unlock=button('Reveal this location','ma-linkbutton');
+      unlock.addEventListener('click',()=>options.reveal());details.append(unlock);
+    }
   } else if(route.x && route.y && route.x<=world && route.y<=world && route.x>=1 && route.y>=1){
     [mapState.cx,mapState.cy]=tileCenter(route.x,route.y);
     target=[mapState.cx,mapState.cy];

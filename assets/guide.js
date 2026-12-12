@@ -26,7 +26,7 @@ function style(path) {
     link.onerror=() => {link.remove();reject(new Error('Styles unavailable'));}; document.head.append(link);
   }));
 }
-function catalogModule() { return cached('guide:module',()=>import('./catalog-ui.js?v=frostbell-watch-screenshot')); }
+function catalogModule() { return cached('guide:module',()=>import('./catalog-ui.js?v=584')); }
 function getUI() {
   return cached('guide:ui',async () => {
     const [module,data,pins,icons] = await Promise.all([catalogModule(),json('data/catalog.json'),json('data/pins.json'),json('assets/sprites/index.json'),style('assets/catalog-ui.css')]);
@@ -112,7 +112,7 @@ let lastSection='',lastHash='';
 async function render(force=false){
   const pass=++renderVersion, hash=location.hash||'#home', path=hash.replace(/^#\/?/,'').split('?')[0], parts=path.split('/'), section=parts[0]||'home';
   if (section==='atlas' && /^(city|dungeon|npc)\./.test(parts[1]||'')) { location.replace('#record/'+parts[1]); return; }
-  if(!force && lastHash===hash)return;lastHash=hash;
+  if(!force && lastHash===hash && section!=='atlas')return;lastHash=hash;
   const previous=lastSection; lastSection=section; closeMenu(); closeSearch();
   if(routeCleanup){routeCleanup();routeCleanup=null;}
   const community=section==='reviews'||section==='feedback';
@@ -123,8 +123,33 @@ async function render(force=false){
     for(const a of document.querySelectorAll('[data-nav],[data-community-nav]')){if (a.dataset.nav===name || (community && a.hasAttribute('data-community-nav')))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   }
   mark(section);
-  if(!force && previous!==section)window.scrollTo(0,0);
+  if(!force && (previous!==section || el('page-'+section)))window.scrollTo(0,0);
   if(isHome){replace(view);return;}
+  home.querySelector('video').pause();
+  const page=el('page-'+section);
+  if(page && page.tagName==='TEMPLATE'){
+    if(ui)ui.destroy();
+    replace(view,page.content.cloneNode(true));
+    mark(section,page.dataset.title);
+    for (const nd of view.querySelectorAll('[data-secret]'))nd.hidden=!spoils;
+    for (const nd of view.querySelectorAll('[data-hint]'))nd.hidden=spoils;
+    for (const nd of view.querySelectorAll('[data-enable]'))nd.addEventListener('click',()=>setSpoilers(true));
+    for (const nd of view.querySelectorAll('.book-tab'))if(nd.hash==='#'+section)nd.setAttribute('aria-current','page');
+    const level=el('level');
+    if(level){
+      const update=()=>{
+       const l=Number(level.value),n=x=>x.toLocaleString('en-US');
+       el('level-value').textContent='Level '+l;
+       el('xp').textContent=n(15*l*(l-1));
+       el('next-xp').textContent=l===500?'Final level':n(l*30)+(l===300?' after the Watch':' XP');
+       el('tree-total').textContent=Math.floor(l/5);
+      };
+      level.oninput=update;
+      for(const btn of view.querySelectorAll('[data-level]'))btn.onclick=()=>{level.value=btn.dataset.level;update()};
+      update();
+    }
+    return;
+  }
   if(!view.firstChild || community || previous==='reviews' || previous==='feedback' || section==='atlas'||previous==='atlas'){const p=newNode('p','Loading…');p.className='loading';replace(view,p);}
   try{
     if(community){
@@ -133,8 +158,8 @@ async function render(force=false){
       replace(view);routeCleanup=module.mountFeedback(view,section);return;
     }
     if(section==='atlas'){
-      const [module,pins]=await Promise.all([import('./atlas.js'),json('data/pins.json'),style('assets/atlas.css')]);
-      if(pass!==renderVersion)return;replace(view);routeCleanup=module.mountAtlas(view,{route:hash,pins:pins.pins,records,showSpoilers:spoils,navigate:href=>{location.hash=href;}});return;
+      const [module,pins]=await Promise.all([import('./atlas.js?v=584'),json('data/pins.json'),style('assets/atlas.css?v=584')]);
+      if(pass!==renderVersion)return;replace(view);routeCleanup=module.mountAtlas(view,{route:hash,pins:pins.pins,records,showSpoilers:spoils,reveal:()=>setSpoilers(true),navigate:href=>{location.hash=href;}});return;
     }
     const browser=await getUI();if(pass!==renderVersion)return;
     browser.render(view,hash);
@@ -151,3 +176,15 @@ async function render(force=false){
   }
 }
 window.addEventListener('hashchange',()=>render());void render();
+
+const shot=el('shot');
+for(const link of document.querySelectorAll('[data-still]'))link.addEventListener('click',event=>{
+ if(!shot.showModal||event.ctrlKey||event.metaKey||event.shiftKey)return;
+ event.preventDefault();
+ home.querySelector('video').pause();
+ const src=link.querySelector('img');
+ shot.querySelector('img').src=src.src;shot.querySelector('img').alt=src.alt;
+ shot.querySelector('p').textContent=src.alt+' · Meridianscar Online · Build 584';shot.showModal();
+});
+shot.querySelector('button').onclick=()=>shot.close();
+shot.addEventListener('click',e=>{if(e.target===shot)shot.close()});

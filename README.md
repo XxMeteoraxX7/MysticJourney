@@ -1,47 +1,28 @@
-# Meridianscar Online Player’s Guide
+# Meridianscar Online · Player’s Guide
 
-[Open the guide](https://xxmeteoraxx7.github.io/MysticJourney/) · [Play on BYOND](https://www.byond.com/games/StealthyPsycho/MysticJourney) · [Community Discord](https://discord.gg/rsh4f2ZaR) · [Message StealthyPsycho](https://discord.com/users/899316115577114644) · [BYOND forums](https://www.byond.com/forum/StealthyPsycho/MysticJourney)
+**v509.8.0 · Build 584 Gold Master**
 
-Meridianscar Online is the new name for this Mystic Journey spinoff. This guide documents **v509.3.0 / Build 561**. The live host is `StealthyPsycho.MysticJourney` on port **52120**. Choose among seven callings, plan 13 disciplines, find sources for equipment and workshop recipes, and explore ten map layers. The level-300 Meridian Watch leads into progression through level 500. The Halloween and Frostbell Watch chapters describe the independently enabled events.
+[Watch the fight below Watchfire](https://meridianscar.com/) · [Start playing](https://meridianscar.com/#play) · [Open the Atlas](https://meridianscar.com/#atlas) · [Read the handbook](https://meridianscar.com/#handbook)
 
-## Build 561 field notes
+If you’ve just come down from the Training Grounds, stop by the fountain in Loriel and read the board. Take [Willowbank Cut](https://meridianscar.com/#atlas/3/64/85/pd21c551784633?zoom=85) for Reedwick. If your friends are waiting in Ecaria, take [the cave road](https://meridianscar.com/#atlas/3/111/31/p4f1d1fe7bad8a?zoom=85) instead. You can send either map link to the rest of your party.
 
-- A new Ranger starts with **1,000 Fletched Arrows** in one loaded stack in the equipped Reed Field Quiver. [Ranger](https://xxmeteoraxx7.github.io/MysticJourney/#record/calling.ranger)
-- At an anvil, choose **Repair Durability → Repair All** to review damaged equipped and backpack gear. For a full repair, the Gold plus the local retail value of the Iron Ore together cost at most 25% of that item’s regional replacement value. One confirmation repairs affordable items, starting with equipped gear and skipping anything the remaining Gold or materials cannot cover. Workshop quotes and other in-game prompts expand to fit their text and keep the controls within the viewport. [Anvil repairs](https://xxmeteoraxx7.github.io/MysticJourney/#record/guide.field.repair)
-- During **Frostbell Watch**, each of the 186 wilderness Tree Hopper homes rolls 30% Tree Hopper, 35% Frostbell Hare, or 35% Hollyback Boar on respawn. All 40 tutorial homes always respawn Tree Hoppers. [Christmas event](https://xxmeteoraxx7.github.io/MysticJourney/#record/season.christmas)
-- All seven callings can cast a spell or class technique during double-click auto-attack. Basic attacks pause while casting and resume against the same living target after completion or fizzle. Press **Esc** to cancel. Target death also ends the engagement. [Combat controls](https://xxmeteoraxx7.github.io/MysticJourney/#record/interface.field.auto_attack)
-- In **Character → Actions**, open a category to see its commands. Click a command to run it. Commands that need input open their own prompt. [Character drawer](https://xxmeteoraxx7.github.io/MysticJourney/#record/interface.menu.character)
+## What’s new on the road
 
-## Finding things
+- **Build 584** · Hold a direction to walk. The view glides at 40 frames per second, and the larger Night Raid notices slide between your status display and the minimap. [How to find a raid and claim your share](https://meridianscar.com/#night)
+- **Build 583** · Beyond the Watch, six scouts and four more Rumor Boards point the way to 96 new hunting and gathering sites. Follow the roads high above the Scar or take the long descent beneath the Crown of Ash. [The story so far](https://meridianscar.com/#journey)
+- **Build 582** · Six boards, six scouts and 102 new stops bring word of trouble from the old river towns to the heights of Starfall. Ask about the blown crucible in Cinderford, then listen for the ice singing near Frostmere. [Meet the people along the way](https://meridianscar.com/#people)
+- **Build 581** · Eleven passages connect the frontier and the deep galleries. Seven old shortcuts have closed. Look for a road running to the edge of the land or a cut in the rock, and leave room for your companion. [See both ends of each crossing](https://meridianscar.com/#roads)
 
-- Press **/** to search across guide sections. Use the arrow keys and Enter to open a suggestion, or press Enter without a selection to see all results.
-- Open **Equipment** to combine an exact slot with calling, level, tier, or region. An item’s details connect to its applicable shops, recipes, drops, and rewards. Use **Compare** to put two pieces or two callings side by side.
-- Choose **Show on Atlas** on a city, dungeon, NPC, or quest. Drag the map to pan. Use the mouse wheel, pinch, or zoom buttons for detail. Map coordinates use the in-game orientation, with (1, 1) at the southwest corner.
-- Copy a location or bookmark a record to share it. For example, [Loriel](https://xxmeteoraxx7.github.io/MysticJourney/#atlas/3/15/15) opens directly on layer 3. **Show spoilers** controls encounter discoveries, search results, related entries, and Atlas pins. The preference stays in the current browser.
+## Keep a guide at hand
 
-The catalog contains all **4,552 public Build 561 records** plus **14 guide articles and reference entries**, for **4,566 searchable entries**.
+[Compare the seven callings](https://meridianscar.com/#compare?type=callings) · [Plan the journey to level 500](https://meridianscar.com/#growth) · [Look up a creature](https://meridianscar.com/#bestiary) · [Take your first workshop order](https://meridianscar.com/#workshop)
 
-## Site contents
+The [pocket edition](https://meridianscar.com/players_guide/) keeps the handbook and searchable reference together. Save it before you head out if you’ll be reading offline. Leave spoilers off to keep the discoveries ahead a surprise.
 
-| Directory | Contents |
-| --- | --- |
-| `assets/` | Application, typefaces and licenses, Meridianscar Online branding, title-folio artwork, regional scenery, and native pixel-art previews |
-| `assets/sprites/` | Individual frequently used previews, small lossless PNG packs, artwork index, and a ZIP of individual PNG frames |
-| `data/` | Search index, approved public catalog, acquisition relationships, and Atlas pins |
-| `maps/` | Ten full-resolution charts, overview images, zoom manifest, and content-addressed PNG tile packs |
+## Play and leave word
 
-Each chart is **8000 × 8000** at 32 pixels per map tile. Each layer has a **1000 × 1000** overview plus five zoom levels. The viewer fetches small packs and decodes visible 500 × 500 PNG tiles. The separate full PNG opens or downloads on request. Charts use the approved house and restricted-area masks before rendering static terrain and fixtures. Only public coordinates enter the pin and guide indexes.
+Use BYOND 516.1689 on Windows. Open [StealthyPsycho.MysticJourney](https://www.byond.com/games/StealthyPsycho/MysticJourney) and look under **Games Live** for the world on port **52120**. Choose it to open Dream Seeker.
 
-[Download the individual native sprite previews](assets/sprites/native-previews.zip). The archive includes a guide-ID index for finding a specific character, creature, or piece of gear.
+[Player reviews](https://meridianscar.com/#reviews) and [changes and bugs](https://meridianscar.com/#feedback) welcome guests. Leave your name blank to post as Anonymous. Your display name and comment are public. Optional email addresses and Discord handles stay private.
 
-The site runs as plain static files from this repository’s Pages root. All local URLs are relative to that root. To preview the published tree on a computer with Python, run `python -m http.server 8000` in this directory and open `http://localhost:8000/`. Game hosting, authoring sources, private saves, and build tools stay outside this repository.
-
-## Player feedback
-
-[Player reviews](https://xxmeteoraxx7.github.io/MysticJourney/#reviews) and [change requests and bug reports](https://xxmeteoraxx7.github.io/MysticJourney/#feedback) are open to guests. Visitors can leave the name blank to post as Anonymous. The guide publishes the display name and comment. Optional email addresses and Discord handles are private reply details.
-
-[Managing feedback, moderation and the GitHub archive](.github/PLAYER_FEEDBACK.md)
-
-## Credits and licenses
-
-[Historical credits, third-party materials, and font licenses](Credits_Licenses.md)
+[Feedback and moderation](https://github.com/XxMeteoraxX7/MysticJourney/blob/main/.github/PLAYER_FEEDBACK.md) · [Credits and licenses](Credits_Licenses.md)

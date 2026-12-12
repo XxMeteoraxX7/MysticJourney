@@ -20,35 +20,6 @@ export const CHAPTERS = SECTIONS.map(([id, title, kind, description]) => ({id, t
 const byChapter = new Map(CHAPTERS.map(c => [c.id, c]));
 const chapterOf = new Map(CHAPTERS.map(c => [c.kinds[0], c]));
 const ALIASES = {items:'equipment', gear:'equipment', spells:'spellbook', skills:'disciplines', workshop:'recipes', workshops:'recipes', crafting:'recipes', npcs:'people', places:'cities', monsters:'bestiary', seasons:'seasons', seasonal:'seasons', events:'seasons', trophies:'merits', commands:'controls'};
-// Release illustrations are requested only by the records that display them.
-const FIELD_ART = {
-  ranger: ['ranger-kit', 600, 240, 'The Ranger’s starting gear includes a shortbow, Fletched Arrows, a coat and a quiver.'],
-  workshop: ['anvil-workshop', 600, 240, 'The Grand Smelter and workshop anvil in Nilessi.'],
-  repair: ['repair-preview', 450, 368, 'Repair All lists each piece, its cost and whether you can afford it. This example has enough Iron Ore for two of the three repairs.'],
-  actions: ['actions-preview', 436, 405, 'In Character → Actions → Movement & Travel, click a command to open the Atlas, toggle your torch or use the Sensing Stone.'],
-  frostbellScreenshot: ['frostbell-watch-screenshot', 1176, 561, 'Frostbell Watch in Loriel. The Frostbell Hare, Hollyback Boar and Old Twelve Bells stand beside the six-piece Christmas set.'],
-  encounters: ['frostbell-habitats', 600, 240, 'From left to right, a Tree Hopper, Frostbell Hare and Hollyback Boar.'],
-  outfit: ['winter-outfit', 600, 240, 'The Christmas Hat, Santa Suit and Winter Mantle appear above the Frostbell Band, Christmas Boots and Candy Cane Battle Staff.']
-};
-const RECORD_ART = {
-  'calling.ranger': ['ranger'],
-  'item.ranger.arrow.fletched': ['ranger'],
-  'guide.field.craft': ['workshop'],
-  'interface.menu.craft': ['workshop'],
-  'guide.field.repair': ['repair'],
-  'interface.menu.character': ['actions']
-};
-function fieldFigure([file, width, height, caption]) {
-  const figure = node('figure', 'cat-field-figure');
-  const img = document.createElement('img');
-  img.width = width;
-  img.height = height;
-  img.loading = 'lazy';
-  img.alt = '';
-  img.src = 'assets/art/build561/' + file + '.png';
-  figure.append(img, node('figcaption', '', caption));
-  return figure;
-}
 const CALLINGS = ['Barbarian','Ranger','Bard','Cleric','War Priest','Elementalist','Necromancer'];
 const SLOTS = ['Armor','Helmets','Shields','Boots','Capes','Rings','Weapons','Ammo / Quivers','Gathering Tools','Consumables','Materials','Quest','Trophy'];
 const compareItem = r => r?.kind==='item' && SLOTS.slice(0,9).includes(r.category);
@@ -104,7 +75,7 @@ function pointOf(p) {
   const x=+p.x,y=+p.y,z=+p.z;
   return x>=1 && x<=250 && y>=1 && y<=250 && z>=1 && z<=10 ? {x,y,z,label:p.label || p.city || ''} : null;
 }
-const routePoint = p => '#atlas/'+p.z+'/'+p.x+'/'+p.y;
+const routePoint = p => '#atlas/'+p.z+'/'+p.x+'/'+p.y+'?zoom=85';
 function parse(hash) {
   const raw = String(hash || '').replace(/^#\/?/,'');
   const [path,query=''] = raw.split('?');
@@ -240,7 +211,7 @@ export function createGuideUI({records=[],pins=[],spriteFor=()=>'',emblemFor=()=
     const box=node('div','cat-notice');
     if(full && section==='bestiary') {
       box.append(node('h2','cat-notice-title','Read the battlefield'));
-      box.append(node('p','','Bruisers mark the ground before a heavy swing. Skirmishers step away between strikes. Fliers can cross rough ground until a pin or stun brings them down.'));
+      box.append(node('p','','Watch the floor as well as the creature. A heavy swing leaves a mark before it lands. Step off it early and you can often turn the next blow to your advantage.'));
       box.append(node('p','','Creature names, encounter locations and drops are discovery spoilers. Reveal them to browse individual profiles.'));
     } else box.append(node('p','','Some discoveries are hidden. Revealing spoilers shows encounter names, rewards and locations throughout the guide.'));
     if (setSpoilers) box.append(button('Show spoilers','cat-soft-button',()=>setSpoilers(true)));
@@ -275,6 +246,16 @@ export function createGuideUI({records=[],pins=[],spriteFor=()=>'',emblemFor=()=
     const compareType=c.id==='equipment'?'equipment':c.id==='callings'?'callings':'';
     const compare=compareType?[anchor('Compare '+(c.id==='callings'?'callings':'equipment'),'#compare?type='+compareType,'cat-outline-link')]:[];
     view.append(pageHeader(c.title,c.description,compare));
+    if(c.id==='bestiary') {
+      const tips=node('div','hunt-notes');
+      for(const [head,tip] of [
+        ['Break a sightline','Ranged foes are less dangerous around a corner. Make them move before you commit to a long cast.'],
+        ['Bring down a flier','Fliers can cross rough ground. Pin or stun one over an open stretch where your party can reach it.'],
+        ['Read a marked attack','Look for a tell before the blow lands. Interrupt a cast or leave the marked ground before it lights up.']
+      ]) {const box=node('div');box.append(node('strong','',head),node('p','',tip));tips.append(box);}
+      view.append(tips);
+      if(show()){const toolbar=node('div','book-tabs');toolbar.append(anchor('All creatures','#bestiary'),anchor('Bosses only','#bestiary?rank=Boss'),anchor('The Warden in the film','#record/bestiary.sumplampwarden'),anchor('Raid spoils','#night'));view.append(toolbar);}
+    }
     if(c.id==='recipes'||c.id==='equipment') {
       const service=node('p','cat-service-link');
       service.append(anchor('Repair All at a workshop anvil','#record/guide.field.repair','cat-text-link'));
@@ -493,12 +474,11 @@ export function createGuideUI({records=[],pins=[],spriteFor=()=>'',emblemFor=()=
       actions.append(anchor('Compare '+(t==='callings'?'callings':'equipment'),'#compare?type='+t+'&left='+encodeURIComponent(r.id),'cat-outline-link'));
     }
     if (actions.childNodes.length)body.append(actions);
-    let illustrations = RECORD_ART[r.id] || [];
-    if (r.id === 'season.christmas') {
-      if (show()) illustrations = ['frostbellScreenshot', 'encounters', 'outfit'];
-      else if (setSpoilers) body.append(button('Show spoilers and event images', 'cat-soft-button', () => setSpoilers(true)));
+    if ((r.kind==='city'||r.kind==='dungeon') && r.atlas) {
+      const preview=node('img','place-print');preview.alt='Map near '+r.name;
+      preview.src='assets/art/places/'+r.id.split('.').join('-')+'.png';
+      if(p) {const jump=anchor('',routePoint(p),'map-jump');jump.append(preview);body.append(jump);}
     }
-    for (const key of illustrations) body.append(fieldFigure(FIELD_ART[key]));
     const facts=recordFields(r);if(facts.childNodes.length)body.append(facts);
     if(allPoints.length>1 || (allPoints.length && ['npc','quest','dungeon','city'].includes(r.kind))) {
       const locations=node('section','cat-related-section'), links=node('div','cat-related-list');

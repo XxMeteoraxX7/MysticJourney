@@ -73,7 +73,7 @@ function labelSection(title) { return node('h3','cat-subtitle',title); }
 function pointOf(p) {
   if (!p || ![p.x,p.y,p.z].every(v => Number.isInteger(+v))) return null;
   const x=+p.x,y=+p.y,z=+p.z;
-  return x>=1 && x<=250 && y>=1 && y<=250 && z>=1 && z<=10 ? {x,y,z,label:p.label || p.city || ''} : null;
+  return x>=1 && x<=250 && y>=1 && y<=250 && z>=1 && z<=11 ? {x,y,z,label:p.label || p.city || ''} : null;
 }
 const routePoint = p => '#atlas/'+p.z+'/'+p.x+'/'+p.y+'?zoom=85';
 function parse(hash) {

@@ -1,12 +1,17 @@
 # Meridianscar Online · Player’s Guide
 
-**v509.8.0 · Build 584 Gold Master**
+**v509.18.0 · Build 594 R2**
 
 [Watch the fight below Watchfire](https://meridianscar.com/) · [Start playing](https://meridianscar.com/#play) · [Open the Atlas](https://meridianscar.com/#atlas) · [Read the handbook](https://meridianscar.com/#handbook)
 
-If you’ve just come down from the Training Grounds, stop by the fountain in Loriel and read the board. Take [Willowbank Cut](https://meridianscar.com/#atlas/3/64/85/pd21c551784633?zoom=85) for Reedwick. If your friends are waiting in Ecaria, take [the cave road](https://meridianscar.com/#atlas/3/111/31/p4f1d1fe7bad8a?zoom=85) instead. You can send either map link to the rest of your party.
+If you’ve just come down from Tutorial Island, stop by the fountain in Loriel and read the board. Take [Willowbank Cut](https://meridianscar.com/#atlas/3/64/85/pd21c551784633?zoom=85) for Reedwick. If your friends are waiting in Ecaria, take [the cave road](https://meridianscar.com/#atlas/3/111/31/p4f1d1fe7bad8a?zoom=85) instead. You can send either map link to the rest of your party.
+
+[Videos and pictures of gameplay](gameplay/index.html) · [Try on gear](gameplay/index.html#outfitter) · [Player’s Guide](players_guide/index.html#callings)
 
 ## What’s new on the road
+
+- **The island and the old halls** · Start on the blue seal at the Waystone Temple, fish from the east pier and graduate at the south quay. Explore the five ruined halls west of Tavel on the mainland.
+- **On the move** · See the people of Loriel in their new outfits, try 44 hairstyles and watch 25 enchanted and tempered finishes. Follow eleven maps from the first falls to the last vault.
 
 - **Build 584** · Hold a direction to walk. The view glides at 40 frames per second, and the larger Night Raid notices slide between your status display and the minimap. [How to find a raid and claim your share](https://meridianscar.com/#night)
 - **Build 583** · Beyond the Watch, six scouts and four more Rumor Boards point the way to 96 new hunting and gathering sites. Follow the roads high above the Scar or take the long descent beneath the Crown of Ash. [The story so far](https://meridianscar.com/#journey)

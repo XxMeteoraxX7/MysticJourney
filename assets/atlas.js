@@ -17,7 +17,7 @@ const MAP_GROUPS = {
 const LAYER_NAMES = [
   '', 'Reedwick & Tavel', 'Dustwood & Ecaria', 'Loriel & Nilessi', 'Arkelena & Cinderford',
   'Frostmere', 'Starfall Reach', 'Watchfire & Bellglass', 'Rimeglass & Meridianscar',
-  'Meridian lower galleries', 'Meridian deep vaults'
+  'Meridian lower galleries', 'Meridian deep vaults', 'Tutorial Island'
 ];
 
 function element(tag, className, text) {
@@ -137,10 +137,10 @@ function tileSource(manifest) {
     pending.set(index,entry);queue.push(entry);pump();return entry.promise;
   }
   return {
-    async png(id, needed) {
+    async tileUrl(id, needed) {
       const [index, start, length] = manifest.tiles[id];
       const blob = await getPack(index, needed);
-      return blob && needed() && !stopped ? URL.createObjectURL(blob.slice(start,start+length,'image/png')) : null;
+      return blob && needed() && !stopped ? URL.createObjectURL(blob.slice(start,start+length,'image/avif')) : null;
     },
     close() {
       stopped=true;cache.clear();complete.clear();ranged.clear();probes.clear();
@@ -160,7 +160,7 @@ export function mountAtlas(root, options = {}) {
   el.append(busy);
   let dead = false;
   let cleanup = () => {};
-  const manifest = options.manifest || json('maps/manifest.json');
+  const manifest = options.manifest || json('maps/meridian/atlas.json');
   const pins = options.pins || json('data/pins.json');
   Promise.all([manifest, pins]).then(([map, data]) => {
     if (dead) return;
@@ -179,6 +179,11 @@ export function mountAtlas(root, options = {}) {
 
 function startAtlas(el, manifest, inputPins, options) {
   const route = readPosition(options.route);
+  // Old quest bookmarks point at the first training ground on the mainland.
+  if (route.pin && route.z === 1) {
+    const moved = inputPins.find(p => p.z === 11 && (p.id === route.pin || p.aliases?.includes(route.pin)));
+    if (moved) Object.assign(route, {z:11, x:moved.x, y:moved.y, pin:moved.id});
+  }
   const world = manifest.worldTiles;
   const native = manifest.nativeTile;
   const extent = world * native;
@@ -214,7 +219,7 @@ function startAtlas(el, manifest, inputPins, options) {
   const picker = element('select', 'ma-control');
   picker.setAttribute('aria-label', 'Map layer');
   for (const layer of layers.values()) {
-    const name = layer.z >= 7 && !options.showSpoilers ? 'Meridian' : (layer.name || LAYER_NAMES[layer.z]);
+    const name = layer.z >= 7 && layer.z <= 10 && !options.showSpoilers ? 'Meridian' : (layer.name || LAYER_NAMES[layer.z]);
     const opt = element('option', '', 'Layer ' + layer.z + ' · ' + name);
     opt.value = layer.z; picker.append(opt);
   }
@@ -295,8 +300,8 @@ function startAtlas(el, manifest, inputPins, options) {
   function getMinScale() { return Math.max(.015, Math.min(w, h) / extent); }
   function constrain() {
     mapState.scale = clamp(mapState.scale || getMinScale(), getMinScale(), 3);
-    const halfW = extent * mapState.scale <= w + .01 ? extent / 2 : native / 2;
-    const halfH = extent * mapState.scale <= h + .01 ? extent / 2 : native / 2;
+    const halfW = Math.min(extent / 2, w / (2 * mapState.scale));
+    const halfH = Math.min(extent / 2, h / (2 * mapState.scale));
     mapState.cx = clamp(mapState.cx, halfW, extent - halfW);
     mapState.cy = clamp(mapState.cy, halfH, extent - halfH);
   }
@@ -381,7 +386,7 @@ function startAtlas(el, manifest, inputPins, options) {
       tile.height = Math.min(manifest.tileSize, level.size-row*manifest.tileSize);
       tileNodes.set(key,tile); tileBox.append(tile);
       const needed = () => !dead && tileNodes.get(key) === tile;
-      source.png(level.tiles[key],needed).then(url => {
+      source.tileUrl(level.tiles[key],needed).then(url => {
         if (!url) return;
         if (!needed()) { URL.revokeObjectURL(url); return; }
         tile.dataset.objectUrl=url; tile.src=url;
@@ -643,7 +648,7 @@ function startAtlas(el, manifest, inputPins, options) {
     if(linkedPin) selectPin(linkedPin,false);
   } else if (route.bare) {
     const loriel=layerPins.find(p=>p.group==='cities'&&/loriel.*waystone|waystone.*loriel/i.test(p.name));
-    if(loriel){[mapState.cx,mapState.cy]=loriel.uv;mapState.scale=.23;}
+    if(loriel){[mapState.cx,mapState.cy]=loriel.uv;mapState.scale=.66;}
   }
   constrain();requestPaint();
   if(window.ResizeObserver){resizeObserver=new ResizeObserver(resize);resizeObserver.observe(stage);}

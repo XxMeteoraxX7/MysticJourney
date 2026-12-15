@@ -26,7 +26,7 @@ function style(path) {
     link.onerror=() => {link.remove();reject(new Error('Styles unavailable'));}; document.head.append(link);
   }));
 }
-function catalogModule() { return cached('guide:module',()=>import('./catalog-ui.js?v=584')); }
+function catalogModule() { return cached('guide:module',()=>import('./catalog-ui.js?v=594r2')); }
 function getUI() {
   return cached('guide:ui',async () => {
     const [module,data,pins,icons] = await Promise.all([catalogModule(),json('data/catalog.json'),json('data/pins.json'),json('assets/sprites/index.json'),style('assets/catalog-ui.css')]);
@@ -158,7 +158,7 @@ async function render(force=false){
       replace(view);routeCleanup=module.mountFeedback(view,section);return;
     }
     if(section==='atlas'){
-      const [module,pins]=await Promise.all([import('./atlas.js?v=584'),json('data/pins.json'),style('assets/atlas.css?v=584')]);
+      const [module,pins]=await Promise.all([import('./atlas.js?v=594r2'),json('data/pins.json'),style('assets/atlas.css?v=594r2')]);
       if(pass!==renderVersion)return;replace(view);routeCleanup=module.mountAtlas(view,{route:hash,pins:pins.pins,records,showSpoilers:spoils,reveal:()=>setSpoilers(true),navigate:href=>{location.hash=href;}});return;
     }
     const browser=await getUI();if(pass!==renderVersion)return;

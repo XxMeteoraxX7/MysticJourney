@@ -129,7 +129,7 @@ function atlasLink(point,txt='Show on Atlas') {
   return link;
 }
 
-export function createGuideUI({records=[],pins=[],spriteFor=()=>'',emblemFor=()=>'',showSpoilers=()=>false,setSpoilers}={}) {
+export function createGuideUI({records=[],pins=[],sceneFor=()=>'',spriteFor=()=>'',emblemFor=()=>'',showSpoilers=()=>false,setSpoilers}={}) {
   const byId=new Map(records.map(r=>[r.id,r]));
   const byKind=new Map();
   for(const r of records) {
@@ -474,10 +474,16 @@ export function createGuideUI({records=[],pins=[],spriteFor=()=>'',emblemFor=()=
       actions.append(anchor('Compare '+(t==='callings'?'callings':'equipment'),'#compare?type='+t+'&left='+encodeURIComponent(r.id),'cat-outline-link'));
     }
     if (actions.childNodes.length)body.append(actions);
-    if ((r.kind==='city'||r.kind==='dungeon') && r.atlas) {
-      const preview=node('img','place-print');preview.alt='Map near '+r.name;
-      preview.src='assets/art/places/'+r.id.split('.').join('-')+'.png';
-      if(p) {const jump=anchor('',routePoint(p),'map-jump');jump.append(preview);body.append(jump);}
+    const scene=sceneFor(r);
+    if (scene && (r.kind==='city'||r.kind==='dungeon')) {
+      const preview=node('img','place-print');
+      preview.alt=r.id==='dungeon.subterranean_depths'?'Ashwatch Gallery on the left and Salt Bell Crypt on the right.':'View of '+r.name;
+      preview.src=scene;
+      if(p) {
+        const jump=anchor('',routePoint(p),'map-jump');
+        jump.setAttribute('aria-label','Show '+r.name+' on the Atlas');
+        jump.append(preview);body.append(jump);
+      } else body.append(preview);
     }
     const facts=recordFields(r);if(facts.childNodes.length)body.append(facts);
     if(allPoints.length>1 || (allPoints.length && ['npc','quest','dungeon','city'].includes(r.kind))) {

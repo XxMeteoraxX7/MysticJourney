@@ -26,12 +26,12 @@ function style(path) {
     link.onerror=() => {link.remove();reject(new Error('Styles unavailable'));}; document.head.append(link);
   }));
 }
-function catalogModule() { return cached('guide:module',()=>import('./catalog-ui.js?v=594r2')); }
+function catalogModule() { return cached('guide:module',()=>import('./catalog-ui.js?v=594r2-art1')); }
 function getUI() {
   return cached('guide:ui',async () => {
-    const [module,data,pins,icons] = await Promise.all([catalogModule(),json('data/catalog.json'),json('data/pins.json'),json('assets/sprites/index.json'),style('assets/catalog-ui.css')]);
+    const [module,data,pins,icons] = await Promise.all([catalogModule(),json('data/catalog.json'),json('data/pins.json'),json('assets/sprites/index.json?v=594r2-art1'),style('assets/catalog-ui.css')]);
     records=data.records;
-    ui=module.createGuideUI({records,pins:pins.pins,spriteFor:r=>icons.records[r.id] || icons.records[r.product] || '',emblemFor:r=>icons.emblems[r.id] || '',showSpoilers:()=>spoils,setSpoilers});
+    ui=module.createGuideUI({records,pins:pins.pins,sceneFor:r=>icons.scenes[r.id] || '',spriteFor:r=>icons.records[r.id] || icons.records[r.product] || '',emblemFor:r=>icons.emblems[r.id] || '',showSpoilers:()=>spoils,setSpoilers});
     return ui;
   });
 }

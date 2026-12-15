@@ -51,7 +51,7 @@ function display(grid,rows){
  });
 }
 async function init(){
- const r=await fetch('media.json');if(!r.ok)throw Error('Album unavailable');
+ const r=await fetch('media.json?v=594r2-art1');if(!r.ok)throw Error('Album unavailable');
  const items=await r.json(), scenes=items.filter(o=>o.group==='Landscapes');
  items.filter(o=>o.group==='Films').forEach(film);
  display(el('memories'),items.filter(o=>o.group==='Archive'));

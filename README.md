@@ -1,14 +1,20 @@
 # Meridianscar Online · Player’s Guide
 
-**v509.18.0 · Build 594 R2**
+**v509.23.0 · Build 599**
 
 [Watch the fight below Watchfire](https://meridianscar.com/) · [Start playing](https://meridianscar.com/#play) · [Open the Atlas](https://meridianscar.com/#atlas) · [Read the handbook](https://meridianscar.com/#handbook)
 
-If you’ve just come down from Tutorial Island, stop by the fountain in Loriel and read the board. Take [Willowbank Cut](https://meridianscar.com/#atlas/3/64/85/pd21c551784633?zoom=85) for Reedwick. If your friends are waiting in Ecaria, take [the cave road](https://meridianscar.com/#atlas/3/111/31/p4f1d1fe7bad8a?zoom=85) instead. You can send either map link to the rest of your party.
+If you’ve just come down from Tutorial Island, stop by the fountain in Loriel and read the board just southwest of it. Take [Willowbank Cut](https://meridianscar.com/#atlas/3/64/85/pd21c551784633?zoom=85) for Reedwick. If your friends are waiting in Ecaria, take [the cave road](https://meridianscar.com/#atlas/3/111/31/p4f1d1fe7bad8a?zoom=85) instead. You can send either map link to the rest of your party.
 
 [Videos and pictures of gameplay](gameplay/index.html) · [Try on gear](gameplay/index.html#outfitter) · [Player’s Guide](players_guide/index.html#callings)
 
-## What’s new on the road
+## The Living World Overhaul
+
+Follow the area-entry banner on all eleven maps. In Reedwick, listen to the Homesteaders, check the outdoor Rumor Board for a bounty and ask the Field Scouts about a discovery expedition. Six Rare Wanderers move between stops every 15 to 20 minutes.
+
+The 163 field sites include 33 Permanent Relics, 33 repeatable solo elite encounters, 57 shrines and supply caches, and 40 proximity events. [Prepare for a hunt](https://meridianscar.com/#handbook) · [Browse the new pictures](gameplay/index.html#living-world) · [Read about Brinewall, Arkelena’s western ward](https://meridianscar.com/#record/lore.field.brinewall)
+
+## Earlier travels
 
 - **The island and the old halls** · Start on the blue seal at the Waystone Temple, fish from the east pier and graduate at the south quay. Explore the five ruined halls west of Tavel on the mainland.
 - **On the move** · See the people of Loriel in their new outfits, try 44 hairstyles and watch 25 enchanted and tempered finishes. Follow eleven maps from the first falls to the last vault.

@@ -4,7 +4,7 @@ const MAP_GROUPS = {
   bosses: ['Bosses', '♛'],
   boards: ['Rumor Boards', '▤'],
   scouts: ['Field Scouts', '⚑'],
-  expanses: ['Survey sites', '✦'],
+  expanses: ['Field sites', '✦'],
   cities: ['Cities & waystones', '◆'],
   dungeons: ['Dungeons', '▲'],
   people: ['NPCs, traders & trainers', '●'],
@@ -54,22 +54,27 @@ function readPosition(route) {
   };
 }
 
+// Match the tile byte ranges to the same release even on a return visit.
+function forRelease(url) {
+  return url + (url.includes('?') ? '&' : '?') + 'v=599';
+}
 async function json(url) {
-  const res = await fetch(url);
+  const res = await fetch(forRelease(url));
   if (!res.ok) throw new Error('Could not load ' + url);
   return res.json();
 }
 
-// Decode only visible PNGs. Keep a small LRU of downloaded packs and share in-flight requests.
+// Decode only visible tiles. Keep a small LRU of downloaded packs and share in-flight requests.
 function tileSource(manifest) {
   const cache = new Map(), pending = new Map(), queue = [];
   let running = 0, stopped = false;
   // Keep small requests while allowing static hosts that only return complete files.
   const probes = new Map(), complete = new Map(), ranged = new Set();
+  const tileType = manifest.format?.startsWith('webp') ? 'image/webp' : 'image/avif';
   async function readPack(entry) {
     const part = manifest.packRanges?.[entry.index];
     const [file, start, length] = part || [entry.index, 0, 0];
-    const url = manifest.packs[file];
+    const url = forRelease(manifest.packs[file]);
     const signal = entry.abort.signal;
     if (!part) {
       const res = await fetch(url, {signal});
@@ -140,7 +145,7 @@ function tileSource(manifest) {
     async tileUrl(id, needed) {
       const [index, start, length] = manifest.tiles[id];
       const blob = await getPack(index, needed);
-      return blob && needed() && !stopped ? URL.createObjectURL(blob.slice(start,start+length,'image/avif')) : null;
+      return blob && needed() && !stopped ? URL.createObjectURL(blob.slice(start,start+length,tileType)) : null;
     },
     close() {
       stopped=true;cache.clear();complete.clear();ranged.clear();probes.clear();
@@ -179,10 +184,12 @@ export function mountAtlas(root, options = {}) {
 
 function startAtlas(el, manifest, inputPins, options) {
   const route = readPosition(options.route);
-  // Old quest bookmarks point at the first training ground on the mainland.
-  if (route.pin && route.z === 1) {
-    const moved = inputPins.find(p => p.z === 11 && (p.id === route.pin || p.aliases?.includes(route.pin)));
-    if (moved) Object.assign(route, {z:11, x:moved.x, y:moved.y, pin:moved.id});
+  // Archived board, field and tutorial links follow the pin, even when its tile has changed.
+  if (route.pin) {
+    const linked = inputPins.find(p => p.id === route.pin || p.aliases?.includes(route.pin));
+    if (linked && (options.showSpoilers || !isSpoiler(linked.spoiler))) {
+      Object.assign(route, {z:linked.z, x:linked.x, y:linked.y, pin:linked.id});
+    }
   }
   const world = manifest.worldTiles;
   const native = manifest.nativeTile;
@@ -513,9 +520,9 @@ function startAtlas(el, manifest, inputPins, options) {
   function setLayer(z) {
     const layer=layers.get(Number(z)); if(!layer) return;
     mapState.z=Number(z);currentLayer=layer;picker.value=String(z);
-    cover.src=layer.overview;cover.style.width=extent+'px';cover.style.height=extent+'px';
+    cover.src=forRelease(layer.overview);cover.style.width=extent+'px';cover.style.height=extent+'px';
     terrain.style.width=extent+'px';terrain.style.height=extent+'px';
-    full.href=layer.full;overview.href=layer.overview;
+    full.href=forRelease(layer.full);overview.href=forRelease(layer.overview);
     for (const link of [full,overview]) link.setAttribute('aria-label',link.textContent+' for layer '+z);
     closeDetails();mapState.cx=mapState.cy=extent/2; mapState.scale=getMinScale();
     tileLevel=null;dropTiles();retryTiles.hidden=true;clear(pinBox);pinNodes.clear();
@@ -631,10 +638,8 @@ function startAtlas(el, manifest, inputPins, options) {
   });
   resize();setLayer(mapState.z);
   const linkedPin = route.pin ? layerPins.find(p=>(p.id===route.pin||(p.aliases||[]).includes(route.pin))) : null;
-  const atLinkedTile = p=>+p.z===mapState.z && +p.x===route.x && +p.y===route.y;
-  const hiddenLocation = !options.showSpoilers && !layerPins.some(atLinkedTile) &&
-    allPins.some(p=>isSpoiler(p.spoiler) && atLinkedTile(p));
-  if((route.pin && !linkedPin) || hiddenLocation) {
+  // A gallery link may center the terrain without revealing a hidden pin or its details.
+  if(route.pin && !linkedPin) {
     sr.textContent='Location is unavailable with the current guide settings.';
     if(route.pin && allPins.some(p=>(p.id===route.pin||(p.aliases||[]).includes(route.pin))&&isSpoiler(p.spoiler)) && !options.showSpoilers){
       prepareDetails('A hidden discovery','Enable spoilers to open this shared map pin.');

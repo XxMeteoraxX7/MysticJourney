@@ -23,7 +23,7 @@ function show(pictures,idx){
  list=pictures;slide=(idx+list.length)%list.length;
  const item=list[slide];
  el('position').textContent=(slide+1)+' of '+list.length;
- el('full-photo').src=src(item.src);el('full-photo').alt=item.title;
+ el('full-photo').src=src(item.src);el('full-photo').alt=item.alt||item.title;
  el('address').textContent=where(item);el('photo-name').textContent=item.title;el('photo-text').textContent=item.caption;
  el('locator').hidden=!item.location;
  if(item.location)el('locator').href=link(item);else el('locator').removeAttribute('href');
@@ -41,7 +41,7 @@ function display(grid,rows){
  rows.forEach((item,i)=>{
   const fig=node('figure'), zoom=node('button'), shot=node('img'), caption=node('figcaption');
   zoom.setAttribute('aria-label','Enlarge '+item.title);zoom.onclick=()=>show(rows,i);
-  shot.src=src(item.src);shot.width=item.width;shot.height=item.height;shot.loading='lazy';shot.alt=item.title;
+  shot.src=src(item.src);shot.width=item.width;shot.height=item.height;shot.loading='lazy';shot.alt=item.alt||item.title;
   zoom.append(shot,node('span','⤢','expand'));
   const title=node('strong',item.title);
   if(item.location){
@@ -51,10 +51,23 @@ function display(grid,rows){
  });
 }
 async function init(){
- const r=await fetch('media.json?v=594r2-art1');if(!r.ok)throw Error('Album unavailable');
+ const r=await fetch('media.json?v=599');if(!r.ok)throw Error('Album unavailable');
  const items=await r.json(), scenes=items.filter(o=>o.group==='Landscapes');
  items.filter(o=>o.group==='Films').forEach(film);
+ const recent=items.filter(o=>o.group==='Living World');
+ const filters=[['All',()=>true],['Landmarks',o=>o.category==='living_world_landmark'],['Hunts',o=>o.summoned],['People',o=>/wanderer|homesteader|hero/.test(o.category)],['Places',o=>/town|dungeon|shrine|cache/.test(o.category)]];
+ const selectLiving=(name,test)=>{
+  for(const b of el('living-filter').children)b.setAttribute('aria-pressed',String(b.textContent===name));
+  const rows=recent.filter(test);
+  el('living-count').textContent=rows.length+' views';
+  display(el('living-grid'),rows);
+ };
+ for(const [name,test] of filters){
+  const b=node('button',name); b.type='button';b.onclick=()=>selectLiving(name,test);el('living-filter').append(b);
+ }
+ selectLiving(...filters[0]);
  display(el('memories'),items.filter(o=>o.group==='Archive'));
+ display(el('old-fields'),items.filter(o=>o.group==='Earlier landscapes'));
  display(el('originals'),items.filter(o=>o.group==='Classic'));
  const choose=z=>{
   const rows=z?scenes.filter(e=>e.location[0]===z):scenes;

@@ -1,7 +1,7 @@
 .album-intro,.map-page{padding-top:clamp(32px,4vw,68px)}
 .album-intro h1,.map-page h1{font-size:clamp(2.5rem,4.4vw,4.6rem);margin:14px 0}
 .album-intro .lead{max-width:74ch;font-size:1.09rem}
-.album-jumps,.album-line,#filter,.chart-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px}
+.album-jumps,.album-line,:is(#filter,#living-filter),.chart-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px}
 .album-jumps{border-block:1px solid var(--rule);padding-block:16px;margin-top:26px}
 .album-jumps a{color:#f4d59c;font-weight:600;font-size:.94rem}
 #movies{display:grid;grid-template-columns:1.65fr 1fr;gap:30px;align-items:start;padding:32px 0 0}
@@ -15,9 +15,9 @@
 .album-section{margin:46px 0 22px;padding-top:42px;border-top:1px solid var(--rule)}
 .album-section>p{max-width:76ch}
 .album-line{justify-content:space-between;gap:16px;margin:23px 0;font-size:.85rem;color:#bdcbd2}
-#filter{gap:7px}
-#filter button,.photo-nav button,#exit-photo,#playback{background:#162532;color:#d0e1eb;border:1px solid #465764;border-radius:4px;font-weight:600;padding:8px 13px;min-height:38px;min-width:38px}
-#filter button[aria-pressed=true],#filter button:hover,.photo-nav button:hover,#playback:hover,#exit-photo:hover{background:#9de2d6;color:#071f22;border-color:#9de2d6}
+:is(#filter,#living-filter){gap:7px}
+:is(#filter,#living-filter) button,.photo-nav button,#exit-photo,#playback{background:#162532;color:#d0e1eb;border:1px solid #465764;border-radius:4px;font-weight:600;padding:8px 13px;min-height:38px;min-width:38px}
+:is(#filter,#living-filter) button[aria-pressed=true],:is(#filter,#living-filter) button:hover,.photo-nav button:hover,#playback:hover,#exit-photo:hover{background:#9de2d6;color:#071f22;border-color:#9de2d6}
 .photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
 .photo-grid figure{margin:0;min-width:0}
 .photo-grid button{margin:0;display:block;position:relative;border-radius:5px;padding:0;overflow:hidden;width:100%;aspect-ratio:16/9;background:#111d2b;border:1px solid #4b4d43;cursor:zoom-in}
@@ -68,7 +68,7 @@
 #chart-status{color:var(--sea)}
 @media(max-width:1050px){.outfits{gap:12px}.room,.finishes{padding:14px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.knobs{gap:8px}#movies{gap:22px}}
 @media(max-width:900px){.outfits{grid-template-columns:1fr 1fr}.finishes{grid-column:1/-1}#glints{grid-template-columns:repeat(10,1fr);max-width:none;margin:16px 0}#portraits{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:680px){#movies,.photo-grid{grid-template-columns:1fr}.album-jumps{gap:10px 20px}.album-section{padding-top:32px;margin-top:30px}#movies article>div{margin-top:15px}#filter{display:grid;grid-template-columns:repeat(7,1fr);width:100%}#filter button:first-child{grid-column:span 2}#filter button{min-width:0;padding:8px 3px}.outfits{grid-template-columns:1fr}.stage-floor{margin:12px 0}.stage-floor canvas{width:160px}#glints{grid-template-columns:repeat(5,minmax(0,1fr));max-width:330px;margin:14px auto}.photo-meta{align-items:start;flex-direction:column;padding:14px}#full-photo{max-height:50dvh}#portraits{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){#movies,.photo-grid{grid-template-columns:1fr}.album-jumps{gap:10px 20px}.album-section{padding-top:32px;margin-top:30px}#movies article>div{margin-top:15px}:is(#filter,#living-filter){display:grid;grid-template-columns:repeat(7,1fr);width:100%}:is(#filter,#living-filter) button:first-child{grid-column:span 2}:is(#filter,#living-filter) button{min-width:0;padding:8px 3px}.outfits{grid-template-columns:1fr}.stage-floor{margin:12px 0}.stage-floor canvas{width:160px}#glints{grid-template-columns:repeat(5,minmax(0,1fr));max-width:330px;margin:14px auto}.photo-meta{align-items:start;flex-direction:column;padding:14px}#full-photo{max-height:50dvh}#portraits{grid-template-columns:repeat(2,1fr)}}
 .classics{border-block:1px solid var(--rule);padding:16px 0;margin:38px 0 0}
 .classics summary{cursor:pointer;color:var(--bright);font-weight:600}
 .classics .photo-grid{margin:24px 0}
@@ -79,3 +79,9 @@
 #glints button canvas{width:82%;margin-bottom:14%}
 @media(max-width:1050px){#glints button span{font-size:9px}}
 @media(max-width:365px){#glints{gap:4px}#glints button span{font-size:8px}}
+
+#living-grid button{aspect-ratio:17/9}
+#living-grid button:focus-visible{outline:3px solid #f4d59c;outline-offset:4px}
+#living-filter{display:flex;flex-wrap:wrap;align-items:center}
+#living-world,#places{scroll-margin-top:50px}
+@media(max-width:680px){#living-filter{display:flex}#living-filter button{width:auto}}

@@ -26,10 +26,10 @@ function style(path) {
     link.onerror=() => {link.remove();reject(new Error('Styles unavailable'));}; document.head.append(link);
   }));
 }
-function catalogModule() { return cached('guide:module',()=>import('./catalog-ui.js?v=594r2-art1')); }
+function catalogModule() { return cached('guide:module',()=>import('./catalog-ui.js?v=599')); }
 function getUI() {
   return cached('guide:ui',async () => {
-    const [module,data,pins,icons] = await Promise.all([catalogModule(),json('data/catalog.json'),json('data/pins.json'),json('assets/sprites/index.json?v=594r2-art1'),style('assets/catalog-ui.css')]);
+    const [module,data,pins,icons] = await Promise.all([catalogModule(),json('data/catalog.json?v=599'),json('data/pins.json?v=599'),json('assets/sprites/index.json?v=599'),style('assets/catalog-ui.css')]);
     records=data.records;
     ui=module.createGuideUI({records,pins:pins.pins,sceneFor:r=>icons.scenes[r.id] || '',spriteFor:r=>icons.records[r.id] || icons.records[r.product] || '',emblemFor:r=>icons.emblems[r.id] || '',showSpoilers:()=>spoils,setSpoilers});
     return ui;
@@ -77,7 +77,7 @@ async function search() {
   const q=input.value.trim(); closeSearch(); if (!q) return;
   const version=searchVersion;
   try {
-    const [module,data] = await Promise.all([catalogModule(),records?Promise.resolve({records}):json('data/search.json')]);
+    const [module,data] = await Promise.all([catalogModule(),records?Promise.resolve({records}):json('data/search.json?v=599')]);
     if(version!==searchVersion || document.activeElement!==input)return;
     const groups=module.searchGuide(q,data.records,{showSpoilers:spoils,limitPerGroup:3}); active=-1;
     for (const group of groups.slice(0,7)){pop.append(newNode('h3',group.title));for (const r of group.rows)addResult(r.name,r.href);}
@@ -158,7 +158,7 @@ async function render(force=false){
       replace(view);routeCleanup=module.mountFeedback(view,section);return;
     }
     if(section==='atlas'){
-      const [module,pins]=await Promise.all([import('./atlas.js?v=594r2'),json('data/pins.json'),style('assets/atlas.css?v=594r2')]);
+      const [module,pins]=await Promise.all([import('./atlas.js?v=599'),json('data/pins.json?v=599'),style('assets/atlas.css?v=599')]);
       if(pass!==renderVersion)return;replace(view);routeCleanup=module.mountAtlas(view,{route:hash,pins:pins.pins,records,showSpoilers:spoils,reveal:()=>setSpoilers(true),navigate:href=>{location.hash=href;}});return;
     }
     const browser=await getUI();if(pass!==renderVersion)return;

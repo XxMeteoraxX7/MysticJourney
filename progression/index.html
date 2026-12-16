@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a131d">
+<title>Progression &amp; World Depth · Meridianscar Online</title>
+<meta name="description" content="Follow a solo Barbarian from Tutorial Island to level 500. Plan your next milestone across 11 layers, 5 trades, 248 quest objectives and 33 permanent relics.">
+<link rel="canonical" href="https://meridianscar.com/progression/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meridianscar Online">
+<meta property="og:url" content="https://meridianscar.com/progression/">
+<meta property="og:title" content="Progression &amp; World Depth · Meridianscar Online">
+<meta property="og:description" content="From four twigs to the Last Survey Lamp. Explore a solo route with over 800 hours of adventure across eleven layers.">
+<meta property="og:image" content="https://meridianscar.com/assets/art/meridianscar/social-card.jpg">
+<link rel="icon" href="../assets/art/meridianscar/mso-icon-32.png">
+<link rel="apple-touch-icon" href="../assets/art/meridianscar/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/guide.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/voyage.css">
+<link rel="stylesheet" href="../assets/meridian.css">
+<style>
+.progression{padding-block:clamp(14px,2vw,26px) 30px}
+.progression .arrival .welcome{width:min(57%,750px);padding:clamp(30px,3.5vw,54px)}
+.progression .arrival h1{font-size:clamp(3.6rem,5.75vw,5.6rem);margin:16px 0}
+.progression .arrival h1 span{font-size:.53em;line-height:1.1;margin-top:6px;max-width:22ch;text-wrap:balance}
+.progression .arrival p{max-width:44ch;font-size:clamp(1rem,1.16vw,1.125rem);margin-bottom:22px}
+.progression .arrival:before{background:linear-gradient(90deg,#08131e 0%,#0a1823 27%,#0a1823ec 37%,#0a18239c 49%,transparent 71%),linear-gradient(0deg,#0815208a,transparent 23%)}
+.progression section+section{margin-top:clamp(32px,3.5vw,54px)}
+.progression h2{font:600 clamp(1.75rem,2.6vw,2.65rem)/1.15 var(--serif);letter-spacing:-.035em;color:var(--pale);margin:0}
+.progression h3{font:600 clamp(1.35rem,1.7vw,1.65rem)/1.13 var(--serif);letter-spacing:-.02em;color:var(--pale);margin:0}
+.progression .intro{margin:8px 0 0;max-width:80ch;color:#c2d0da}
+.figures,.stages,.activities{display:grid;gap:clamp(12px,1.45vw,22px);padding:0;margin:20px 0 0;list-style:none}
+.figures{grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.figures>div,.stages li,.activities article{background:#122331;border:1px solid #384c56;border-radius:5px;overflow:hidden}
+.figures>div{display:flex;align-items:center;flex-direction:column;padding:19px 6px 16px;text-align:center;justify-content:flex-start}
+.figures dt{order:2;color:#cad9e1;font-size:.9rem}
+.figures dd{margin:0;display:flex;align-items:center;gap:8px;min-height:44px;color:#fff0ca;font:600 clamp(1.9rem,2.5vw,2.5rem)/1.2 var(--serif)}
+.figures img,.activities img{image-rendering:pixelated}
+.figures .duration{grid-column:span 2;background:#1c303d;border-color:#8e7951}
+.figures .duration dd{color:var(--bright)}
+.figures dt span{display:block;font-size:.81rem;color:#a8d7d6;margin-top:3px}
+.stages{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stages li{display:flex;flex-direction:column}
+.stages figure{position:relative;margin:0;border-bottom:1px solid #a69b715e}
+.stages figure img{width:100%;height:auto;aspect-ratio:1.86;object-fit:cover;display:block;image-rendering:pixelated}
+.stages figcaption{position:absolute;bottom:11px;left:13px;font-size:.91rem;font-weight:600;letter-spacing:.015em;background:#08131eef;padding:5px 11px;border:1px solid #eacc8b63;color:#ffe2a2;border-radius:4px}
+.stages h3{padding:20px 18px 0}
+.stages p,.activities p,.estimates p{font-size:1rem;color:#cbd8e0;line-height:1.59}
+.stages p{padding:0 18px;margin:10px 0 18px}
+.stages .reached{padding:13px 0 15px;margin:auto 18px 0;color:#98dcd5;font-weight:600;font-size:.89rem;line-height:1.6;border-top:1px solid var(--rule)}
+.activities{grid-template-columns:repeat(2,minmax(0,1fr))}
+.activities article{padding:clamp(18px,2vw,29px)}
+.activities h3{display:flex;gap:12px;align-items:center}
+.activities p{margin:13px 0 0}
+.activities .time{display:block;color:var(--bright);font-weight:600;margin-top:17px}
+.trades{margin:13px 0 0;display:flex;gap:4px 16px;flex-wrap:wrap;color:#cbd8e0}
+.trades div{display:flex;gap:6px}.trades dd{margin:0;color:#f9e2b4}
+.estimates{padding:clamp(22px,3vw,44px) 0 8px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 2fr;gap:20px}
+.estimates h2{margin:8px 0 0}.estimates p{margin:0 0 14px;max-width:79ch}
+.estimates a{font-weight:600}
+@media(max-width:1150px){
+ .figures{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .figures .duration{justify-content:center;grid-row:span 2;grid-column:span 1}
+ .figures .duration dd{display:block;font-size:clamp(2rem,4.1vw,3.25rem)}
+ .figures .duration dd img{display:block;margin:0 auto 10px;width:64px;height:64px}
+ .figures .duration dt{max-width:16ch}
+ .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .progression .arrival .welcome{width:61%}
+ .progression .arrival:before{background:linear-gradient(90deg,#0a1823 29%,#0a1823e6 42%,#0a1823a8 54%,transparent 77%)}
+}
+@media(max-width:850px){
+ .progression .arrival .welcome{width:69%}
+ .progression .arrival h1{font-size:3.5rem}
+ .progression .arrival:before{background:linear-gradient(90deg,#0a1823 30%,#0a1823ec 44%,#0a1823a8 59%,transparent 88%)}
+ .estimates{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .progression .arrival .welcome{width:100%;padding:8px 22px 26px}
+ .progression .arrival:before{background:linear-gradient(0deg,#0a1823 5%,transparent 45%) top/100% clamp(217px,45vw,342px) no-repeat}
+ .progression .arrival h1{font-size:clamp(2.35rem,10.1vw,3.7rem);line-height:1.04;margin:13px 0}
+ .progression .arrival h1 span{display:block;font-size:.59em;margin-top:5px;max-width:26ch}
+ .progression .arrival p{font-size:.975rem;max-width:52ch}
+ .figures{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .figures>div{padding:14px 6px}
+ .figures .duration{grid-column:1/-1;grid-row:auto}
+ .figures .duration dd{display:flex;font-size:2.3rem}
+ .figures .duration dd img{width:40px;height:40px;margin:0}
+ .figures .duration dt{max-width:none}
+ .activities{grid-template-columns:1fr}
+}
+@media(max-width:560px){.stages{grid-template-columns:1fr}}
+@media(max-width:420px){.progression .arrival .action{font-size:.85rem;padding:9px 7px}}
+</style>
+</head><body><a class="skip" href="#content">Skip to content</a>
+<nav class="voyage" aria-label="Meridianscar Online"><div class="voyage-row"><a class="voyage-mark" href="../index.html#home" aria-label="Back to Meridianscar.com"><img src="../assets/art/meridianscar/mso-icon-64.png" width="36" height="36" alt=""><span>Meridianscar<small>Online</small></span></a>
+ <a href="../index.html#home" class="">Home</a><a href="../gameplay/index.html" class="">Videos &amp; Pictures</a><a href="../players_guide/index.html#callings" class=""><span class="voyage-long">Player’s Guide</span><span class="voyage-short">Guide</span></a><a href="../index.html#atlas" class="voyage-wide">World Atlas</a><a href="../progression/index.html" class="voyage-wide" aria-current="page">Progression</a><a href="../index.html#updates" class="voyage-wide">What’s new</a><a href="../index.html#play" class="voyage-play">Play</a>
+ <details><summary>More ▾</summary><div><a href="../index.html#atlas" class="">World Atlas</a><a href="../progression/index.html" aria-current="page">Progression</a><a href="../index.html#handbook" class="">First steps</a><a href="../index.html#journey" class="">The story</a><a href="../index.html#updates" class="">What’s new</a><a href="../index.html#play" class="">Play on BYOND</a></div></details></div></nav>
+<script>(()=>{const bar=document.querySelector('.voyage'),tray=bar.querySelector('details');document.addEventListener('click',e=>{if(!tray.querySelector('summary').contains(e.target))tray.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tray.open){tray.open=false;tray.querySelector('summary').focus()}})})()</script>
+<main id="content" class="wrap progression" tabindex="-1">
+<section class="arrival" aria-labelledby="title">
+  <img class="scene" fetchpriority="high" src="../assets/field/599/bellglass.webp" width="1024" height="576" alt="Wooden walkways surround the glowing Waystone at Bellglass Crossing.">
+  <div class="welcome">
+    <div class="kicker">Progression &amp; World Depth</div>
+    <h1 id="title">Over 800 hours <span>of solo progression, exploration and discovery.</span></h1>
+    <p>In a 20–40 hour campaign, you’d be nearing the credits. Here, you’re still on the road to level 100. Bring Mara four twigs to mend the Reedwick ferry and you’ll learn a gateway you can still use hundreds of levels later.</p>
+    <div class="hero-actions"><a class="action gold" href="#milestones">See milestones ↓</a><a class="action clear" href="#breakdown">Where time goes</a></div>
+  </div>
+  <a class="compass-tag" href="../index.html#atlas/7/187/181?zoom=90"><span>Layer 7</span> Bellglass Crossing ↗</a>
+</section>
+<section aria-labelledby="world">
+  <h2 id="world">The world at a glance</h2>
+  <dl class="figures">
+    <div class="duration"><dt>Estimated solo adventure<span>About 413 days at 2 hours a day</span></dt><dd><img src="../assets/sprites/calling-barbarian.png" alt="" width="40" height="40">≈826 hours</dd></div>
+    <div><dt>Character levels</dt><dd><img src="../assets/sprites/ui-character.png" alt="" width="32" height="32">500</dd></div>
+    <div><dt>Trade skills<span>Rank 100 each</span></dt><dd><img src="../assets/sprites/ui-craft.png" alt="" width="32" height="32">5</dd></div>
+    <div><dt>Quest objectives<span>Includes 101 Artisan Commissions</span></dt><dd><img src="../assets/sprites/ui-quests.png" alt="" width="32" height="32">248</dd></div>
+    <div><dt>Interactive field sites</dt><dd><img src="../assets/sprites/ui-torch.png" alt="" width="32" height="32">163</dd></div>
+    <div><dt>Permanent relics</dt><dd><img src="../assets/sprites/ui-bag.png" alt="" width="32" height="32">33</dd></div>
+    <div><dt>World layers</dt><dd><img src="../assets/sprites/ui-atlas.png" alt="" width="32" height="32">11</dd></div>
+  </dl>
+</section>
+<section id="milestones" aria-labelledby="milestone-heading">
+  <h2 id="milestone-heading">Choose Your Next Milestone</h2>
+  <p class="intro">Follow one solo Barbarian from Tutorial Island to the Last Meridian Vault. Hours, sites and relics count from the start of the journey.</p>
+  <ol class="stages">
+    <li>
+      <figure><img src="../assets/field/599/reedwick.webp" loading="lazy" width="960" height="544" alt="The Rumor Board and market square at Reedwick."><figcaption>0–68 hours</figcaption></figure>
+      <h3>Early Journey</h3>
+      <p>Graduate from Tutorial Island, sail to Loriel and follow the road to Reedwick. Pick up a bounty before you leave the square.</p>
+      <div class="reached">Level 100 · 24 sites · 6 relics</div>
+    </li>
+    <li>
+      <figure><img src="../assets/field/599/frostmere.webp" loading="lazy" width="832" height="448" alt="Snow and blue water surround the Frostmere sanctuary."><figcaption>68–433 hours</figcaption></figure>
+      <h3>The Road to Prestige</h3>
+      <p>Cook three perch for the Frostmere watch. At level 300, meet Iven in Starfall Reach to begin the Meridian Watch trial.</p>
+      <div class="reached">Level 300 · 85 sites · 17 relics</div>
+    </li>
+    <li>
+      <figure><img src="../assets/field/599/watchfire.webp" loading="lazy" width="1024" height="576" alt="The blue Waystone and lamplit streets of Watchfire Hold."><figcaption>433–715 hours</figcaption></figure>
+      <h3>Endgame Mastery</h3>
+      <p>Take the Barbarian oath and earn two seals in the Hollow Observatory. Cross into the upper cities on foot to unlock the way back.</p>
+      <div class="reached">Level 451 · 142 sites · 27 relics</div>
+    </li>
+    <li>
+      <figure><img src="../assets/field/599/vault.webp" loading="lazy" width="992" height="544" alt="A narrow bridge crosses the depths of the Last Meridian Vault."><figcaption>715–826 hours</figcaption></figure>
+      <h3>The Completionist</h3>
+      <p>Enter the final regions from level 481. Master all five trades, finish all 248 objectives and relight the Last Survey Lamp for your final relic.</p>
+      <div class="reached">Level 500 · 163 sites · 33 relics</div>
+    </li>
+  </ol>
+</section>
+<section id="breakdown" aria-labelledby="time-heading">
+  <h2 id="time-heading">Where the hours go</h2>
+  <p class="intro">Every hour below is part of the same solo journey. Times are rounded.</p>
+  <div class="activities">
+    <article>
+      <h3><img src="../assets/sprites/emblem-barbarian.png" width="32" height="32" alt="">Character progression</h3>
+      <strong class="time">About 494 hours of leveling hunts</strong>
+      <p>Allow about 207 hours for levels 1–300 and another 287 hours for levels 301–500. You’ll also earn experience from quests and elite encounters as you travel.</p>
+    </article>
+    <article>
+      <h3><img src="../assets/sprites/ui-skills.png" width="32" height="32" alt="">Five trades to rank 100</h3>
+      <strong class="time">About 109 hours combined</strong>
+      <dl class="trades">
+        <div><dt>Fishing</dt><dd>19 h</dd></div><div><dt>Mining</dt><dd>20 h</dd></div><div><dt>Woodcutting</dt><dd>17 h</dd></div><div><dt>Crafting</dt><dd>22 h</dd></div><div><dt>Cooking</dt><dd>31 h</dd></div>
+      </dl>
+    </article>
+    <article>
+      <h3><img src="../assets/sprites/ui-quests.png" width="32" height="32" alt="">Quests &amp; field sites</h3>
+      <strong class="time">About 22 hours on quests and 1.4 hours at sites</strong>
+      <p>The 248 objectives include 101 Artisan Commissions. Time at the 163 sites covers encounters and discoveries, including all 33 relics from the Ferryman’s Knot to the Last Survey Lamp. Getting there counts as travel.</p>
+    </article>
+    <article>
+      <h3><img src="../assets/sprites/ui-atlas.png" width="32" height="32" alt="">Travel &amp; supplies</h3>
+      <strong class="time">About 199 hours on the road and in town</strong>
+      <p>Learn city gateways and use the 17-destination Waystone network to shorten return trips. This time also covers gear repairs, banking, restocking, sorting your pack and getting back on your feet after a defeat.</p>
+    </article>
+  </div>
+</section>
+<section class="estimates" aria-labelledby="estimates-heading">
+  <div><div class="kicker">Build 600 · v509.24.0</div><h2 id="estimates-heading">About These Estimates</h2></div>
+  <div>
+    <p>We estimated active play for a solo Barbarian at a regular pace, using the Atlas, learned gateways and affordable Waystones. A quest kill helps you level, repairs earn Crafting experience and fish you catch can go straight to the stove. Each of those activities counts once.</p>
+    <p>Two Halloween objectives and six Christmas objectives require their seasonal events. Waiting for those events can extend your journey. Your calling affects damage and recovery. A party can help with tough fights, and a detour to explore a new region can change your pace.</p>
+    <a href="../players_guide/index.html#callings">Meet the seven callings →</a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap footer-row"><span>Meridianscar Online · v509.24.0</span><a href="../index.html#home">Back to Meridianscar.com</a><a href="../index.html#feedback">Send feedback</a><a href="../Credits_Licenses.md">Credits &amp; licences</a></div></footer>
+</body></html>

@@ -2,11 +2,17 @@
 
 **v509.23.0 · Build 599**
 
-[Watch the fight below Watchfire](https://meridianscar.com/) · [Start playing](https://meridianscar.com/#play) · [Open the Atlas](https://meridianscar.com/#atlas) · [Read the handbook](https://meridianscar.com/#handbook)
+[Watch Eight Levels Too Early](https://meridianscar.com/gameplay/#eight-levels-too-early) · [Start playing](https://meridianscar.com/#play) · [Open the Atlas](https://meridianscar.com/#atlas) · [Read the handbook](https://meridianscar.com/#handbook)
 
 If you’ve just come down from Tutorial Island, stop by the fountain in Loriel and read the board just southwest of it. Take [Willowbank Cut](https://meridianscar.com/#atlas/3/64/85/pd21c551784633?zoom=85) for Reedwick. If your friends are waiting in Ecaria, take [the cave road](https://meridianscar.com/#atlas/3/111/31/p4f1d1fe7bad8a?zoom=85) instead. You can send either map link to the rest of your party.
 
 [Videos and pictures of gameplay](gameplay/index.html) · [Try on gear](gameplay/index.html#outfitter) · [Player’s Guide](players_guide/index.html#callings)
+
+## Eight Levels Too Early
+
+A Green Slimeball just killed Vioi. The freshly respawned Barbarian leaves Loriel at level 2, slips through Willowbank Cut and heads for the Tavel Hinterlands. Watch the [last three seconds](https://meridianscar.com/assets/video/eight-levels-too-early.mp4#t=46) for the level range at Founders’ Ancient Ruins.
+
+[Find the entrance](https://meridianscar.com/#atlas/1/22/94/pfounders1?zoom=85) · [Meet the Barbarian](https://meridianscar.com/#record/calling.barbarian) · [Watch the fight below Watchfire](https://meridianscar.com/gameplay/#earlier-films)
 
 ## The Living World Overhaul
 

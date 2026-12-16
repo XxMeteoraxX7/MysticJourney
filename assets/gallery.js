@@ -20,6 +20,7 @@ function film(item){
 }
 const album=el('photo');let slide=0, list=[];
 function show(pictures,idx){
+ document.querySelectorAll('video').forEach(video=>video.pause());
  list=pictures;slide=(idx+list.length)%list.length;
  const item=list[slide];
  el('position').textContent=(slide+1)+' of '+list.length;
@@ -51,9 +52,10 @@ function display(grid,rows){
  });
 }
 async function init(){
- const r=await fetch('media.json?v=599');if(!r.ok)throw Error('Album unavailable');
+ const r=await fetch('media.json?v=599-run');if(!r.ok)throw Error('Album unavailable');
  const items=await r.json(), scenes=items.filter(o=>o.group==='Landscapes');
- items.filter(o=>o.group==='Films').forEach(film);
+ // The featured film is in the HTML so it works before the album has loaded.
+ items.filter(o=>o.group==='Films' && !el(o.id)).forEach(film);
  const recent=items.filter(o=>o.group==='Living World');
  const filters=[['All',()=>true],['Landmarks',o=>o.category==='living_world_landmark'],['Hunts',o=>o.summoned],['People',o=>/wanderer|homesteader|hero/.test(o.category)],['Places',o=>/town|dungeon|shrine|cache/.test(o.category)]];
  const selectLiving=(name,test)=>{

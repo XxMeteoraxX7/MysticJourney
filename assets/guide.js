@@ -125,7 +125,7 @@ async function render(force=false){
   mark(section);
   if(!force && (previous!==section || el('page-'+section)))window.scrollTo(0,0);
   if(isHome){replace(view);return;}
-  home.querySelector('video').pause();
+  home.querySelectorAll('video').forEach(video => video.pause());
   const page=el('page-'+section);
   if(page && page.tagName==='TEMPLATE'){
     if(ui)ui.destroy();
@@ -181,7 +181,7 @@ const shot=el('shot');
 for(const link of document.querySelectorAll('[data-still]'))link.addEventListener('click',event=>{
  if(!shot.showModal||event.ctrlKey||event.metaKey||event.shiftKey)return;
  event.preventDefault();
- home.querySelector('video').pause();
+ home.querySelectorAll('video').forEach(video => video.pause());
  const src=link.querySelector('img');
  shot.querySelector('img').src=src.src;shot.querySelector('img').alt=src.alt;
  shot.querySelector('p').textContent=src.alt+' · Meridianscar Online · Build 584';shot.showModal();

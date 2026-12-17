@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a131d">
+<title>The Living Count · Meridianscar Online</title>
+<meta name="description" content="The Living Count, a Meridianscar Online novella in four acts and nineteen chapters.">
+<link rel="canonical" href="https://meridianscar.com/story/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meridianscar Online">
+<meta property="og:url" content="https://meridianscar.com/story/">
+<meta property="og:title" content="The Living Count · Meridianscar Online">
+<meta property="og:description" content="The Living Count, a Meridianscar Online novella in four acts and nineteen chapters.">
+<meta property="og:image" content="https://meridianscar.com/assets/art/meridianscar/social-card.jpg">
+<link rel="icon" href="../assets/art/meridianscar/mso-icon-32.png">
+<link rel="apple-touch-icon" href="../assets/art/meridianscar/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/guide.css">
+<link rel="stylesheet" href="../assets/edition.css">
+<link rel="stylesheet" href="../assets/voyage.css">
+<link rel="stylesheet" href="../assets/meridian.css">
+<style>
+/* Scoped to this page. Navigation, type, buttons and footer use the site styles. */
+.living-count{padding-block:clamp(14px,2vw,26px) 34px}
+.living-count .arrival{min-height:0}
+.living-count .arrival .scene{width:76%;object-position:50% 39%;image-rendering:auto;transform:scaleX(-1)}
+.living-count .arrival:before{background:linear-gradient(90deg,#08131e 0%,#0a1823 25%,#0a1823ed 34%,#0a182368 51%,transparent 68%),linear-gradient(0deg,#08152080,transparent 42%)}
+.living-count .arrival .welcome{width:62%;padding:clamp(32px,3.15vw,50px) clamp(30px,4vw,64px)}
+.living-count .arrival h1{margin:16px 0 10px;font-size:clamp(2.7rem,5.2vw,5rem);line-height:1.04}
+.living-count .arrival h1 span{display:inline;font-size:inherit;letter-spacing:inherit}
+.living-count .arrival p{margin:0 0 24px;color:#d2dee6;font-size:clamp(1.02rem,1.26vw,1.2rem)}
+.lc-reader{display:grid;grid-template-columns:clamp(264px,23vw,302px) minmax(0,1fr);gap:clamp(34px,5vw,84px);max-width:1110px;align-items:start;margin:clamp(28px,3.4vw,50px) auto 0}
+.lc-index{position:sticky;top:calc(var(--voyage-height) + 18px);align-self:start;background:#0d1a27;border:1px solid #374653;border-radius:6px;z-index:3}
+.lc-index summary{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;list-style:none;color:var(--pale);font:600 1.4rem/1.1 var(--serif);letter-spacing:-.025em}
+.lc-index summary::-webkit-details-marker{display:none}
+.lc-index:not(.enhanced) .lc-position{visibility:hidden}
+.lc-position,.lc-number,.lc-act{font:600 .735rem/1.45 DMSans,"Segoe UI",sans-serif;letter-spacing:.11em;text-transform:uppercase}
+.lc-position{font-variant-numeric:tabular-nums;color:#9fc9c8;letter-spacing:.08em}
+.lc-links{border-top:1px solid #2f424e;padding:10px 9px 14px;max-height:calc(100vh - var(--voyage-height) - 96px);max-height:calc(100dvh - var(--voyage-height) - 96px);overflow:auto;scrollbar-width:thin;scrollbar-color:#476168 transparent;overscroll-behavior:contain}
+.lc-act{margin:15px 10px 5px;font-size:.705rem;letter-spacing:.08em;color:#8ed3cb}
+.lc-links a{display:grid;grid-template-columns:27px 1fr;padding:7px 9px;align-items:baseline;color:#ccd8df;line-height:1.35;font-size:.925rem;border-left:2px solid transparent;border-radius:2px}
+.lc-links a span{font-size:.78rem;font-variant-numeric:tabular-nums;color:#97abb7}
+.lc-links a:hover,.lc-links a:focus-visible{background:#192c39;color:#ffe3ac;text-decoration:none}
+.lc-links a[aria-current],.lc-links a[aria-current] span{background:#1b303c;color:#ffdc93;border-color:#e3bc77}
+.lc-text{min-width:0;max-width:66ch;font-size:clamp(1.0625rem,.96rem + .27vw,1.19rem);line-height:1.8;color:#dbe2e7;overflow-wrap:break-word}
+.lc-chapter:focus{outline:none}
+.lc-chapter+.lc-chapter{margin-top:clamp(42px,5vw,70px);border-top:1px solid var(--rule);padding-top:clamp(28px,3.65vw,50px)}
+.lc-part{font:600 clamp(1.35rem,2.1vw,1.8rem)/1.25 var(--serif);color:var(--bright);margin:0 0 26px;letter-spacing:-.015em}
+.lc-number{color:#90d9d1;letter-spacing:.16em;display:flex;align-items:center;gap:13px;margin:6px 0 13px}
+.lc-number:after{content:"";width:48px;height:1px;background:#bb9f6c}
+.lc-title{font:600 clamp(2.1rem,3.15vw,3.1rem)/1.1 var(--serif);letter-spacing:-.035em;color:var(--pale);text-wrap:balance;margin:0 0 .57em}
+.lc-text p{margin:0 0 1.08em}
+.lc-text p:last-child{margin-bottom:0}
+.lc-end{margin:44px auto 0;text-align:center;font-size:.95rem}
+.lc-end a{display:inline-block;min-height:44px;padding:10px 16px}
+@media(min-width:901px){
+ .lc-index summary{pointer-events:none}
+ .lc-index details:not([open]) summary{pointer-events:auto;cursor:pointer}
+}
+@media(max-width:900px){
+ .lc-reader{display:block;margin-top:18px;max-width:43rem}
+ .lc-index{top:var(--voyage-height);margin-bottom:28px;box-shadow:0 8px 18px #07121a66}
+ .lc-index summary{cursor:pointer;padding:13px 16px;font-size:1.2rem}
+ .lc-position{display:flex;align-items:center;gap:14px}
+ .lc-position:after{content:"";width:7px;height:7px;border:solid var(--bright);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+ .lc-index details[open] .lc-position:after{transform:translateY(2px) rotate(225deg)}
+ .lc-links{max-height:calc(100vh - var(--voyage-height) - 74px);max-height:calc(100dvh - var(--voyage-height) - 74px);background:#0d1a27}
+ .lc-index:not(.enhanced){position:static}
+ .lc-index.enhanced .lc-links{position:absolute;top:100%;left:-1px;right:-1px;border:1px solid #374653;box-shadow:0 14px 30px #030a13a8;border-radius:0 0 6px 6px}
+ .lc-links a{padding:11px 10px;min-height:44px;font-size:1rem}
+ .lc-text{margin-inline:auto}
+ .lc-chapter{scroll-margin-top:54px}
+}
+@media(max-width:700px){
+ .living-count .arrival{padding-top:clamp(116px,32vw,216px);background:#0a1823}
+ .living-count .arrival .scene{width:100%;height:clamp(155px,43vw,280px);transform:none;object-position:center 30%}
+ .living-count .arrival:before{background:linear-gradient(0deg,#0a1823 0%,#0a1823bc 17%,transparent 60%) top/100% clamp(156px,43vw,281px) no-repeat}
+ .living-count .arrival .welcome{width:100%;padding:8px clamp(18px,5vw,30px) 24px}
+ .living-count .arrival h1{margin:12px 0 5px;font-size:clamp(1.9rem,10.4vw,3.5rem)}
+ .living-count .arrival p{font-size:.96rem;margin:0 0 18px}
+ .living-count .arrival .action{padding:9px 7px;font-size:.86rem;gap:7px}
+ .lc-text{line-height:1.73}
+ .lc-chapter+.lc-chapter{margin-top:35px;padding-top:24px}
+}
+@media(max-width:361px){.living-count .arrival .action{font-size:.79rem;gap:4px;padding-inline:4px}}
+@media print{
+ .lc-index,.living-count .hero-actions,.living-count .arrival .scene,.lc-end{display:none}
+ .lc-reader{display:block}
+ .lc-chapter+.lc-chapter{break-before:page}
+ .living-count .arrival{padding-top:0}
+ .living-count .arrival:before,.living-count .arrival:after{content:none}
+ .lc-text,.living-count .arrival{max-width:none}
+}
+</style>
+</head><body><a class="skip" href="#content">Skip to content</a>
+<nav class="voyage" aria-label="Meridianscar Online"><div class="voyage-row"><a class="voyage-mark" href="../index.html#home" aria-label="Back to Meridianscar.com"><img src="../assets/art/meridianscar/mso-icon-64.png" width="36" height="36" alt=""><span>Meridianscar<small>Online</small></span></a>
+ <a href="../index.html#home" class="">Home</a><a href="../gameplay/index.html" class="">Videos &amp; Pictures</a><a href="../players_guide/index.html#callings" class=""><span class="voyage-long">Player’s Guide</span><span class="voyage-short">Guide</span></a><a href="../index.html#atlas" class="voyage-wide">World Atlas</a><a href="../progression/index.html" class="voyage-wide">Progression</a><a href="../story/index.html" class="" title="The Living Count" aria-current="page">Novella</a><a href="../index.html#updates" class="voyage-wide">What’s new</a><a href="../index.html#play" class="voyage-play">Play</a>
+ <details><summary>More ▾</summary><div><a href="../index.html#atlas" class="">World Atlas</a><a href="../progression/index.html">Progression</a><a href="../index.html#handbook" class="">First steps</a><a href="../index.html#journey" class="">The story</a><a href="../index.html#updates" class="">What’s new</a><a href="../index.html#play" class="">Play on BYOND</a></div></details></div></nav>
+<script>(()=>{const bar=document.querySelector('.voyage'),tray=bar.querySelector('details');document.addEventListener('click',e=>{if(!tray.querySelector('summary').contains(e.target))tray.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tray.open){tray.open=false;tray.querySelector('summary').focus()}})})()</script>
+<main class="wrap living-count" id="content" tabindex="-1">
+<header class="arrival" aria-labelledby="book-title">
+  <img class="scene" fetchpriority="high" src="../assets/art/loriel-at-dusk-1280.webp" srcset="../assets/art/loriel-at-dusk-720.webp 720w, ../assets/art/loriel-at-dusk-1280.webp 1280w, ../assets/art/loriel-at-dusk-1760.webp 1760w" sizes="(max-width:700px) 95vw, (max-width:1504px) 70vw, 1050px" width="1280" height="512" alt="">
+  <div class="welcome">
+    <div class="kicker">4 acts · 19 chapters</div>
+    <h1 id="book-title">The Living <span>Count</span></h1>
+    <p>A Meridianscar Online novella</p>
+    <div class="hero-actions">
+      <a href="#chapter-01" class="action gold">Start reading <span aria-hidden="true">↓</span></a>
+      <a href="MSO-600-Lore-Short-Novel.pdf" download class="action clear"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download PDF</a>
+    </div>
+  </div>
+</header>
+<div class="lc-reader">
+<nav class="lc-index" aria-label="Chapters">
+  <details open>
+    <summary><span>Chapters</span><span class="lc-position" aria-hidden="true">01 / 19</span></summary>
+    <div class="lc-links">
+      <a href="#chapter-01"><span>01</span>The World Before</a>
+      <div class="lc-act">Act I · The Old Realms</div>
+      <a href="#chapter-02"><span>02</span>A Pick to Give Back</a>
+      <a href="#chapter-03"><span>03</span>What Came Home</a>
+      <a href="#chapter-04"><span>04</span>Two Kinds of Tally</a>
+      <a href="#chapter-05"><span>05</span>The Roll in the Chapel</a>
+      <a href="#chapter-06"><span>06</span>Below the Chalk</a>
+      <div class="lc-act">Act II · The Frontier Awakening</div>
+      <a href="#chapter-07"><span>07</span>The Cool Half</a>
+      <a href="#chapter-08"><span>08</span>One Hand Below</a>
+      <a href="#chapter-09"><span>09</span>What the Ferryman Wrote</a>
+      <a href="#chapter-10"><span>10</span>Within Reach</a>
+      <a href="#chapter-11"><span>11</span>The Second Reading</a>
+      <div class="lc-act">Act III · The Meridian Opening</div>
+      <a href="#chapter-12"><span>12</span>A Week’s Wages</a>
+      <a href="#chapter-13"><span>13</span>When to Cast Off</a>
+      <a href="#chapter-14"><span>14</span>Both Fares</a>
+      <a href="#chapter-15"><span>15</span>The Same North</a>
+      <a href="#chapter-16"><span>16</span>The Other Copy</a>
+      <a href="#chapter-17"><span>17</span>A Hand on the Stay</a>
+      <a href="#chapter-18"><span>18</span>The Name Beside the Cut</a>
+      <div class="lc-act">Act IV · The Sealed Era</div>
+      <a href="#chapter-19"><span>19</span>The Nearest Window</a>
+    </div>
+  </details>
+</nav>
+<article class="lc-text" aria-labelledby="book-title">
+<section class="lc-chapter" id="chapter-01" aria-labelledby="chapter-01-title" tabindex="-1">
+  <div class="lc-number">Chapter 01</div>
+  <h2 id="chapter-01-title" class="lc-title">The World Before</h2>
+  <p>Before the Ancestor War, a man standing at the charter court in Tavel could have told you how the bells sounded.</p>
+  <p>Hett had it from his grandfather. When I met Hett, he could tell a driver what to buy for the bridge road and where to look after dark to see the craters shining. The part I wanted, how it had sounded to stand in the middle of the court on an ordinary day, lay just beyond the reach of the story.</p>
+  <p>There was a time when a surveyor could take a bearing from Starfall Reach and another surveyor, a long way off, could use it. They had a name for the line they measured from. The Meridian. They cut their readings into plates, kept instruments under a dome and taught travelers to know a Waystone when they came to one.</p>
+  <p>I know a little about the work now. I have seen what a hundred hands can do to a single stay.</p>
+  <p>About the war I know less. Two companies turned at the muster wall. There the account takes a curious turn of its own. Embers fell in a line, and the line bent after each name was spoken. When the fighting was over the route of an old company could still be traced in the cracks below the wall.</p>
+  <p>The Charter Bell fell through its stair.</p>
+  <p>Get that part right, if you tell it. I had always pictured a bell lying on its side at the foot of a flight of steps. Then I saw what had become of the Armoury. The blast had thrown the wall out. Its footings had gone the other way, in toward the blast. The masons who lived through it could give no account of how the ground had done that.</p>
+  <p>The carters took the survivors north. They kept the lanterns covered against the smoke. Before dawn the rain got the better of the fires, all except for a blue light in stones where nobody had ever laid a hearth. Violet seams ran along the old road.</p>
+  <p>In the court the Waystone still answered. The people who could walk left it standing for the others.</p>
+  <p>Who had called those companies to the wall? What had been said before the first name? In all my traveling I never found a witness who could answer either question. There is a temptation to put the whole course of a war into the hole left by a bell. I have stood beside it. There is room.</p>
+  <p>In the years that followed, surveyors went back to work. A road would run as far as a cut in the rock and start again somewhere a person on that road could no longer reach. A gate stood apart from the passage it had served. The field crews had a short name for all those breaks. They called them the scar.</p>
+  <p>The living kept their own account of what still worked. A mill could send boards down to a landing. A message could go through a mountain pass. A light at the turn of a winter road could tell a courier where the shore ended and the water began.</p>
+  <p>And people kept arriving.</p>
+  <p>I came by way of an island, with water falling on either side of me and enough money to make a small mistake.</p>
+</section>
+<section class="lc-chapter" id="chapter-02" aria-labelledby="chapter-02-title" tabindex="-1">
+  <h2 class="lc-part">Act I · The Old Realms</h2>
+  <div class="lc-number">Chapter 02</div>
+  <h3 id="chapter-02-title" class="lc-title">A Pick to Give Back</h3>
+  <p>The blue seal was under my feet. I stood between the falls until I could pick out the separate sound of each one. It made a difference which way I faced.</p>
+  <p>Lola Mason could have sent me on. For a little while that seemed the sensible thing to do. There was a priest down on the quay who would see me off when I had finished my lessons, and between him and me lay a good deal of work I was certain I knew how to do.</p>
+  <p>Then I read what I was to do at the anvil.</p>
+  <p>I had to mend a pick. I had yet to get one.</p>
+  <p>The lights led east from the Waystone Temple. At the market I paid five pieces of gold for a training pickaxe, five for a rod and five for a hatchet. The merchant would have the lot back when I left. I went on to the bank and put away a single piece of gold. Of all the things I did on Tutorial Island I remember that deposit most clearly. I had just spent fifteen times as much to borrow three tools. It was a relief to know exactly where one coin was.</p>
+  <p>At the training ground I took up the practice of a Barbarian. In the northern war-clans a history has to be short enough to carry across a pass. The oldest answer to a war cry is another human voice. I liked the sound of that. I liked the prospect of standing close enough to a thing to see what it meant to do next.</p>
+  <p>I went east to the quarry. I faced into the rock and put the borrowed pick to work. Farther down the coast, at the end of the pier, I faced east again with the rod in my hands. There is very little to do about a fish that has yet to take the line. I had time to consider how much of my training so far had consisted of making sure I was facing the right way.</p>
+  <p>At the pine grove I turned north. The hatchet bit. From there the road took me to a bench where I made a fitting, and at last to the anvil.</p>
+  <p>Now the pick needed mending.</p>
+  <p>I took my time over it. The merchant was going to lend that pick again. Whoever used it next might be in a hurry to get to Loriel. They might go east without so much as looking at the head of the thing before they took their first swing.</p>
+  <p>There were two creatures I had to beat in the meadow, a Tree Hopper and a Fly. Of the two it was the Fly that tried my patience. I had come into the world with a fine opinion of fighting at close quarters. A fly at close quarters is still a fly.</p>
+  <p>Beyond the shops the grass ran down toward the south quay. I walked as far as I could before looking back. From there the island seemed small enough to get to know in an afternoon. I had spent most of my time on it thinking about the place I would go next.</p>
+  <p>The Exit Priest received me on the quay. The ten lessons were done. The tools went back. I left for Loriel.</p>
+  <p>For a long time I thought I would have another chance to go out on that pier.</p>
+</section>
+<section class="lc-chapter" id="chapter-03" aria-labelledby="chapter-03-title" tabindex="-1">
+  <div class="lc-number">Chapter 03</div>
+  <h3 id="chapter-03-title" class="lc-title">What Came Home</h3>
+  <p>“The fountain marks our way home.”</p>
+  <p>A guard in Loriel said that. I thought he meant it was a good place to meet.</p>
+  <p>On the road near the city Donnie McFlugal entrusted me with a box for Chris Redford. Donnie had every opportunity to say what was in it. All I could say with confidence on reaching the inn was that it was the very box he had given me. Chris took it, and I came away with gold and two sets of little bottles, five for health and five for mana.</p>
+  <p>I had carried something mysterious across country and the mystery had passed quite safely out of my hands.</p>
+  <p>Down by the water, Fisherman Fred had a much plainer request.</p>
+  <p>“Five fish for today's table.”</p>
+  <p>There were things a person might pull out of the water that Fred would never put on a table. I made sure of the five before I went to him. When he thanked me for feeding the crew, I found I was glad to know where the fish were going.</p>
+  <p>East of town Alexi the Miner needed iron. Five pieces made a delivery. I went back twice after the first lot. The pick I used now was my own, which made me a little less careful with it than I had been on the island. That lasted until I had to supply the iron for my own repair.</p>
+  <p>The Relic Keeper in Loriel had an entry in his book older than any other still open. Somebody had to get the Hobgoblin’s Rod back from the Renegade. I had been spending too much time with Fred. It took me a moment to understand what I was looking for.</p>
+  <p>It was a royal scepter, banded with iron.</p>
+  <p>I went after the Renegade and brought it back myself. I would have liked to see what the next line in the book said. By then the War Veteran wanted a bag of pixie dust and I had set my heart on the Swift Claws he offered in trade. I knew how people came to leave jobs unfinished.</p>
+  <p>There was work for a smith even in the shutters of Loriel. The workshop bought bronze hinges. When I was tired of the bank and the mine I would look at the work people had posted and try to guess what they had run short of by what they were willing to pay for. A commission could take me out over the same ground I had just covered, looking at different things.</p>
+  <p>At the fountain I learned the distinction between the two ways out. There was a fare if you wanted the stone to put you down by a destination it knew. You could also ask for the Portal Hub. From there you chose a gate by walking onto it. People on the road spoke of going home as if it were a single act. Already there seemed to be a great many ways of doing it.</p>
+  <p>I learned what the guard had meant when I lost a fight.</p>
+  <p>I opened my eyes at the fountain. My hands worked. I could draw breath all the way down. I stayed there a little longer than I needed to, listening to the water fall into the same water over and over again.</p>
+  <p>Someone else had evidently been thinking about the sound.</p>
+  <p>“The fountain sounds like the ferry.”</p>
+  <p>It was Senn of the Last Ferry. In the course of our acquaintance I was to find him at lit inns and shelters far enough apart to make me wonder how he kept ahead of me. In Loriel he gave me a useful piece of information about an old cord.</p>
+  <p>“One knot for every cart from Tavel.”</p>
+  <p>I thought I understood the whole business then. Take the number of carts that left, find out how many arrived, see what the difference came to.</p>
+  <p>I wanted to do that small service for him. It seemed the sort of thing I could do in a day.</p>
+  <p>Southwest of the fountain the notices on the Rumor Board pointed me out toward the old roads. I took Willowbank Cut.</p>
+</section>
+<section class="lc-chapter" id="chapter-04" aria-labelledby="chapter-04-title" tabindex="-1">
+  <div class="lc-number">Chapter 04</div>
+  <h3 id="chapter-04-title" class="lc-title">Two Kinds of Tally</h3>
+  <p>There is a bend in Reedwick where you can tell who was there first, the road or the sawmill. Stand at the turn and carry the line of the street straight on in your mind. It goes through the mill.</p>
+  <p>The timber walls of the town sit on river stone. Upstream of the landing, the millrace does much of the work of keeping the place alive. Each spring somebody has to mend the landing all over again.</p>
+  <p>Mara the Ferrymaster could hear a peg working loose under the boards. The fault was a small one as far as my part in it went. I was to bring four twigs to pin the landing down. I came back with four, and in exchange for that little bundle I learned how to open a gateway to Reedwick.</p>
+  <p>It took me a while to appreciate what I had been paid. Years of road could come between me and that bend in the street. If I had the strength for the spell I could be there again.</p>
+  <p>Nell the Chandler kept rivets and fishing gear. At the workshop Tansy the Wright wanted to see what sort of board I could make. Two sound boards went to the deck. The river had been giving up amber under the reeds, too. I brought Mara two pieces and learned what went into a Reedward Ring.</p>
+  <p>I had begun to take an interest in the little white lines in the things I handled.</p>
+  <p>They showed on both faces of a block split at Slatehook Quarry. You could see the same mineral coming through the pegs of the ferry. When the deck lifted, the mark on the riverside post showed no rise in the water at all.</p>
+  <p>One of the people in town put it better than I could.</p>
+  <p>“The river leaned for a moment.”</p>
+  <p>On the road between Reedwick and Tavel, Scout Maren had two places for me to see. I went north to Crownwaters, where a blue bowl caught the first water above the ferry. Mira the Cook had wanted a taste of it. I drank, too. For some time after I left the bowl, my hurts kept easing as I walked.</p>
+  <p>West of town, in Splitwillow Wood, I found the ferryman’s knot.</p>
+  <p>I had expected to have to look for the end of the cord. The willow had taken care of that. A living shoot came up through the last loop. I got down close enough to see how the two held together. To take the cord away whole you would have had to do something to the tree.</p>
+  <p>I left it there.</p>
+  <p>The relief I felt after drinking at the bowl eventually passed. Something of the willow stayed with me. Every so often I could feel a little of my strength come back, even when the bowl was a long way behind me. That was the first of the permanent gifts I came to know on the road.</p>
+  <p>It was Scout Halden who gave me the other half of Senn’s errand. Down in Flintbraid Basin, water came up through a flint a carter had split to make a spark. I visited the spring, then went up to Slatehook Shelf to read the Charter Bell relief.</p>
+  <p>The cuts were there at the foot of the cliff. I knew what they were before I got near enough to read them. I put my finger on the first stroke, meaning to go along the row.</p>
+  <p>I was wrong about the cuts.</p>
+  <p>A cartwright had made one for each person who reached Reedwick.</p>
+  <p>I stood there thinking about the space in a cart. How many could ride if the driver walked? How many children could you put up beside someone who had to lie down? If the road was good enough to walk for a mile and bad for the next two, would the same people even be on the same cart when it arrived?</p>
+  <p>There was no sum I could do with those two numbers that would tell Senn what I had meant to tell him.</p>
+  <p>When I found him again I gave him what I had. A loop for a cart leaving. A stroke for a person arriving. A willow alive in the last of the loops.</p>
+  <p>What the ferrymen had promised one another on the morning the last ferry left, I was beginning to understand.</p>
+</section>
+<section class="lc-chapter" id="chapter-05" aria-labelledby="chapter-05-title" tabindex="-1">
+  <div class="lc-number">Chapter 05</div>
+  <h3 id="chapter-05-title" class="lc-title">The Roll in the Chapel</h3>
+  <p>The Reedwick board had a missing axle on it. At Eastwheel Terraces there were fresh claw marks in the copper rim of a split wheel. I turned it and had the Copperback to deal with.</p>
+  <p>I could have wished for another animal at Northglass.</p>
+  <p>There, under the glass of the escarpment, a voice was calling for one more cart.</p>
+  <p>I struck the seam. The thing that answered was known on the board as the Echo of the Last Hauler. I knew how to finish a bounty. I had no way of learning whether the voice belonged to anyone whose arrival had been cut in the slate.</p>
+  <p>I took the road to Hett’s fire.</p>
+  <p>The drovers knew the sound of a bad bearing on the planks of Drovers Span. What troubled them about the last three knocks was that the wagons had yet to reach the bridge. There was fresh grit on the returning axles. Near the span, Hett still carried the stock of his Tavel market, blades, shields, bandages and what a traveler needed to keep going.</p>
+  <p>“My grandfather told me how Tavel's bells sounded before the Ancestor War.”</p>
+  <p>That was as near as I came to hearing them.</p>
+  <p>I went down to see the court for myself. The terraces were broken. A remnant in the ash would move when I thought I had the road to myself. There were places where the shine from the ground was strong enough for me to make out the course of a crack after dark.</p>
+  <p>I saw the wall and the damage at the Armoury. I read the account of the rain. One of the old soundings gave directions for trying the depth of a cut after the ash had cooled. Lower a chain into it and the answer came from under the river.</p>
+  <p>I was still thinking of that chain when I took the high path toward the Founders’ Ancient Ruins.</p>
+  <p>At the first seal I could rest. Two inscriptions flanked a stone that had gone quiet. There had been another school here once. The shape of the old road made sense to me as soon as I followed it south.</p>
+  <p>First a market. Then a counting house.</p>
+  <p>I thought of the one piece of gold I had put away on the island.</p>
+  <p>In the market a First Bell Shade waited for the call that used to bring the next class out onto the road. The Ledger Warden kept the accounts of the ruined counting house. They say it knows every one of them except its own. Farther on a cold light guarded the last coal of the training hearth. The Keepers of the First Bell had plenty left to guard in those five rooms, even with the pupils gone.</p>
+  <p>Beyond the training hall lay the chapel. The altar was dangerous. I could hear the Undead Priest reading.</p>
+  <p>He had been the one to send travelers to Loriel. He was still going through the names of those who had left.</p>
+  <p>For a moment I was back at the south quay with the tools gone from my belt, ready to go just as soon as the living priest would let me. How little attention I had paid him. I had been looking past him at the water.</p>
+  <p>I listened as long as I dared. I had been so pleased with myself at Slatehook for noticing the difference between people and carts that I had missed another difference altogether.</p>
+  <p>This priest could tell me who had set out. Somewhere in Loriel there had to be people who knew who got there.</p>
+</section>
+<section class="lc-chapter" id="chapter-06" aria-labelledby="chapter-06-title" tabindex="-1">
+  <div class="lc-number">Chapter 06</div>
+  <h3 id="chapter-06-title" class="lc-title">Below the Chalk</h3>
+  <p>On my return I made a habit of looking inside the things people asked me to find. There were exceptions. I would still have left Donnie’s box alone.</p>
+  <p>At Rushwater Bend the flood had failed to get past Illa the Copyist’s wax seal. The ledger inside the drybox was sound. Nessa had left a flask under the last coil of wick in a watch tin on Brackenwatch Downs. I understood the placing of that flask. It was for the walk back.</p>
+  <p>Pell the Ropemaker could recognize a strand of his own cord out in the reeds of Lowbank Flats. It brought up a stoppered vial. On Grey Heron Moor I went looking for the crossing Orlo the Ferryman knew. A heron walked on the drowned weir with the fine assurance of a bird that could see where to put its feet.</p>
+  <p>The longer I stayed around the ferry the more the river seemed to be full of things people had put there for sensible reasons and lost sight of.</p>
+  <p>Mara’s landing bothered me. So did the grit on Hett’s axles. When I heard that the mill had shaken on a day without wind I went up past the cottages to Millrace Culvert.</p>
+  <p>The inspection walks divided at the sluices. I took one as far as the cistern and came back along the other. At low water the crew made a chalk line above each sluice. The marks gave me something to measure by.</p>
+  <p>At first I was standing too high to see anything out of the ordinary. I had to get below the lowest of the lines.</p>
+  <p>There was the white thread again.</p>
+  <p>I followed it with my eye along the wet stone. Then I looked at the water and followed the thread a second time.</p>
+  <p>It ran uphill against the current.</p>
+  <p>Down at the last sluice the mill hands had another difficulty. They kept a bell for each floodgate. The sign for the keeper in the ledger was a sluice wheel with three short cuts in it. I had seen enough marks by then to take all three seriously.</p>
+  <p>Two gates. Two bells. From the last cistern, a third answer.</p>
+  <p>For once I was in a position to say exactly what was wrong with a count.</p>
+  <p>I could have gone back to the landing and cut pegs for Mara until the trees gave out. Somewhere beyond the mill somebody must have split a stone and seen what I had seen in it. I wanted to find a person who had been keeping records for a long time, preferably in a place where the river could have nothing to do with them.</p>
+  <p>The road out through the prairie led to a town where people used to tell the hour by the sound of the forges.</p>
+</section>
+<section class="lc-chapter" id="chapter-07" aria-labelledby="chapter-07-title" tabindex="-1">
+  <h2 class="lc-part">Act II · The Frontier Awakening</h2>
+  <div class="lc-number">Chapter 07</div>
+  <h3 id="chapter-07-title" class="lc-title">The Cool Half</h3>
+  <p>In Arkelena I saw a map I could have worn over my shoulders. It belonged to Sorin the Trailwarden. He had threaded colored cords through the corners of a saddlecloth. One of them ran the course of the prairie road. Wherever a step had shifted under a horse, the riders tied a knot.</p>
+  <p>I ran my finger down it, thinking of the third answer at Millrace. I had come out here to get clear of the river. I appeared to have brought the trouble with me.</p>
+  <p>“The copper steps shook again.”</p>
+  <p>That was the news from the guard at Arkelena. I had a choice of roads. The double stakes went north toward Bellhouse, through the high grass. East lay the Copper Steps, and at the end of them a city where a person handy with a hammer could earn a good living. I went east.</p>
+  <p>One night on the road a pulse went out from my Sensing Stone. There was a rift open and a chest still under seal. I had a direction and an idea of the distance. I went looking for it.</p>
+  <p>By night even a creature that would leave you in peace at noon will come after you. I had a fight on my hands well before I got to the chest. I remember thinking, when I saw the night host gathered round it, how easy it would have been to turn and go back to the road. Then I was in among the Nightbound, trying to keep their leader in sight. We had to bring down the whole company before the seal would break.</p>
+  <p>I took my share and finished the walk by daylight. I had been thinking of spending the money on gear. When I heard the first hammer I wanted a hot meal.</p>
+  <p>At Cinderford four gold braziers stood about the Waystone. I knew the arrangement from the shrine at Loriel. For a moment, standing there getting my bearings, I had the pleasant sense of knowing my way about a strange city. I followed the sound of the hammers up from the caravan court.</p>
+  <p>At the Bellows Foundry I met Orrin the Foreman.</p>
+  <p>“One side of my crucible went cold. The other ran hot enough to spoil the pour. Bring six pieces of Iron Ore for a clean charge. I want to see where the heat enters.”</p>
+  <p>He had let the last charge cool overnight. Come morning, he could still bend the iron on one side with his tongs. On the other, Harl’s file had skipped clean off. They had broken a piece out of the lip to see how the lining had stood up to it.</p>
+  <p>I bent to look. A fine line of white glass ran through the brick. I followed it through the mortar, down to the ground and out into the yard.</p>
+  <p>By then I had seen a good deal of white stone. I was tempted to tell Orrin all about the riverbank and the seam in the amber. I went and dug him his six pieces of ore.</p>
+  <p>I spent enough time round the foundry to learn a clean temper on a piece of my own gear. I cast two good ingots for the next shift and came away with the use of the finer patterns. And I took a liking to Harl. He went round the foot of the furnace with a piece of chalk. Every time a flare reached one of his marks he wrote the hour beside it, so the smith who came on after him could pick up where he left off.</p>
+  <p>Down in the market Eda the Sifter had news of another damaged crucible.</p>
+  <p>“Try the crock and assay case on the Copper Steps. Our sifting crew left in a hurry.”</p>
+  <p>Their case was still there, a copper weight holding the lid down against the wind. Someone had found a use for the cool half of the cracked pot. I drank the water they had left in it.</p>
+  <p>Scout Corin, up on the Northwatch climb, wanted word of the crews who worked the country round the forges. I went out as far as Shalehorn Gorge. Cold water ran along a cut a surveyor had made in the shale before he died. On Sulphurcart Shelf I found the quarry hands’ wages tucked away under a feather from the high roost. I wondered how many of them had agreed that this was a safe place to keep their pay.</p>
+  <p>The glassblower’s ampoule at Glasswash Narrows took a little longer to put down. The sand under my boots had gone into the first windows in Cinderford. Inside the glass a blue bubble held a breath of the person who had blown it.</p>
+  <p>The quenching stone lay out on Bellows Ash Fan. The foundry apprentices had pressed their tongs into the slag while it was still soft. I tried fitting one impression to another. Every pair had left its own mark.</p>
+  <p>If I had the tongs, I thought, I could have found the mark that belonged to them among a hundred.</p>
+  <p>Orrin had a harder match for me to make.</p>
+</section>
+<section class="lc-chapter" id="chapter-08" aria-labelledby="chapter-08-title" tabindex="-1">
+  <div class="lc-number">Chapter 08</div>
+  <h3 id="chapter-08-title" class="lc-title">One Hand Below</h3>
+  <p>“See this white thread in the broken kiln brick? A scrap from Emberdeep has the same seam. Read the shift gauge for me. If the two breaks line up, the surveyors at Frostmere will know where to sound next.”</p>
+  <p>It was a long way back to Reedwick. By then I had learned the gateway to Cinderford, and I was glad to know I could come back to the foundry with the reading while it was still fresh in my mind.</p>
+  <p>East of Reedwick I took the Old Hauler Cut. At the mine I looked for the mark of the pump crew, a plumb bob hanging a little out of true. I knew enough about building by then to be uneasy at the sight of it. A wall could be out of true. A plumb line ought to hang straight wherever you took it.</p>
+  <p>I learned the sense of that mark at the pump face.</p>
+  <p>The bob swung before the Faultback Foreman took a step. I watched it for my warning. It did me more good there than it would have done against the Emberdeep Basilisk, which liked to keep enough ground between us to get a shot at me.</p>
+  <p>At the shift gauge a fresh growth of mineral crossed the old waterline. I read what the twelfth shift had left.</p>
+  <p>“Water one hand below the red line. White stone crosses the gauge. The same seam crosses the Quench and Sounding galleries. Shore the pump wall.”</p>
+  <p>I put my hand against the gauge. For the first time since I had started following the break I had a measure I could carry away with me, even if I lost everything I owned on the road.</p>
+  <p>Back at the foundry Orrin gave me a ring. Two lines met on the Foundry Seal. I could follow one round from the lip of the kiln and the other from the mark by the pump.</p>
+  <p>There was plenty to do close to home now. At Bellows Drift the crew had driven a wedge flush into a crack beside a loaded cart. By morning the wedge lay loose in the cart bed. The stone underneath had risen a hand’s breadth.</p>
+  <p>A hand again. I kept looking down at mine.</p>
+  <p>An axle had jumped the rail when the quarry shook. I brought Orrin twenty shard bolts for the crossbows of the escort holding the loaded tram. Then I went up the Cinderford road to see how far I could follow the slag rails into the Bellows Kiln.</p>
+  <p>Even between shifts there was a little charge in the heads of the rails over the buried flue. The crew stamped a pair of diverging grooves on every charge plate. Down on the iron apron of the Fulminant Taphammer I saw the bolt fork where the two old channels met. I knew then what the crew had drawn. Their last plate had moved with the furnace cold.</p>
+  <p>From the old kiln floor I went down into the Quench Gallery. A broken furnace chain hung across the drowned grate. The Warden of the Drowned Kiln kept count of the shifts by the hiss of stone cooling in water. I thought of the end of a shift in Cinderford. Once the smiths had shut every valve I had stood by the lowest quenching pan and counted three little shivers in it.</p>
+  <p>I was glad of a spell in the open on Corin’s business. At Blackbrand Timberline the harpeys had lined a strongbox with bright bits of foil. The steam from a pitch kettle smelled sweetly of the old windbreak. At Splitbrand Wash I found out what happened when a whole crew wanted to leave a single mark.</p>
+  <p>The burners’ seal went on every load of charcoal. A buyer had no way of telling whose had fetched the better price.</p>
+  <p>The cold chimney was the last place I looked. Ivena of the Red Thread, who traveled between the inns and yards of the two watches, had taken an interest in a family that left the steppe. She wanted me to read the hearth at Splitbrand and look for the keel of a ferry in the thaw.</p>
+  <p>The last family to go had bricked up a live coal inside the hearth. I kept my palm against the stone long enough to feel the warmth come through.</p>
+  <p>At the foundry a runner from Northwatch had brought a chip of lake ice. The bubbles in it lay at the very slant of the glass through Orrin’s brick. Harl wrapped the two pieces separately and scratched an arrow toward Starfall Reach on the lid of the box.</p>
+  <p>By the time the box came off the scales, the hearth had gone cold. The stone underneath was warm.</p>
+  <p>I took Northwatch Basalt Pass to Frostmere. I was wondering what kept the stone warm under a dead fire and where a family with a live one on the hearth had gone.</p>
+</section>
+<section class="lc-chapter" id="chapter-09" aria-labelledby="chapter-09-title" tabindex="-1">
+  <div class="lc-number">Chapter 09</div>
+  <h3 id="chapter-09-title" class="lc-title">What the Ferryman Wrote</h3>
+  <p>Snow had filled in the edge of the lake. I was out on the ice before I knew I had left the shore.</p>
+  <p>I made for the lodges on the sheltered side of Frostmere. I wanted a hot supper. Warden Edda was thinking along much the same lines.</p>
+  <p>“The patrol is timing the note that runs underneath the lake. They took the sounding hammer and left their supper. Bring me three cooked perch before they make the next round.”</p>
+  <p>I got out my rod.</p>
+  <p>That was how I came to learn the gateway to Frostmere, with three fish baked in an inn oven. I earned my Frostwatch Cloak digging sapphires out of rock. Two lamps had shaken loose when the ice rang. With blue glass in them a surveyor could stand on the far shore and tell which one moved first.</p>
+  <p>On a round of the fishing grounds for Scout Bramwell I found what Ivena wanted. I had checked the night fishers’ creel at Stillmirror Basin, hefting the stone they used to weight it down. At Low Meltwater Reach I felt the first warm water of the thaw come up round my fingers. A length of timber had come up with the ice.</p>
+  <p>Keel of the ice ferry. I rolled the words round in my head. How much could I hope to learn about a family from a piece of the bottom of a boat?</p>
+  <p>I got down low enough to read the underside.</p>
+  <p>The ferryman had put the name of every person he had brought across on that wood. I read them all. I remembered the knots for the carts at Tavel. I wondered how long it had taken this man to learn how to spell everybody’s name.</p>
+  <p>I could give Ivena the names. I still had no way to tell her which of those people, if any, had left the coal burning at Splitbrand.</p>
+  <p>Before long I had another errand that would take me back to the prairie. The submerged bell had gone down with the whole tower one winter at Bellwether Hollow. Frostmere still set its watches by the note that came up through the floor. Soll the Bell Listener wanted me to ring that bell and its fellow north of Bellhouse. Which answered first?</p>
+  <p>I rang the buried bell, then went back to Arkelena and took the road between the double stakes.</p>
+  <p>At Bellhouse Waystation, Scout Talia sent me out to Stagglass Tarn. A little cup of plaited reeds floated upright. A white stag walked over its own reflection and for a moment the water took my weight too. I thought of the lake at Frostmere and how sure I had been of standing on land.</p>
+  <p>Allison’s half measure was the other cup I went to see. Allison Bell kept that scoop on Bellhouse Rise against the hungry months. Every sack bound for Bellhouse got an extra helping. The far roll bell had grain in the clapper. I heard it rattle when I rang it. At dusk the drovers rang once for every cart still out.</p>
+  <p>I never did settle Soll’s question to my satisfaction. It was the innkeeper’s oven rake that gave the watch a direction. Twice he set it on a level counter. Twice it rolled off to the east.</p>
+  <p>Allison sent a patrol into the tall grass for a Prairie Stalker’s leg. I brought her one myself. In the hooks of the toes the patrol found chips of the stone that had split the kiln brick. They took one north in a strip of red saddlecloth.</p>
+  <p>On the lake Edda struck a second chip with the handle of her lamp. The first answer came up beside her boot. The next came from the shore. Half a minute later Sela saw a blue lamp tip in its bracket across the lake.</p>
+  <p>Orsa took the brass off the survey cord in case the fittings themselves were making the sound. I learned to carve replacements out of bone and brought her two with a piece of treated leather. I took twenty anchor arrows to the watch to hold the line on the moraine.</p>
+  <p>At Rimewatch Vault I watched the water in the cups tremble before the bells moved. Down in the Sounding Gallery I could feel the nine pitches of the Ninefold Diapason through the floor. For the space of a breath everything went quiet. The rim of the last cup turned white.</p>
+  <p>In the book a surveyor had circled that instant. The shortest wait for an answer came facing Fallen Star Pass.</p>
+  <p>I had two more stops to make for Bramwell. The starwright’s anvil stood on Fallen Star Escarpment. The bones of a wrist had fused to the iron. I looked a long time at the hammer, lying just where the smith had put it down.</p>
+  <p>The trapped star in Pale Spire Cirque was a piece of fallen iron the surveyors had caged in ice. I held my fingers to my wrist. The light kept perfect time.</p>
+  <p>Edda sent the readings over the pass tied up in the strip of red cloth. I meant to follow. There were people I wanted to see first.</p>
+</section>
+<section class="lc-chapter" id="chapter-10" aria-labelledby="chapter-10-title" tabindex="-1">
+  <div class="lc-number">Chapter 10</div>
+  <h3 id="chapter-10-title" class="lc-title">Within Reach</h3>
+  <p>I had put off going to see Olivia Bellefontaine because I had only one doll.</p>
+  <p>This sounds a poor excuse. It was exactly the kind she wanted, a Shadow Child Doll for her daughters. I had carried it as far as Loriel, where a little girl told me about a doll her mother had bought her. She could read the words on the tag.</p>
+  <p>“animus irretitus intus liber crepundia”</p>
+  <p>She wondered what they meant. So did I. I knew of a cracked stone where I could put the words to the test. I had been hoping to find an ordinary cloth doll before I tried it.</p>
+  <p>Since the walls shook, Olivia had kept the dolls on a shelf within reach of her bed. Up at Rimewatch, watching the water move in those cups, I had begun to think about that shelf. How quickly could I lay my hand on the things I wanted if the floor started to go under me in the dark?</p>
+  <p>On the way back from the lake I took Rime Trail to Nortikos. Donovan Marshall gave me a suit of Frozen Armor for a Frozen Dracovern wing. Dorothy had an offer for me too.</p>
+  <p>“Would you trade a Frozen Abomination Heart for one of my husband’s helmets?”</p>
+  <p>I would. I had spent enough time below ground lately to have a high opinion of helmets. I was going down again as soon as I could lay hands on a piece of cheese.</p>
+  <p>I found some among the Giant Rats in the back of Goblin Cave. I had a mind to see how much of the old magic still worked on broken ground, and a man at the far end of the Relic Caves had something I wanted to read.</p>
+  <p>I stopped in Ecaria, where the workshops sent their elemental goods out along the trade roads. Fred was down by the bank. At the market, among the wands and medicines, I heard something I wished I had known when I first took up fishing.</p>
+  <p>“Fish bones? The tannery wants them.”</p>
+  <p>Even the slime I brought away from the colony near Ecaria was worth money to Professor Geronimo back in Loriel. I had watched the little ripples run in toward King Slimeball just before he struck. I wondered how many times I had seen that happen on the surface of a pool and gone on fishing.</p>
+  <p>At Dustwood I took the road the medicines and mineral supplies went down. I found Christopher Eaton at the end of the caves.</p>
+  <p>“I could use a piece of cheese. Would you trade one for this stone tablet?”</p>
+  <p>I handed it over.</p>
+  <p>“Thank you! We dug up this stone tablet. Any idea what it is for?”</p>
+  <p>He had much the same question as the little girl in Loriel.</p>
+  <p>North of Arkelena I fitted the worn tablet into the old grooves. They held it clear of the new cracks. I stood over it and read the four words aloud.</p>
+  <p>“vigilaret super nos spiritus”</p>
+  <p>I felt something close beside me. When I moved, the Reaper came out of the ranks of the dead.</p>
+  <p>I had heard the Minotaur King spend his last breath on three words, “vocare antiquus potentia.” I had repeated them over a Voodoo Doll in the Thief Forest and felt the tread of a great thing of iron through the ground. I knew by now to be ready for trouble the moment I took a step. I still found the instant before it hard to bear. There was always time enough to wonder why I had asked.</p>
+  <p>On the road north I called at the throne room above the Toad Warrior cave. I had recovered a book of research into portal magic from a Gnoll. Dick Hitswater gave me a scroll in exchange, and with it I learned to open a gateway to the Portal Hub. Under the book weights lay the latest soundings. Even up here somebody was listening.</p>
+  <p>By the time I reached Olivia I had the two dolls. I gave her the one I had carried so far. On the cracked stone I laid the plain cloth doll and spoke the words the little girl had read me.</p>
+  <p>This time I had to look down to see what had come.</p>
+  <p>A Spirit Flute lay where the doll had been. I picked it up. I could have told the girl what those words would do now. I was as far as ever from knowing what they meant.</p>
+  <p>It was Halloween when I went to Nilessi. I had brought a silver ingot for the tool chest and a piece of padding I had made for Lysa. With my Hall Charter I could work at the benches in the Grand Workshop whenever I liked. I had given a good deal of thought to what I would make there first. I gave rather less thought to the Witch Hat Jack O’ Lantern offered me in the plaza. I took it at once.</p>
+  <p>Dragomir Radacanu sent me out from the Loriel Inn to the groves where I had hunted Tree Hoppers. Angry Pumpkins had taken their place. I brought him thirty pieces of candy corn and came away with a Pumpkin Shield to go with my hat.</p>
+  <p>At Christmas I went back to the inn with four twigs.</p>
+  <p>Mera Bellweather needed them to light the hearth. I thought of Mara at the ferry and the four pegs for the landing. It pleased me to be asked for something I knew I could find almost anywhere.</p>
+  <p>The winter watch needed boots mended and coats lined. I brought Mera three hides and three tufts of blue-white fleece from the Frostbell Hares. At Reedwick the quay lamps had swung loose in the tremor. I sawed two oak planks for Tavi Rill. With long hooks the lanterns could swing clear of the posts and the watch could find the ferry even when the banks shook.</p>
+  <p>I went north through the cracked reed beds for four Hollyback bristles for the clasps on Tavi’s winter mantles. Red holly caught in the backs of the boars as they rooted in the frozen marsh. At the eastern end of the herd I heard a bell miss a beat.</p>
+  <p>Tavi knew Old Twelve Bells by his uneven step. I heard him coming long before I saw the dozen lost bells caught up in his antlers. He lowered one shoulder and the whole herd gave ground.</p>
+  <p>What I carried back from that hunt was a worn silver clapper. The watch’s old red cord was still wrapped round it.</p>
+  <p>Mera worked the silver cold and made me a ring. She left one ridge rough for luck.</p>
+  <p>There was one more person to see south of Nilessi. Leonardo Simonelli could make room in my pack if I brought him twenty-five Primal Gems. I had to empty the pack more than once in the course of finding them. For a good while after I paid him I kept making the same mistake. I would stop, take everything out and count it, quite sure I had lost something. I had grown so used to the bag being full.</p>
+  <p>I took Lantern Pass back up to Frostmere. On the climb over Fallen Star Pass I found myself feeling for the rough place with my thumb. I thought of Olivia’s shelf. I was glad I had gone to see her.</p>
+</section>
+<section class="lc-chapter" id="chapter-11" aria-labelledby="chapter-11-title" tabindex="-1">
+  <div class="lc-number">Chapter 11</div>
+  <h3 id="chapter-11-title" class="lc-title">The Second Reading</h3>
+  <p>I recognized the red cloth on the sky table at Starfall Reach. Edda had drawn the shore of the lake in charcoal. Here and there, where each lamp first shook, she had pushed a needle through. Iven the Stargazer laid the holes over an old chart of the stars.</p>
+  <p>There was a place on that table for Hett’s account of the axle at Tavel. Beside it lay a rubbing of the pump gauge and a piece of porcelain from Cinderford. A brown crack ran through the insulator in a line parallel to the break in Orrin’s brick. I could have put a finger on the spot where I had stood for nearly every part of that story. I couldn’t have told Iven where it began.</p>
+  <p>He showed me where the line from Edda’s sheet met a crack in the survey lens. I bought Star Flux from Venn at the Lens Exchange so Iven could mend the glass without moving it.</p>
+  <p>While I was learning my way round the galleries of the Reflecting Basin I took work with Scout Liora. Fenn the Ferrier wanted me to compare two finds on the south side of Mooncup Basin.</p>
+  <p>The moon sliver was the smallest piece of fallen glass Iven had kept. I held it up to the sky and saw the old moon whole.</p>
+  <p>The moon fisher’s net had come up full of warm stones on the first haul after the fall. One of them still beat against the cord. I had felt my own heart in the light on the ice. I wondered whose I was feeling now.</p>
+  <p>Nima the Threader needed thread that would shine after dusk. The moth house in Larchlight Vale seemed a good place to start. The lenswrights had shut the lamp up at dawn and a hundred pale wings had kept the tree lit till noon. The harebell cup on Harebell Downs held a copper for every herd the drovers brought home. On the oldest coin I could make out the print of a flower.</p>
+  <p>Then there was the matter of the footprints at Seven Echo Craters. Six I could follow readily enough on the way out of the crater. The warden’s heel had sunk so deep on the seventh that the surveyors had built a wall round it.</p>
+  <p>I was grateful to Ysra the Imprinter for leaving both scratches on the rim of the sky table. The sun struck it at a new angle. She had dated the second mark. I could follow the change on that rim as easily as I had read the gauge at Emberdeep.</p>
+  <p>At the Fallen Lens Ruin she had lowered a weight through an opening until it struck stone. The brass point came back flecked with glass and warm enough to dry the cord. A seam of star-metal lay under the rock. It had been there since the strike.</p>
+  <p>Iven needed a bearing.</p>
+  <p>“A single prism doubles the line. Set two against it and we can find its true bearing. Bring me two Hollow Prisms and the last reading from the brass Meridian Plate.”</p>
+  <p>I went into the Hollow Observatory. I fought the Prism Wraiths and Starfall Drakes for the glass. The highest instrument in the dome had landed upside down. I bent my head to read the plate. Its date wheel had stopped on the morning of the fall.</p>
+  <p>Seven lights east, three north. I could carry that much in my head.</p>
+  <p>With one prism on the chart Ysra got two bearings. She turned the second across it until they came together under the dome. Iven turned the plate to the angle of the watch’s reading. Light fell through two holes in the rim onto a name cut into the underside.</p>
+  <p>Meridian Watch.</p>
+  <p>The mark faced the stair in the plaza. I had already been in the dome and come out alive. I thought that would be enough. Iven wanted me to go back.</p>
+  <p>“The old dome kept seven watches. Set your oath in its brass plate and bring me two readings from the fallen glass.”</p>
+  <p>The northern clans kept their histories in calls short enough to carry across a pass. The oldest answer to a warcry was another voice. I knew what it meant to stand close enough for someone to count on hearing mine.</p>
+  <p>There were seven ways to answer Iven. A Ranger could stand off and loose an arrow. A Bard could hold a note or tend a wound. A Cleric brought light and healing, a War Priest could do as much in the thick of the fighting. An Elementalist had the choice of six forces. A Necromancer could send a servant to strike.</p>
+  <p>I took the Barbarian oath, Stone of the Watch.</p>
+  <p>I went back under the dome and read the plate a second time. This time the glass took my oath. I had to earn each seal in a fight of its own. I came within arm’s length of a Prism Wraith and held my ground until it fell. I fought a Starfall Drake just as close and brought it down for the second seal.</p>
+  <p>I carried both seals back to Iven and got my receipt.</p>
+  <p>I had imagined that Prestige would feel a little grander. On the way out I thought of the ferryman, scratching a name into the wood of his boat. How good it felt to be counted among the people who had made it across.</p>
+  <p>I took the trail east out of Starfall Reach. At the carved mouth of the Meridian Pass I stopped for a moment. Of all the reasons I had given myself for wanting to go through, the one that came to me there was the simplest. I wanted to know who had been listening at the other end.</p>
+</section>
+<section class="lc-chapter" id="chapter-12" aria-labelledby="chapter-12-title" tabindex="-1">
+  <h2 class="lc-part">Act III · The Meridian Opening</h2>
+  <div class="lc-number">Chapter 12</div>
+  <h3 id="chapter-12-title" class="lc-title">A Week’s Wages</h3>
+  <p>I came out of the pass south of Watchfire still turning the words of my oath over in my head. By the time I climbed the long lantern road up the Downs, I had given some thought to how I would introduce myself at the gate.</p>
+  <p>The watch sent me up the stair to the copper lantern. I put my hand on the waystone and the quartermaster heard my name.</p>
+  <p>I was glad of it. I needed a little while to get my breath.</p>
+  <p>At Watchfire Hold the lantern keeper waited for word from the cistern. As soon as the keeper below heard water in the lowest flume, the last coal from one brazier went into the next. That was how the watch kept a record of a signal. In the ledger one line ran as far as a fallen lens. I went out to see where it had struck. Even the burnt grass had kept the shape of it. The watch had kept the coal alive. Whose signal had they been tending all this time?</p>
+  <p>At the inn I asked Hallan the Lamplighter how he managed to keep a lamp going on the Downs.</p>
+  <p>“Tallow runs in this heat.”</p>
+  <p>He wanted me to try the hatching lamp in Wickwater Fens. I took my thumb off the catch twice before I could bring myself to open it. There was something soft and warm over the metal. Moth silk. A tender had put away enough supplies under it to last a day. At the press in Lanternpine Fold I lifted a sheet of waxed bark and found a spare shuttle and the thread that went through it. I took some pleasure in being able to give Hallan an answer.</p>
+  <p>Scout Varek at Tallow Road Refuge had put the same two places to me, with a couple more to try in case the oil gave out. The wicker on the bogwood crib had gone rotten twice over. I bent down to it. The wood smelled as if someone had just put a saw through it. At the resin brazier there was money under the grate, left from the days when the keepers had paid in pine pitch.</p>
+  <p>I took on the search for the last signal at the expedition desk.</p>
+  <p>I read the field tablet on the Downs. I fought a prowler in the coalgrass, a lanternwing moth and a beacon hound. By the time I got close enough to strike the Keeper of Embers I had taken more fire than I liked. Afterward I went down into the Beacon Cisterns, where I could hear running water.</p>
+  <p>I followed an oil mark in the Cinder Flume to see how high the flood had risen. Beyond the copper seam I took the Twelve-Valve Walk down to the sump. A lampkeeper had scratched the shape of a wick under a wave. I could see it through a hand’s depth of water. Farther in, behind the faceplate of an old diving bell, the Warden of the Drowned Wick kept a flame. I had seen what a finger of rain could do to a campfire. I stood there far too long trying to see how it burned.</p>
+  <p>At Ashwatch Cut I went underground again. This time I could trace the course of the warning. A lantern had stayed alight in the flood long enough to get word to the Hold. In Ashwatch Gallery, Scout Darian wanted a reading off the gauge, a look inside the pay chest and a count of the places for the dead.</p>
+  <p>I took a drink first. There was a cut in the masonry of the Ember Aqueduct that marked the last safe crossing. I filled my flask just below it. The chest held a week’s wages put by for the crew who got the water running again.</p>
+  <p>“Seven valves, seven names,” said Tev the Sluicewright.</p>
+  <p>He told me where to find the duty book. I climbed the terraced flues. When I opened the seventh damper a pay tube rolled out between the vanes. Beyond it a clay pipe carried heat into a bed of ash. I warmed my hands there before I touched the book.</p>
+  <p>Soot came off the page. The last seven names turned toward the open air.</p>
+  <p>That shift had stayed to keep the flues open under the captain’s line of retreat. I tried to hold all seven names in my head on the way down the ossuary stair.</p>
+  <p>The keeper’s niches ran through the Cinder Catacombs to the south. Each watch had left a coal beside its dead. I went along with one hand out, counting for Darian. Halfway through a count I felt heat against my palm.</p>
+  <p>I went back and began again. One coal was still warm.</p>
+  <p>The Ash Watch Captain had stayed below to keep the Pale Gallery stone dry, waiting for an answer from the other end. I fought the captain in the Sanctum of the Last Watch and carried the original seal back up to the desk at Watchfire.</p>
+  <p>I could account for the Watchfire Cinder. I could give Darian his count. I still wanted to know which of those seven had made it back up the stairs.</p>
+</section>
+<section class="lc-chapter" id="chapter-13" aria-labelledby="chapter-13-title" tabindex="-1">
+  <div class="lc-number">Chapter 13</div>
+  <h3 id="chapter-13-title" class="lc-title">When to Cast Off</h3>
+  <p>Tess the Oil Carrier wanted to know how far up Crownwick Heights a person could carry a torch. At Tallow Road Refuge I had thought the weight of an oil jar would be the chief difficulty. Then I tried the climb.</p>
+  <p>I had checked the pitch brazier at Lanternpine Fold for her. The keepers had paid in pitch when the oil ran low. There was still a little money under the grate. As for the climb, I had help with that. A beacon hound came alongside me on the heights.</p>
+  <p>I had killed one on the Downs. For the first few strides I kept my arm up to guard my throat. The hound ran at my shoulder until the grade eased. I caught myself shortening my stride to keep us together.</p>
+  <p>Once, a light from that ridge could reach straight across the Shattered Meridian Gorge. I took the high viaduct. From there I could see why a messenger might prefer to chance the fords in the canyon.</p>
+  <p>At Bellglass Crossing a guard told me the last barge had scraped the bridge. I went down to the canal to watch the next one come in. The crews had a habit of tapping a bit of bell metal against the rail. The sound followed the barges home along the cut. Sometimes, they said, the answer came first.</p>
+  <p>The ferrymen crossed to the waystone island to ring their bell. The eastern foundry answered across the market quay. When the two bells rang together it was safe to cast off.</p>
+  <p>At the inn I met Osk the Boatman. He wanted the cracked bell on Broken Chime Moor tried and the glass turned in the folds where the founders worked.</p>
+  <p>“My crew casts off on the second note.”</p>
+  <p>If the answer came first, which note did he wait for? I thought I might do better to try what he asked before I put the question to him.</p>
+  <p>Scout Olenna at Chime Road was interested in what the ferryman had heard. She sent me out to the Carillon Verge. The ram’s crown had a mark for every safe crossing cut into the curls of the horns. I turned my head sideways to follow the tally round. There was room for one more cut on the second horn. I wondered who would get it.</p>
+  <p>The salt sentry had kept the Foredeep alone through the flood. The salt had come up over her lamp before it reached her hand. I stood there with my own hand held where hers had been, trying to judge how long she would have had to find her way out in the dark.</p>
+  <p>On Broken Chime Moor I found what the founders had done to the cracked bell. They had cut it right along the fault. The silent clapper gave me an idea. Could I make the bell answer itself? I struck once and felt the blow taken on the far side. I went round and struck there. It came back to the place where I had stood.</p>
+  <p>The founders’ hourglass in Glassmaker’s Folds gave me a chance to sit down. I turned it and watched the sand run. A bell began as sand. Here was some of it still loose, measuring the length of the silence that a ferryman allowed between calls.</p>
+  <p>I turned it again. This time I tried to judge the interval with my eyes shut.</p>
+  <p>Mirren the Diver gave me one more errand at Chime Road Refuge. She wanted me to listen at Afterbell Mere and walk the north bank until the harrier turned.</p>
+  <p>“Listen before you dive.”</p>
+  <p>The last pearl had come up in a ferryman’s teeth. The story went that the whole mere rang when he drew breath. I closed my hand over the pearl and felt it hum. Without thinking, I had held my breath too.</p>
+  <p>On the north bank a harrier folded its wings. Its cry came back before it dived.</p>
+  <p>I went back to Osk with what I had heard. I could put a length to the pause now, more or less. As for my question, I decided I could live with the uncertainty as long as Osk was the one to cast off.</p>
+</section>
+<section class="lc-chapter" id="chapter-14" aria-labelledby="chapter-14-title" tabindex="-1">
+  <div class="lc-number">Chapter 14</div>
+  <h3 id="chapter-14-title" class="lc-title">Both Fares</h3>
+  <p>At the southern desk in Bellglass the keeper turned a loose splinter in her fingers. I heard three different notes. She sent me out to the tablet in the Cut, where the last clear strike had gone into the ledger.</p>
+  <p>I read it with one eye on the ground. I had seen the moor lift over the shell of a glassback basilisk. For a moment there had been a second sky under my feet. I had to fight a basilisk out there, and a ram and a chime sentry. It took me a while to trust the ground again.</p>
+  <p>Under the glassworks I learned to watch it for a different reason.</p>
+  <p>At the first ringing from the Resonant Cavern the ferrymen above fell silent. Bellglass workers used to try their bells against the Outer Sibilant Ring. In the listening porch I made out three fine cuts on a sample of the glass. The middle one sounded longest.</p>
+  <p>Past the chimestone loft two tuning lines met at a crack in the floor. The Cantor of the Split Harmonic put a foot down on one side of it. The far lip shook. I had been watching for a blow to the head. I very nearly took it through the soles of my feet.</p>
+  <p>I came out by an old glazier’s drain. By the time I faced Hadrin the Bellbreaker, I was paying close attention to where I put my weight. I beat Hadrin aboveground. The seal I had come for was still below.</p>
+  <p>Darian had given me a second piece of work. On a map I could have laid a finger across the distance between Ashwatch and the Salt Bell Crypt. Solid bedrock lay between them. I had to go down through the Sea-Cliff Mouth to reach the Brine Causeway.</p>
+  <p>The salt-bound manifest took longer to read than it should have. Whenever a passenger died at sea the ferryman paid both fares. I ran my finger down the page looking for a change in the writing, the place where another hand had taken over.</p>
+  <p>All the names were in the same hand.</p>
+  <p>I thought about the blank bit of horn on the Verge. It had seemed a small enough thing to leave room for one more safe crossing. Now I was glad somebody had kept a record of these passages too.</p>
+  <p>The ferry bell gave the height of the brine. The first bell warned the causeway. By the time the second rang through the stone the flood had cut off the shore. When the outer ferry stopped, the choir had followed the smaller marks on the inner ring. I took their way around the chasm into the Resonant Nave. Salt lay across the mouth of a drowned singer’s mask. I lifted it and the Ninth Singer came to answer. I had agreed to hunt the Singer for Darian. It was hard to set my hand to it with the ferry roll so fresh in my mind.</p>
+  <p>Bela of the Ebb had given me directions at Low Tide Hearth. I followed them east into the ossuary.</p>
+  <p>The unstruck bell was there. When the choir went under, the youngest ringer had closed her hand round the clapper.</p>
+  <p>I held it still.</p>
+  <p>I heard her breathe.</p>
+  <p>My hand came away so fast I was afraid I had set the bell swinging. I steadied it again and stayed there with my arm out until my shoulder ached.</p>
+  <p>I had meant to count how long she went between breaths. I forgot to do it.</p>
+  <p>Back in the nave I drew water from the brine font. Every drop that hit the lip rang once. A second note rose from below. At the high end of the nave a bell sounded under my heel and for an instant I could pick out every voice in the chord. I tried to hear the youngest one again.</p>
+  <p>Down in the Sunken Bell-Catacombs the bellfounders had sent the Salt Bell Requiem to keep the second seal. I caught up with it in the Second Toll and fought it at close quarters. When the fighting stopped, I could hear how quiet it was down there.</p>
+  <p>At the deep landing the surveyors had measured the same pulse as the Crown. I took the Bellglass Clapper down the sloping return to the old ferry and back through the landing to the keeper at the desk.</p>
+  <p>All the way to Rimeglass, whenever I stopped to rest, I could remember exactly how it had sounded when the youngest ringer drew breath.</p>
+</section>
+<section class="lc-chapter" id="chapter-15" aria-labelledby="chapter-15-title" tabindex="-1">
+  <div class="lc-number">Chapter 15</div>
+  <h3 id="chapter-15-title" class="lc-title">The Same North</h3>
+  <p>At Silver Reed Hospice an attendant wrote down the name of every pilgrim who came across the planks. Mine went into the book on the fourth spit of frozen ground. I was beginning to like the thought of my name in a register. Somewhere along the road there would be a record that I had got at least this far.</p>
+  <p>Daro the Infirmarian gave me an errand.</p>
+  <p>“Try the bowl and the ice shard on Drowned Bell Fell. The patients swear the choir still knows the words.”</p>
+  <p>I wanted very much to hear those words. Scout Kaelen wanted to know where the choir stood. We had a fair chance, I thought, of learning both things on one walk.</p>
+  <p>The sunken voice was a low note that stirred water in a bowl. The Hospice had kept some water from the fell when the old choir went under. I crouched until the rim was level with my eyes. The water moved so little I could have put it down to my own breath. I covered my mouth. It moved again.</p>
+  <p>Renna of the Blue Cord had given me three places to try. The stone beating against the net in Mooncup Basin, the pearl the ferryman had taken between his teeth at Afterbell, and now this bowl. Her sounding cord had come out of the water singing. I could put the three sounds together in my head easily enough. I had no idea what depth to give her.</p>
+  <p>The frozen peal was easier to find. I followed the curve of the silver reeds. They had grown in circles about a splinter of the drowned bell that rang all winter.</p>
+  <p>I came back with very little for Daro. I had listened as closely as I knew how. I couldn’t make out a single word.</p>
+  <p>“One low note helps them rest.”</p>
+  <p>I wished I had asked sooner what the patients needed.</p>
+  <p>At Rimeglass Watch the trouble with the bell went back to a pile driver. Each time his hammer struck he heard another blow deep in the mud. At sunset he lowered the bell cord. By morning there was frost on both ends. Even after the watch stopped winding the bell, the second, colder note went on sounding below.</p>
+  <p>I took a reading at the fen tablet. A moth came at me over the reeds. I fought it and a brine stalker and broke a fen shardling. Vessa of the Ice Reed wore a broken sounding reed at her throat. Its two notes came back a heartbeat apart. Long after I defeated her I was still setting my feet to that beat.</p>
+  <p>Under the eastern cliffs I followed the water into the Hoarfrost Sluice-Bore. Once the bells there had given warning of a jam. In the court I heard the Icebound Bell Warden strike and had time to move before the cold came after it.</p>
+  <p>A rubbing of the fen tablet had gone down to the instruments in Pale Meridian Gallery. I took the stair under the ice to see what the watch had learned. The drowned bell could account for the first note. The answer came across the widening fault from underneath.</p>
+  <p>Scout Veyra set me to work among the instruments. A travel fund lay tucked behind the folded charts in a cabinet. Meltwater fell from the lowest star of the astrolabe into a silver trough.</p>
+  <p>At Solstice Hearth I met Lyss the Pinmaker. She sent me round the third orbit of the Sunken Orrery. A little brass moon kept pace with me all the way round. On the west side I found a blank chart and put my fingers to it.</p>
+  <p>I had to close my eyes to read the sky Lyss knew. The stars were pins. I ran one finger lightly over the pattern, then tried to find my way back to the first pin. Farther north a grain of fallen star glass rolled out of a chart case with a handful of old toll money.</p>
+  <p>At the foot of the Refraction Stair the one star without a reflection showed the way. I passed the Ashwatch Prism. Here at last was a use for a fire kept going so far below. Its light held the sightlines steady. In the Pale Sanctum I warmed a lens between my palms and watched the frost give up the shape of a distant harbor.</p>
+  <p>The lost bell rang through the stone under the instruments as I fought the Pale Astrologer. When I could stand at ease again I read the last bearing east and west had shared.</p>
+  <p>“Before we bent the Scar, the same north could be read from either side. Leave that chart in the stone.”</p>
+  <p><em>We.</em> I went over that word with a finger.</p>
+  <p>Nearby a chartmaker had left space for a star. If the western chain went quiet, the keeper was to mark down the return strokes. Sixty turns would tell whether the old star answered.</p>
+  <p>I carried the Rimeglass Pearl back to the Watch. At the Frozen Sluice Span I laid my hand on the first of the four stone ribs. The ash road to the Bastion lay across the fault. I shut my eyes and tried to find that empty place among the pins.</p>
+</section>
+<section class="lc-chapter" id="chapter-16" aria-labelledby="chapter-16-title" tabindex="-1">
+  <div class="lc-number">Chapter 16</div>
+  <h3 id="chapter-16-title" class="lc-title">The Other Copy</h3>
+  <p>I opened my eyes and took my hand off the stone. The road held.</p>
+  <p>There were two copies of the western register. They kept one at the Frozen Sluice Span, the other at the Crown-Rim Causeway. If a bridge closed, runners carried the books the long way round. The trouble with a list of people who live beside a road is how soon it goes out of date. It takes very little time to pack a cart.</p>
+  <p>On the causeway the warning fires faced out into the chasm. At Meridianscar Bastion I climbed the basalt terraces as far as the second turn below the Tribunal. From there I could just make out lights on the western side. I put up a hand to shade my eyes. When I took it away I had to find them all over again.</p>
+  <p>The night guard had run a line from the foundry steps to a stake across the Scar. In the morning the knot was sound. The stake was gone.</p>
+  <p>I had come a considerable way to be shown another knot.</p>
+  <p>At the Pilgrim Redoubt I stopped to hear what Scout Seraphine knew of the last train out of Split Prism Quarry. Ulen the Porter could tell me about the light they had left for anyone who fell behind. I wanted to see the train come in. What I could do was go up the cut and see how far a person could have come by that light.</p>
+  <p>I found the black prism low enough to lay my thumb against the quarryman’s print inside it. I could see the whorl quite plainly. I shifted my hand. There was a thickness of quartz between us.</p>
+  <p>At dusk it began to beat.</p>
+  <p>I stood there trying to remember the feeling of the fallen iron caught in its cage of ice. I had been so sure then that I was lending it my pulse. I took my hand off the prism and waited. Through the glass I watched the print swell and subside.</p>
+  <p>Farther up I found the escort’s lantern. A coin turned round in the cup.</p>
+  <p>I left it turning. There are few things I have wanted more than I wanted to take that light down the cut with me. I had come up while there was still some daylight. It was a long way down in the dark.</p>
+  <p>When I saw Ulen again I could tell him where the lamp stood. I had no news of his stragglers.</p>
+  <p>Beyond the Redoubt lay the broken markers where Tarn the Needleward still kept his post. The survey chain had parted there. I took the reading from his tablet. With the length of the break before me I began to understand why the city kept two books. A runner on the wrong side of it might have a good long look at the place where he was supposed to be.</p>
+  <p>I fought in the Scar until I could reach Tarn. Once I had him down I sat among the markers to get my wind back. I could see the break well enough. I found it hard to remember which way the road had run before.</p>
+  <p>In the Vitrified Narrows the Pilgrims had left a locker with its lid fused to the bank. I put my weight against it, tried the edge, went round the back. The back was open. I sat down and laughed until the ache in my side made me stop.</p>
+  <p>I had been getting a little grand on the subject of the men and women who came before me. It did me good to think of somebody in the same difficulty, walking round the back of a box.</p>
+</section>
+<section class="lc-chapter" id="chapter-17" aria-labelledby="chapter-17-title" tabindex="-1">
+  <div class="lc-number">Chapter 17</div>
+  <h3 id="chapter-17-title" class="lc-title">A Hand on the Stay</h3>
+  <p>I had met Merrit of the Two Lamps. One light for the way in and one for the journey home. Merrit had asked me to remember the warm coal among the dead at Ashwatch and the quiet of the bell under the salt. There was a name the silent bell knew. I could remember a girl drawing breath. That was as close as I had come to hearing it.</p>
+  <p>Scout Veyra wanted a reading from the first link and the last.</p>
+  <p>I went below the Crown. At the Last Watching Fire, Oden the Chain Tender gave me a piece of work I could do with my eyes shut. Listen for the skip in the crucible. Carry it west.</p>
+  <p>The first chain led down to the low nave. Near the landing I could hear water falling over the broken treads. Farther down I could tell where the chain dipped into rock by counting the cold rivets. I thought of the smith who had handled each one hot.</p>
+  <p>On the founding rivet the smiths had stamped an open hand.</p>
+  <p>I had spent a good part of my life learning to close mine. The handle of an axe will tell you very quickly if you mean to let it go. On the road I had mended my own tools, taken orders for other people’s, brought back loads of ore and wood. There was a way to hold a haft that left you able to feel what was happening at the other end. Hold too tight and you could work all morning with a split running up the grain.</p>
+  <p>A chain under the weight of the world needed a little give.</p>
+  <p>In the eastern crucible I walked to the sound of the stabilizer. I was almost through before I noticed anything wrong. I stood still.</p>
+  <p>It missed a beat.</p>
+  <p>I went back a little way and came on again. My boot came down in the gap. The warmth of the spark in the seam went up my leg. I had walked over that place once already and supplied the beat myself.</p>
+  <p>I carried it all the way to the western stay.</p>
+  <p>A hundred thumbs had left their marks on the west anchor. For one night every hand in the Vault had been needed there. I fitted my hand to the stay. There was very little room for it. I tried to work out where they would have stood, how far down the line the last one would have had to reach. Did they come together at a call? Had the first to feel it slip been able to spare a hand to wave the others over?</p>
+  <p>I stayed until I could hear the measures coming together. Under the sound of the chain lay the low note of the Salt Bell.</p>
+  <p>Then a line moved across the floor.</p>
+  <p>All the measurements in that chamber were fixed. I watched the line come back and pass over my feet. I looked up just in time to see the wings of the Last Meridian spread above me.</p>
+  <p>I went in close, as I had done under the dome for Iven. I struck at the place where the line turned. Once I lost sight of the floor altogether and had to wait for the bell to give me my footing. When the fight was over I went back to the chain. I could still feel the low note through my hand.</p>
+  <p>I carried a Meridian Tooth back to the desk at the Bastion.</p>
+  <p>For a while I let myself think I was through. I had a good deal to tell Oden. I would have liked to sit down somewhere warm with Merrit.</p>
+  <p>There was another piece of work waiting at the watch. This time I was to read the archive at the Crown of Ash.</p>
+</section>
+<section class="lc-chapter" id="chapter-18" aria-labelledby="chapter-18-title" tabindex="-1">
+  <div class="lc-number">Chapter 18</div>
+  <h3 id="chapter-18-title" class="lc-title">The Name Beside the Cut</h3>
+  <p>When the western gauges rang at Ashcrown Riftworks the crews walked out by the pouring deck. The names stayed on the furnace register. When I watched the Slag-Crown Marshal lift its casting arm, I could follow the course of the next break before the rock parted. When the stair began to shake, Orra took the oldest brass tallies up to the Crown.</p>
+  <p>In the Bastion they remembered that Orra had kept their families’ names.</p>
+  <p>I went by the caldera where the smiths had set a brass basin over a vein of cold water. In Glassweld Fold I warmed a piece of the shelf until it let go of a wayfarer’s purse. Even the loose pay in the slinger’s case had needed a weight on it. I found it under a handful of smooth pellets. These were the things Seraphine wanted me to see before I read the account of the tremor.</p>
+  <p>Sig the Copyist had an idea about the last line. Try it in the shade.</p>
+  <p>On Crownfall Ramparts the ash came down thick enough to settle in the letters as I read. A drake opened its wings above me. For a little while the fall stopped.</p>
+  <p>There were several accounts in the basalt archive. I went from one to the next while the wings held. A different hand on every tablet. Every writer had got as far as the same word.</p>
+  <p>Sorel the Night Reader had set me a puzzle. A chart on Last Lantern Bench, the tallies on a ram’s horn and these tablets, all the work of a single hand. Sorel could also make out a second hand under the ash. I went back over the cuts until the ash began to fill them again.</p>
+  <p>I can tell you where the hands changed. I cannot tell you which one Sorel had followed all that way.</p>
+  <p>The register gave me something I could use. There was the western gate. There were the households along the pass. The load on the braces would travel west along the survey line. If the Vault held, the shock would reach those passes first.</p>
+  <p>The watch had names enough to go from door to door.</p>
+  <p>In Tavel a loop for a cart. In Reedwick a stroke for a person. It had taken me all this time to see the most useful thing a list could do between the two. You could put it in somebody’s hand while there was still time to knock.</p>
+  <p>I went on into the Crown and fought the Cinder Archivist. Afterward I had a choice. I could go on to meet Orra the Uncrowned, or I could go back down and silence the winged ward in the Vault.</p>
+  <p>I went back down.</p>
+  <p>What became of Orra after the tallies went up the stair, someone else will have to tell you.</p>
+  <p>On the way in I passed a crest of obsidian that held a clear night sky while the sun was still up. Beyond the last stretch of road I could see, a watch light blinked twice. I waited for a third light. I would have liked a third.</p>
+  <p>At the Core I found the place where the archivist had left a name off the roll. I turned the empty crown and faced the Keeper of the Blank Line. I had half expected to hear the name when the keeper fell. I was still thinking of the girl with her hand round the clapper.</p>
+  <p>In the last chamber I knew where to look for the wings. I had the measure in my feet before the line reached me. I fought the Last Meridian there a second time. When I could stand again I had the seal to carry back to the watch.</p>
+  <p>The map ended at the crack.</p>
+  <p>Just beyond it stood the last survey lamp. Somebody had trimmed the wick for the walk home.</p>
+  <p>I knew that small economy of care. A person on the way out, tired enough to want to be done, had stopped to do a job the next traveler could perfectly well have done alone.</p>
+  <p>I had once paid five pieces of gold for a pick I had to give back. I had resented every one of them. Now I could remember just how the tool had felt in my hand after I had mended it, and how little use I had made of it before it went back across the counter.</p>
+  <p>There was my answer for Merrit. I would have to find a way to say it without spending half the night telling a story about a pick.</p>
+  <p>The charge at the end of the survey called for the last mark on the collar to meet north. Of the three conduits the middle one would take the Core. We were to leave the other two free to ring. The lamps on the eastern side were to stay alight.</p>
+  <p>Beside the charge lay a brass plate. I read it through twice.</p>
+  <p>“Set sixty tally cuts apart from the closing day. Whatever the west sends back, write it beside its proper name.”</p>
+  <p>I took the seal home to the watch. During those last hours the roll went from door to door. I have tried many times since to imagine the sound inside the houses as the names were called. I know how it sounded to me, waiting for the answer to each one.</p>
+  <p>The last brace took the weight. The Fractured Meridian Core held steady. The Crown held.</p>
+  <p>The western chain went quiet.</p>
+  <p>For a little while I could hear the Salt Bell.</p>
+</section>
+<section class="lc-chapter" id="chapter-19" aria-labelledby="chapter-19-title" tabindex="-1">
+  <h2 class="lc-part">Act IV · The Sealed Era</h2>
+  <div class="lc-number">Chapter 19</div>
+  <h3 id="chapter-19-title" class="lc-title">The Nearest Window</h3>
+  <p>Sixty years passed.</p>
+  <p>The frontier survived. On the Meridian side of the divide a generation grew up with an impassable veil across the way to the Old Realms. The road the runners had once taken with their copies of the register belonged to the history of the crossing.</p>
+  <p>A chart in the Pale Sanctum still had room for a reading. The chartmakers had left it there for the day when an old star might answer. Once, a person on either side of the Scar could have used that star to find the same north.</p>
+  <p>The people who made the last survey had been quite particular about what to do with an answer. There was a space for it beside each name. They had been less certain about what anybody would hear.</p>
+  <p>At the west anchor the keeper had left a letter.</p>
+  <p>“If the western toll has gone, leave a lamp in the nearest window. Those across the Scar will be keeping theirs.”</p>
+  <p>That last sentence was an act of faith. From the eastern side, nobody could see into those houses.</p>
+  <p>The nearest window was within reach.</p>
+</section>
+</article>
+</div>
+<div class="lc-end"><a href="#content">Back to top ↑</a></div>
+</main>
+<footer><div class="wrap footer-row"><span>Meridianscar Online · v509.24.0</span><a href="../index.html#home">Back to Meridianscar.com</a><a href="../index.html#feedback">Send feedback</a><a href="../Credits_Licenses.md">Credits &amp; licences</a></div></footer>
+<script>
+(() => {
+  const index = document.querySelector('.lc-index');
+  const toggle = index.querySelector('details');
+  const summary = toggle.querySelector('summary');
+  const list = index.querySelector('.lc-links');
+  const links = [...list.querySelectorAll('a')];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  const count = index.querySelector('.lc-position');
+  const phone = window.matchMedia('(max-width:900px)');
+  let active = -1;
+  index.classList.add('enhanced');
+  function resize() {
+    toggle.open = !phone.matches;
+    summary.tabIndex = phone.matches ? 0 : -1;
+  }
+  function reveal() {
+    if (!toggle.open || active < 0) return;
+    const item = links[active].getBoundingClientRect();
+    const box = list.getBoundingClientRect();
+    if (item.bottom > box.bottom || item.top < box.top) {
+      list.scrollTop += item.top - box.top - box.height / 3;
+    }
+  }
+  function mark() {
+    const edge = Math.max(innerHeight * .28, phone.matches ? 150 : 104);
+    let current = 0;
+    while (current+1 < sections.length && sections[current+1].getBoundingClientRect().top <= edge) current++;
+    if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight) current = sections.length - 1;
+    if (active === current) return;
+    if (active >= 0) links[active].removeAttribute('aria-current');
+    active = current;
+    links[current].setAttribute('aria-current', 'location');
+    count.textContent = String(current + 1).padStart(2, '0') + ' / ' + links.length;
+    if (!phone.matches) reveal();
+  }
+  resize();
+  mark();
+  phone.addEventListener('change', resize);
+  addEventListener('scroll', mark, {passive:true});
+  addEventListener('resize', mark);
+  addEventListener('pageshow', mark);
+  // On a direct chapter link the browser can jump before the book fonts finish loading.
+  const initialChapter = sections.find(section => '#' + section.id === location.hash);
+  if (initialChapter && document.fonts && !performance.getEntriesByType('navigation').some(entry => entry.type === 'back_forward')) {
+    let moved = false;
+    const stop = () => { moved = true; };
+    const events = ['wheel','touchstart','pointerdown','keydown'];
+    events.forEach(event => addEventListener(event, stop, {passive:true}));
+    addEventListener('load', () => {
+      document.fonts.ready.then(() => requestAnimationFrame(() => {
+        events.forEach(event => removeEventListener(event, stop));
+        if (!moved && location.hash === '#' + initialChapter.id) {
+          initialChapter.scrollIntoView({block:'start',behavior:'instant'});
+          mark();
+        }
+      }));
+    }, {once:true});
+  }
+  toggle.addEventListener('toggle', () => {
+    if (!toggle.open) return;
+    if (phone.matches) {
+      const bar = document.querySelector('.voyage').getBoundingClientRect();
+      const offset = index.getBoundingClientRect().top - bar.bottom;
+      if (offset > 1) window.scrollBy({top:offset,behavior:'instant'});
+    }
+    reveal();
+  });
+  document.addEventListener('click', event => {
+    if (phone.matches && (!index.contains(event.target) || event.target.closest('.lc-links a'))) toggle.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && phone.matches && toggle.open) {
+      toggle.open = false;
+      summary.focus();
+    }
+  });
+})();
+</script>
+</body></html>

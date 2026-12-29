@@ -1,151 +1,72 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meridianscar Online · 3D Preview &amp; Legacy Mystic Journey</title>
-  <meta name="theme-color" content="#0b1017">
-  <meta name="description" content="Watch Meridianscar Online’s new 3D Dev Village on PC and mobile, or play the live 2D world of Mystic Journey on BYOND.">
-  <link rel="canonical" href="https://meridianscar.com/">
-  <meta property="og:title" content="Meridianscar Online · Choose Your Era">
-  <meta property="og:description" content="Preview the 3D rebuild, or step back 20 years and play Legacy MJ.">
-  <meta property="og:image" content="https://meridianscar.com/preview3d/village.webp">
-  <meta property="og:url" content="https://meridianscar.com/">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="assets/art/meridianscar/mso-icon-64.png">
-  <link rel="apple-touch-icon" href="assets/art/meridianscar/apple-touch-icon.png">
-  <script>
-    // Preserve old BYOND bookmarks, including nested atlas and handbook routes.
-    function openOriginalSection() {
-      const { hash, search } = location;
-      if (hash && !/^#(portals|gameplay3d|screens3d)(:~:|$)/.test(hash) && !hash.startsWith('#:~:')) {
-        location.replace('legacy.html' + search + hash);
-      }
-    }
-    openOriginalSection();
-    window.addEventListener('hashchange', openOriginalSection);
-  </script>
-  <link rel="stylesheet" href="preview3d/portal.css">
-  <script defer src="preview3d/portal.js"></script>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridianscar Online · Choose your era</title>
+<meta name="description" content="See the 3D Meridianscar Online development village or revisit Legacy MJ, the original pixel-art MMORPG on BYOND.">
+<meta name="theme-color" content="#0b131e">
+<link rel="canonical" href="https://meridianscar.com/">
+<link rel="icon" href="assets/art/meridianscar/mso-icon-64.png">
+<link rel="apple-touch-icon" href="assets/art/meridianscar/apple-touch-icon.png">
+<meta property="og:title" content="Meridianscar Online · Choose your era">
+<meta property="og:image" content="https://meridianscar.com/showcase/frames/vbrand.webp">
+<meta property="og:description" content="Meet the new Vanguard and Arcanist, or follow the old road home.">
+<script>
+  // Keep historic guide links and the two previous preview bookmarks.
+  function routeBookmark() {
+    const {search,hash} = location;
+    if (!hash || /^#portals(:~:|$)/.test(hash) || hash.startsWith('#:~:')) return;
+    const dest = /^#(screens3d|gameplay3d)(:~:|$)/.test(hash) ? 'web.html' : 'legacy.html';
+    location.replace(dest + search + hash);
+  }
+  routeBookmark();
+  window.addEventListener('hashchange',routeBookmark);
+</script>
+<link rel="stylesheet" href="showcase/steel.css">
+<script defer src="showcase/nav.js"></script>
 </head>
-<body id="portals">
-  <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <symbol id="playIcon" viewBox="0 0 24 24"><path d="M6 4.7a1.1 1.1 0 0 1 1.7-.9l12 7.3a1.1 1.1 0 0 1 0 1.8l-12 7.3a1.1 1.1 0 0 1-1.7-.9z" fill="currentColor" stroke="none"/></symbol>
-      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-      <symbol id="desktop" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></symbol>
-      <symbol id="mobile" viewBox="0 0 24 24"><rect x="1" y="5.5" width="22" height="13" rx="2.4"/><path d="M19.5 10v4"/></symbol>
-      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
-      <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
-      <symbol id="chat" viewBox="0 0 24 24"><path d="M3 3h13v12H9l-4 3v-3H2V3zM8 19h7l4 3v-3h3V8h-3M6 7h6M6 11h3"/></symbol>
-      <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2Q8 5 3 5v6q1 7 9 11 8-4 9-11V5q-5 0-9-3Z"/><path d="m8 11 3 3 5-6"/></symbol>
-      <symbol id="hud" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
-      <symbol id="devices" viewBox="0 0 24 24"><path d="M12 17H2V4h18v4M9 17v4M5 21h7"/><rect x="15" y="10" width="7" height="11" rx="1.5"/><path d="M18.4 18.5h.2"/></symbol>
-      <symbol id="discord" viewBox="0 0 24 24">
-        <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M8.4 3.4q-3 .4-5 1.7Q0 10 .7 17.4q2.8 2.3 6.2 3l1.5-2.2-2-1 .5-.5Q12 19 17 16.7l.5.5-2 1 1.5 2.2q3.5-.7 6.3-3Q24 10 20.6 5q-2.1-1.1-5-1.6l-.8 1.5q-2.8-.4-5.6 0zM10.2 12.6a2 2.4 0 1 1-4 0 2 2.4 0 0 1 4 0m7.6 0a2 2.4 0 1 1-4 0 2 2.4 0 0 1 4 0"/>
-      </symbol>
-    </defs>
-  </svg>
-
-  <header>
-    <div class="wrap mast">
-      <a class="wordmark" href="#portals">
-        <img src="assets/art/meridianscar/apple-touch-icon.png" alt="" width="52" height="52">
-        <span>Meridianscar<small>Online</small></span>
-      </a>
-      <nav aria-label="Explore">
-        <a href="#portals" aria-current="location">Portals</a>
-        <a href="#gameplay3d">Gameplay</a>
-        <a href="#screens3d">Screenshots</a>
-      </nav>
-      <a class="discord" href="https://discord.gg/rsh4f2ZaR" rel="noopener noreferrer" target="_blank">
-        <svg aria-hidden="true"><use href="#discord"/></svg>Join Discord
-      </a>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <h1><span class="filigree" aria-hidden="true"></span>Choose Your Era<span class="filigree" aria-hidden="true"></span></h1>
-    <div class="gates">
-      <a class="gate modern" href="#gameplay3d">
-        <img src="preview3d/village.webp" width="1280" height="840" fetchpriority="high" alt="">
-        <span class="status">In development</span>
-        <div class="details">
-          <p class="era">3D web rebuild</p>
-          <h2>Meridianscar Online</h2>
-          <p class="intro">Preview the new 3D world on PC and mobile.</p>
-          <span class="cta"><svg aria-hidden="true"><use href="#playIcon"/></svg>Watch gameplay</span>
-        </div>
-      </a>
-      <a class="gate classic" href="legacy.html">
-        <img src="assets/field/599/loriel-company.webp" width="768" height="352" fetchpriority="high" alt="">
-        <span class="status">Live now</span>
-        <div class="details">
-          <p class="era">Legacy MJ <b>·</b> 20 years in the past</p>
-          <h2>Mystic Journey</h2>
-          <p class="intro">Play the original 2D Meridianscar Online on BYOND.</p>
-          <span class="cta">Play Legacy MJ<svg aria-hidden="true"><use href="#arrow"/></svg></span>
-        </div>
-      </a>
-    </div>
-
-    <section id="gameplay3d" aria-labelledby="videoTitle">
-      <div class="section-title">
-        <h2 id="videoTitle">Dev Village Gameplay</h2>
-        <span class="rule" aria-hidden="true"></span>
-        <span class="duration"><svg aria-hidden="true"><use href="#playIcon"/></svg>00:34</span>
-      </div>
-      <p class="banner">Early Dev Test Village · Placeholder Low-Poly Art · Running Live on PC &amp; Mobile</p>
-      <div class="player">
-        <video width="1920" height="708" controls playsinline preload="metadata" poster="preview3d/dev-village-poster.webp" aria-label="Meridianscar Online 3D Dev Village gameplay recording">
-          <source src="preview3d/dev-village-preview.mp4" type="video/mp4">
-          <a href="preview3d/dev-village-preview.mp4">Watch the gameplay recording (MP4)</a>
-        </video>
-        <button type="button" class="play" aria-label="Play Dev Village gameplay" hidden><svg aria-hidden="true"><use href="#playIcon"/></svg></button>
-      </div>
-      <ul class="features">
-        <li><svg aria-hidden="true"><use href="#devices"/></svg><div><h3>Cross-platform 3D</h3><p>PC browser and installable mobile web app (PWA).</p></div></li>
-        <li><svg aria-hidden="true"><use href="#hud"/></svg><div><h3>Reimagined HUD</h3><p>Mystic Journey’s familiar hotbar, adapted for mouse and touch.</p></div></li>
-        <li><svg aria-hidden="true"><use href="#shield"/></svg><div><h3>Server authority</h3><p>The server validates movement, combat and the economy.</p></div></li>
-        <li><svg aria-hidden="true"><use href="#chat"/></svg><div><h3>Multilingual chat</h3><p>Automatic translation across 10 languages.</p></div></li>
-      </ul>
-    </section>
-
-    <section id="screens3d" aria-labelledby="screenTitle">
-      <div class="section-title">
-        <h2 id="screenTitle">Screenshots</h2>
-        <span class="rule" aria-hidden="true"></span>
-      </div>
-      <div class="gallery">
-        <a href="preview3d/desktop-render.webp">
-          <div class="shot"><img src="preview3d/desktop-render.webp" loading="lazy" width="1600" height="950" alt="Amber in the plaza with the PC hotbar, inventory and chat."></div>
-          <h3><svg aria-hidden="true"><use href="#desktop"/></svg><span>Desktop 3D Unified HUD</span><svg aria-hidden="true"><use href="#expand"/></svg></h3>
-        </a>
-        <a href="preview3d/mobile-render.webp">
-          <div class="shot"><img src="preview3d/mobile-render.webp" loading="lazy" width="1830" height="824" alt="The same village with thumb buttons and a compact landscape hotbar."></div>
-          <h3><svg aria-hidden="true"><use href="#mobile"/></svg><span>Mobile Landscape Touch Controls</span><svg aria-hidden="true"><use href="#expand"/></svg></h3>
-        </a>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap">
-    <span>Meridianscar Online</span>
-    <a href="players_guide/index.html">Legacy Player’s Guide</a>
-    <a href="#portals">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  </footer>
-
-  <dialog aria-labelledby="imageTitle">
-    <div class="tools">
-      <h2 id="imageTitle"></h2>
-      <button type="button" aria-label="Previous screenshot" data-step="-1"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      <button type="button" aria-label="Next screenshot" data-step="1"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      <button type="button" aria-label="Close screenshot" class="close" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
-    </div>
-    <div class="pan">
-      <button class="magnify" type="button" aria-label="Zoom in" aria-pressed="false">
-        <img alt="">
-      </button>
-    </div>
-  </dialog>
-</body>
-</html>
+<body class="portal" id="portals">
+<header class="bar"><div class="barin">
+  <a class="brand" href="index.html"><img src="assets/art/meridianscar/apple-touch-icon.png" width="51" height="51" alt=""><span>Meridianscar<small>Online</small></span></a>
+  <nav id="navigation" aria-label="Main">
+    <a href="index.html" aria-current="page">Portal</a>
+    <a href="web.html#screens3d">Hero gallery</a>
+    <a href="web.html#gameplay3d">Development</a>
+    <a href="web.html#roadmap">Roadmap</a>
+  </nav>
+  <a class="donate" href="web.html#creation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.6 12.4C-2.6 5.6 6-1 12 5.7 18-1 26.6 5.6 20.4 12.4Z"/></svg>Donate<span> to Creation</span></a>
+  <button class="hamburger" type="button" aria-expanded="false" aria-label="Menu" aria-controls="navigation"><i></i></button>
+</div></header>
+<main class="chooser">
+ <div class="intro">
+  <div class="ornament" aria-hidden="true"><i></i></div>
+  <h1>Choose your era</h1>
+  <p>One world, twenty years apart.</p>
+ </div>
+ <div class="worlds">
+  <a class="gate new" href="web.html">
+   <div class="portrait"><img src="showcase/frames/vbrand.webp" alt="The Vanguard holds a molten blade and a gilded shield in Dev Village." fetchpriority="high"></div>
+   <span class="badge">In development</span>
+   <div class="gatebody">
+    <div class="insignia"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 3 36 9V21Q35 33 22 40Q9 33 8 21V9Z M22 3V40 M9 10L22 16 35 10"/><path d="M22 10 26 21 22 30 18 21Z" fill="currentColor"/></svg></div>
+    <div class="realm">3D Web MSO</div>
+    <h2>Meridianscar Online</h2>
+    <p>Meet the heroes of the 3D rebuild and see real-time combat on desktop and mobile.</p>
+    <span class="enter">Explore the 3D preview <b aria-hidden="true">→</b></span>
+   </div>
+  </a>
+  <a class="gate classic" href="legacy.html">
+   <div class="portrait"><img src="showcase/fountain-party.webp" alt="Pixel adventurers gather around the stone fountain." fetchpriority="high"></div>
+   <span class="badge">Legacy MJ / MSO</span>
+   <div class="gatebody">
+    <div class="insignia"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="m10 37 7-7M27 30l7 7M9 27l8 9m10 0 8-9M17 32l19-19V6h-7L12 26m4-9-8-5V6h7l6 7M22 26l6 6 4-6-5-5M22 21 34 9M9 9l9 9"/></svg></div>
+    <div class="realm">Classic BYOND edition</div>
+    <h2>Meridianscar Classic</h2>
+    <p>Find your calling in the original pixel world and follow the old roads into the ruins.</p>
+    <span class="enter">Visit the classic site <b aria-hidden="true">→</b></span>
+   </div>
+  </a>
+ </div>
+</main>
+<footer class="colophon"><span>Meridianscar Online</span><i aria-hidden="true"></i><span>A solo-funded indie MMORPG</span></footer>
+</body></html>

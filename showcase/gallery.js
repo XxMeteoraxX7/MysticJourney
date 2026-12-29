@@ -99,26 +99,32 @@
   }));
 
   const services = {
-    cashApp: [/^[A-Za-z0-9]{1,20}$/, 'https://cash.app/$'],
-    payPal: [/^[A-Za-z0-9]{1,20}$/, 'https://paypal.me/'],
-    venmo: [/^[A-Za-z0-9][A-Za-z0-9_-]{0,29}$/, 'https://venmo.com/u/']
+    cashApp: /^https:\/\/cash\.app\/(\$[A-Za-z0-9]{1,20})$/,
+    payPal: /^https:\/\/(?:www\.)?paypal\.me\/([A-Za-z0-9]{1,20})$/,
+    venmo: /^https:\/\/venmo\.com\/code\?user_id=[1-9][0-9]{0,19}&created=[0-9]{10}$/
   };
   let count=0;
   document.querySelectorAll('[data-option]').forEach(row=>{
     const key=row.dataset.option;
-    const recipient=(window.creationRecipients||{})[key];
-    const [valid,url]=services[key];
-    if(typeof recipient!=='string'||!valid.test(recipient)||/^(?:example|placeholder|yourhandle|todo|changeme)$/i.test(recipient))return;
+    const link=(window.creationRecipients||{})[key];
+    const rule=services[key];
+    if(typeof link!=='string'||!(rule instanceof RegExp))return;
+    const match=rule.exec(link);
+    if(!match||match[0]!==link)return;
     const go=document.createElement('a');
-    go.href=url+encodeURIComponent(recipient);
+    go.href=link;
     go.target='_blank';
     go.rel='noopener noreferrer';
-    go.textContent=row.firstChild.textContent.trim();
+    const provider=row.firstChild.textContent.trim();
+    go.textContent=provider;
     const label=document.createElement('small');
-    label.textContent=recipient;
+    label.textContent=match[1]||'Open profile';
+    go.setAttribute('aria-label',provider+' · '+label.textContent+' (opens in a new tab)');
     go.appendChild(label);
     row.replaceWith(go);
     count++;
   });
-  if(count)byId('availability').textContent='Confirm the recipient on the payment service before sending a donation.';
+  byId('availability').textContent=count
+    ? 'Confirm the recipient on the payment service before sending a donation.'
+    : 'Donation links are temporarily unavailable.';
 })();

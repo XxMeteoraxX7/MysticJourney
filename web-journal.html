@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Development log · Web MSO</title>
+  <meta name="description" content="Review all 18 milestones from v0.6.0 to the unsealed v0.23.0 candidate, earlier images and six playtest recordings.">
+  <meta name="theme-color" content="#090f19">
+  <link rel="canonical" href="https://meridianscar.com/web-journal.html">
+  <meta property="og:title" content="Development log · Meridianscar Online">
+  <meta property="og:description" content="Review all 18 milestones from v0.6.0 to the unsealed v0.23.0 candidate, earlier images and six playtest recordings.">
+  <meta property="og:image" content="https://meridianscar.com/showcase/keystone/frames/vanguard-courtyard-desktop.webp">
+  <link rel="icon" href="assets/art/meridianscar/mso-icon-64.png">
+  <link rel="stylesheet" href="showcase/keystone/site.css">
+
+  <script defer src="showcase/keystone/site.js"></script>
+  <noscript><style>
+    .panel + .panel { margin-top:44px }
+    .mode, .expand, .switcher, .menu-toggle {display:none}
+    @media(max-width:960px) {
+      .topbar {position:static} .bar-inner {flex-wrap:wrap;height:auto;padding:10px 0;gap:10px}
+      #primary {display:flex;position:static;width:100%;order:3;padding:0;flex-wrap:wrap;gap:2px 18px;box-shadow:none}
+      #primary a {height:35px;font-size:14px}
+    }
+  </style></noscript>
+</head>
+<body id="top" class="page-journal">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="bar-inner">
+    <a class="wordmark" href="web.html"><img src="assets/art/meridianscar/mso-icon-64.png" alt="" width="47" height="47"><span>Meridianscar<small>Online</small></span></a>
+    <nav id="primary" aria-label="Web MSO">
+      <a href="web.html">Overview</a>
+      <a href="web-world.html">World</a>
+      <a href="web-heroes.html">Heroes</a>
+      <a href="web-journal.html" aria-current="page">Dev log</a>
+      <a href="web-roadmap.html">Roadmap</a>
+    </nav>
+    <div class="utility">
+      <a class="portal" href="index.html"><svg class="i door" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10a7 7 0 0 1 14 0v11M9 21V11a3 3 0 0 1 6 0v10M12 1v4M4 8h3m10 0h3"/></svg> Portal</a>
+      <a class="donate" aria-label="Community support" href="web-roadmap.html#creation"><svg class="i heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-2 6 6-.8 12 6 18-.8 26 6 20.2 13Z"/></svg> <span>Support</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-controls="primary" aria-expanded="false"><svg class="i menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="banner journal"><div class="wrap"><div class="kicker">Keystone milestones</div>
+<h1>Development log</h1>
+<p>A record of the private builds, from the first walkable square to the Western Quarter. The latest sealed version is v0.22.0.</p>
+<nav class="choices" aria-label="Page sections"><a href="#gameplay3d" data-to="gameplay3d">Milestones</a><a href="#archive" data-to="archive">Early gallery</a><a href="#films" data-to="films">Playtest films</a></nav>
+</div>
+</div>
+<div class="wrap body"><section id="gameplay3d" data-pane class="panel active" aria-label="Gameplay3D">
+<div class="log-grid"><div class="timeline"><details class="era"><summary><span>v0.6.0 – v0.11.0</span><strong>A village takes shape</strong><svg class="i down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<article><span>v0.6.0</span><div><h3>The compass plaza</h3>
+<p>The first village route linked the compass plaza to three combat chambers. Opening a bag, bank or smithing window left the world running behind it.</p>
+</div>
+</article>
+<article><span>v0.7.0</span><div><h3>Tighter turns and quicker stops</h3>
+<p>Heroes picked up speed and changed direction more quickly. The camera began pulling in under roofs and awnings to keep the action in sight.</p>
+</div>
+</article>
+<article><span>v0.8.0</span><div><h3>A running start</h3>
+<p>Sprinting and free jumps opened up new routes through town. Jumping in a trial still costs Poise, so landing well matters in a fight.</p>
+</div>
+</article>
+<article><span>v0.9.0</span><div><h3>Two ways to fight</h3>
+<p>Each class gained five techniques and a directional dodge. A practice target in the yard gave both classes a place to test their timing.</p>
+</div>
+</article>
+<article><span>v0.10.0</span><div><h3>From workshop to battlefield</h3>
+<p>Six equipment slots, twelve recipes and six infusions connected the smith’s workbench to combat. The equipment sheet made it easier to compare a new piece with the one already worn.</p>
+</div>
+</article>
+<article><span>v0.11.0</span><div><h3>Light on the water</h3>
+<p>Wind stirred the foliage and the water caught the light. Across town, changes to armor, weapons and runes made upgrades visible on the hero.</p>
+</div>
+</article>
+</details>
+<details class="era"><summary><span>v0.12.0 – v0.16.0</span><strong>Heroes, markets and mines</strong><svg class="i down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<article><span>v0.12.0</span><div><h3>Tempest × Sanctuary</h3>
+<p>The bespoke 3D art pipeline brought the male Vanguard and Arcanist to life. Gunmetal, antique gold and indigo helped distinguish the two heroes at a distance, even in motion.</p>
+</div>
+</article>
+<article><span>v0.13.0-R3</span><div><h3>A street through the market</h3>
+<p>Two rows of stalls framed a new market street. The Arcanist’s prism scepter also got a closer fit for running and casting.</p>
+</div>
+</article>
+<article><span>v0.14.0</span><div><h3>Survey Court</h3>
+<p>A new court took shape in the southeast. The Village Elder joined the cast, alongside new models for gathering and the trials.</p>
+</div>
+</article>
+<article><span>v0.15.0</span><div><h3>The waterfront and Bronze Trial Hall</h3>
+<p>The Ferryman took up a post by the southwest waterfront. Beneath the new vaulted ceilings, the Bronze encounter gained its Ash Bandit model.</p>
+</div>
+</article>
+<article><span>v0.16.0</span><div><h3>The road to Emberdeep</h3>
+<p>The eastern road opened toward Reedwick Outskirts, Millrace Culvert and Emberdeep Mine. A six-metre bridge joined the route, and both classes gained fitted gathering tools.</p>
+</div>
+</article>
+</details>
+<details class="era"><summary><span>v0.17.0 – v0.19.1</span><strong>Movement and equipment</strong><svg class="i down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<article><span>v0.17.0</span><div><h3>A different silhouette</h3>
+<p>Both classes gained controls for body proportions. Weapon trails followed the actual swing, with camera and grip checks across nine builds.</p>
+</div>
+</article>
+<article><span>v0.18.0</span><div><h3>Tools that fit the task</h3>
+<p>The hatchet and pick were resized for gathering. The renderer also began reusing shadows and grouping static scenery to reduce repeated work.</p>
+</div>
+</article>
+<article><span>v0.19.1</span><div><h3>Stronger grips and stonework</h3>
+<p>The Arcanist’s hands were rebuilt for a more natural grip. In the halls, stone ribs met their piers and windows sat deeper in the walls.</p>
+</div>
+</article>
+</details>
+<details class="era" open><summary><span>v0.20.0 – v0.23.0</span><strong>Character creation and the Western Quarter</strong><svg class="i down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<article><span>v0.20.0</span><div><h3>Four slots, four stories</h3>
+<p>The creator introduced a four-step path through Body, Build, Class and Colors/Name. Each saved hero kept separate gear, experience and trial progress across visits.</p>
+</div>
+</article>
+<article><span>v0.21.0</span><div><h3>Two heroes, one encounter</h3>
+<p>Two players could share the courtyard and fight the same opponent in Bronze Trial Hall. The roster began showing each hero’s equipped gear and saved dyes.</p>
+</div>
+</article>
+<article><span>v0.22.0</span><div><h3>The Western Quarter</h3>
+<p>Female Vanguard and Arcanist models joined the male heroes in character previews and play. The western lane opened onto workshops, a bell shrine and a stone court, with 30 new pieces of scenery.</p>
+</div>
+</article>
+<article><span>v0.23.0</span><div><h3>In review · A question of scale</h3>
+<p>This unsealed candidate adjusts nine village props and three passages to fit the heroes. It also refines Vanguard gauntlets, keeps labels clear of the HUD and fixes a startup cache issue.</p>
+</div>
+</article>
+</details>
+</div>
+ <aside class="side-note"><div class="kicker">From the archive</div>
+<h2>Two heroes in Bronze</h2>
+<figure class="capture" data-shot="coop" data-version="v0.21.0">
+<div class="image-rail">
+<a class="frame" href="showcase/keystone/frames/coop-desktop.webp" aria-label="Enlarge Co-op trial">
+   <picture><source media="(max-width: 720px)" srcset="showcase/keystone/frames/coop-touch.webp" width="1600" height="720">
+   <img src="showcase/keystone/frames/coop-desktop.webp" alt="Two players facing the sentinel with its sweep warning visible." loading="eager" width="1440" height="900"></picture>
+ </a></div>
+ <figcaption>
+<span class="frame-id"><span>v0.21.0</span> <b>Co-op trial</b></span>
+<span class="mode" role="group" aria-label="Capture viewport"><button data-mode="desktop"><svg class="i screen" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v13H2ZM8 21h8m-4-4v4"/></svg>Desktop</button>
+<button data-mode="touch"><svg class="i touch" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h20v13H2ZM18.5 11v3"/></svg>Mobile</button>
+</span>
+  <button class="expand" aria-label="Enlarge frame"><svg class="i zoom" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+ </figcaption>
+</figure>
+<p>One attack, two players. In this test, the Arcanist and Vanguard see the same sweep coming and each has to move.</p>
+<a class="textlink" href="#films">Watch gameplay <svg class="i east" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></aside></div>
+</section>
+<section id="archive" data-pane class="panel" aria-label="Archive">
+<div class="archive"><div class="kicker">Development archive</div>
+<h2>From the first courtyard</h2>
+ <p>Prototype to v0.12.0</p>
+<p>These original studies and earlier playtests show how the village changed. Select a title to open the original file.</p>
+<details class="era historical"><summary><em>Prototype</em><span>The first test city</span><small>14 images</small><svg class="i down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<p>The movement course, Trial Halls and forge began as separate spaces. The first village joined them on one walkable route.</p>
+<div class="old-links">
+<a href="showcase/frames/proto-1.webp">The first movement yard <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-2.webp">The hall sentinel <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-3.webp">The entry hall <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-4.webp">The vault course <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-5.webp">Village operations <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-6.webp">The original forge <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-7.webp">The unified village <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-8.webp">Character overview <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-9.webp">Skill tree <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-10.webp">Spellbook <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-11.webp">Gear and bag <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-12.webp">Equipped items <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-13.webp">Recipe book <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-14.webp">The first atlas <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+</details>
+<details class="era historical"><summary><em>Movement</em><span>A village on foot</span><small>8 images</small><svg class="i down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<p>A wider view, a new atlas and landable obstacles changed how players found their way around the plaza.</p>
+<div class="old-links">
+<a href="showcase/frames/proto-15.webp">The market road <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-16.webp">Choosing a trial <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-17.webp">Ability cards <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-18.webp">The village atlas <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-19.webp">At the fishing pool <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-20.webp">Gathering ore <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-21.webp">Working the forge <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/proto-22.webp">Standing on the rail <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+</details>
+<details class="era historical"><summary><em>v0.9.0</em><span>Combat takes shape</span><small>7 images</small><svg class="i down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<p>The training dummy made damage and timing visible. The halls put dodging, parrying and casting to the test.</p>
+<div class="old-links">
+<a href="showcase/frames/9-dummy.webp">Practice dummy <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/9-dodge.webp">Dodge <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/9-parry.webp">Parry <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/9-volley.webp">Volley <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/9-trial.webp">Hall sentinel <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/9-timber.webp">Chopped timber <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/9-mobile.webp">Combat on touch <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+</details>
+<details class="era historical"><summary><em>v0.10.0</em><span>From ore to impact</span><small>11 images</small><svg class="i down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<p>The same blade can be crafted, tempered, enchanted and tested against the dummy. Look for the change in damage after the upgrades.</p>
+<div class="old-links">
+<a href="showcase/frames/10-merchant.webp">Outfitter <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/10-compare.webp">Stat comparison <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/10-forge.webp">Forge recipes <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/10-temper3.webp">Temper +3 <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/10-temper5.webp">Temper +5 <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/10-enchant.webp">Infusion <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/10-character.webp">Equipped gear <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/10-before.webp">Dummy before upgrades <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/10-after.webp">Dummy after upgrades <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/10-mobilevendor.webp">Mobile outfitter <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/10-mobilehero.webp">Mobile hero sheet <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+</details>
+<details class="era historical"><summary><em>v0.11.0</em><span>Light, water and magic</span><small>15 images</small><svg class="i down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<p>Follow the sunlight from the market to the pond, then compare the torchlight in Bronze, Jade and Crown Hall.</p>
+<div class="old-links">
+<a href="showcase/frames/11-plaza.webp">Sunlit plaza <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/11-street.webp">Forge street <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/11-grove.webp">The gathering grove <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/11-starter.webp">Starter equipment <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/11-forged.webp">Forged equipment <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/11-arcane.webp">Spell ribbons <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/11-bronze.webp">Bronze Hall <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/11-parry.webp">Parry flash <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/11-sentinel.webp">Hall sentinel <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/11-jade.webp">Jade Hall <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/11-jadeguard.webp">Jade guard <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/11-crown.webp">Crown Hall <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/11-crownguard.webp">Crown guard <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/11-low.webp">Reduced detail <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/11-mobile.webp">Touch layout <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+</details>
+<details class="era historical"><summary><em>v0.12.0</em><span>Heroes in motion</span><small>9 images</small><svg class="i down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<p>The Vanguard and Arcanist now move on animated skeletons. Weapons attach directly to hand bones, so you can follow the grip from idle stance to impact.</p>
+<div class="old-links">
+<a href="showcase/frames/vbrand.webp">Searing Brand <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/vfront.webp">Vanguard · Front <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/vback.webp">Vanguard · Back <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/slash.webp">Bronze Hall · Slash <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/parry.webp">Bronze Hall · Parry <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/afront.webp">Arcanist · Front <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/aback.webp">Arcanist · Back <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/cast.webp">Volley <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+<a href="showcase/frames/mobile.webp">Landscape controls <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
+</details>
+<div class="kicker historic-kicker">Step 4B &nbsp; / &nbsp; v0.12.0</div>
+<h2>Heroes of Dev Village</h2>
+<p>In-engine WebGL captures</p>
+<div class="hero-index"><article>
+<a class="textlink" href="showcase/frames/vbrand.webp">Searing Brand <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a><p>A forged blade at +5. Heat runs along the edge of the weapon and stops at the grip.</p>
+</article>
+<article>
+<a class="textlink" href="showcase/frames/vfront.webp">Vanguard · Front <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a><p>The sword follows the right hand. The shield sits on the left forearm.</p>
+</article>
+<article>
+<a class="textlink" href="showcase/frames/vback.webp">Vanguard · Back <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a><p>A view across the cape toward the Trial Gates.</p>
+</article>
+<article>
+<a class="textlink" href="showcase/frames/slash.webp">Bronze Hall · Slash <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a><p>The Vanguard lands a finishing blow under the torches of Bronze Hall.</p>
+</article>
+<article>
+<a class="textlink" href="showcase/frames/parry.webp">Bronze Hall · Parry <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a><p>A well-timed guard breaks the sentinel’s Poise and leaves an opening.</p>
+</article>
+<article>
+<a class="textlink" href="showcase/frames/afront.webp">Arcanist · Front <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a><p>A crystal sits inside the open crown of the runic staff.</p>
+</article>
+<article>
+<a class="textlink" href="showcase/frames/aback.webp">Arcanist · Back <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a><p>The Arcanist carries the staff past the right shoulder, clear of the coat.</p>
+</article>
+<article>
+<a class="textlink" href="showcase/frames/cast.webp">Volley <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a><p>The staff sweeps overhead as spell ribbons converge on the practice dummy.</p>
+</article>
+<article>
+<a class="textlink" href="showcase/frames/mobile.webp">Landscape controls <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a><p>A 915 × 412 browser viewport at 2× device pixel ratio, with the Mobile preset and touch controls.</p>
+</article>
+</div>
+</div>
+</section>
+<section id="films" data-pane class="panel" aria-label="Films">
+<div class="film-block"><div class="kicker">Playtest recordings</div>
+<div class="heading"><h2>Earlier builds in motion</h2>
+<small>Six silent clips · 7 min 18 sec</small></div>
+<div class="cinema">
+  <div class="screen">
+  <video controls playsinline preload="none" poster="showcase/clips/01.webp" aria-label="From Bronze Hall to the plaza" src="showcase/clips/01.mp4"></video>
+  <h3 id="film-title">From Bronze Hall to the plaza</h3>
+<p id="film-summary">Leave the trial hall, follow the path to the fishing pond and check the forge.</p>
+  <a id="film-file" href="showcase/clips/01.mp4">Open MP4 file</a></div>
+  <div class="playlist">
+<a class="film" href="showcase/clips/01.mp4" data-summary="Leave the trial hall, follow the path to the fishing pond and check the forge."><img src="showcase/clips/01.webp" loading="lazy" alt="" width="1280" height="470"><span>From Bronze Hall to the plaza</span><time>0:34</time></a>
+<a class="film" href="showcase/clips/02.mp4" data-summary="Gather supplies, work at the forge and face the sentinels in Bronze, Jade and Crown Hall."><img src="showcase/clips/02.webp" loading="lazy" alt="" width="1280" height="470"><span>A gathering run and three trials</span><time>2:30</time></a>
+<a class="film" href="showcase/clips/03.mp4" data-summary="See the skill tree, spellbook, gear, recipes, map and controls over the village."><img src="showcase/clips/03.webp" loading="lazy" alt="" width="1280" height="470"><span>Inside the village menus</span><time>1:03</time></a>
+<a class="film" href="showcase/clips/04.mp4" data-summary="Try the practice rails, harvest materials and take a forged blade into the trials."><img src="showcase/clips/04.webp" loading="lazy" alt="" width="1280" height="454"><span>From the training yard to Crown Hall</span><time>2:54</time></a>
+<a class="film" href="showcase/clips/05.mp4" data-summary="Follow a short run from the compass across the market and back."><img src="showcase/clips/05.webp" loading="lazy" alt="" width="1280" height="454"><span>A sprint through the plaza</span><time>0:08</time></a>
+<a class="film" href="showcase/clips/06.mp4" data-summary="Approach the slope from the side, jump up the ledge and look back toward the training rails."><img src="showcase/clips/06.webp" loading="lazy" alt="" width="1280" height="454"><span>Testing the ramp</span><time>0:10</time></a></div>
+ </div>
+</div>
+</section>
+</div>
+</main>
+<footer><div class="wrap feet">
+  <a href="index.html"><svg class="i west" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m6 6-6-6 6-6"/></svg> Return to Portal</a>
+  <span>Meridianscar Online <i>◆</i> A solo-funded indie MMORPG</span>
+  <a href="#top">Back to top <svg class="i up" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></a>
+</div>
+</footer>
+<dialog id="enlarged" aria-label="Full gameplay frame">
+ <div class="dialog-title"><span></span><a href="#" target="_blank" rel="noopener">Open image <svg class="i link" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a><button aria-label="Close image" autofocus><svg class="i close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</div>
+ <img alt="">
+</dialog>
+</body></html>

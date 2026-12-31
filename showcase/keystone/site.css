@@ -355,3 +355,34 @@ summary .i{margin-left:auto;color:var(--gold)}
  .feet span{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Sealed village updates */
+.dispatch{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:clamp(20px,4vw,65px);padding-block:38px;margin-bottom:44px;border-top:var(--hair)}
+.dispatch p{margin:14px 0 20px;color:#c4d0df}
+.dispatch-links{display:flex;gap:14px 22px;flex-wrap:wrap}
+.field-preview{padding:5px;border:1px solid #ad976d99;background:#112033;border-radius:6px}
+.field-preview:hover{border-color:var(--gold)}
+.field-preview img{width:100%;height:auto}
+.timeline article p+p{margin-top:11px}
+.era .textlink{margin-top:18px}
+.new-seal time{display:block;color:var(--sea);font-size:13px;margin:0 0 10px}
+.era article.new-seal:before{background:var(--sea)}
+.timeline .chronology{font-size:13px;margin:0 12px 12px 30px;color:var(--pale)}
+.phases li:nth-child(n+4):nth-child(-n+7) b{color:var(--sea)}
+.phases li:nth-child(8) b{color:var(--gold)}
+.playlist .kicker{margin:10px 0}
+.playlist .film+.kicker{margin-top:25px}
+#village-26 .caption{min-height:6.4em}
+#village-26 .expand:after{content:"Full size";font-size:13px}
+@media(max-width:960px){
+ .dispatch{grid-template-columns:1fr;margin-bottom:16px}
+ #village-26 .caption{min-height:0}
+}
+@media(max-width:720px){
+ .page-world .choices{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+ .page-world .choices a{padding:11px 0}
+ .dispatch{padding-block:26px}
+ .timeline .chronology{margin-left:12px}
+}
+.screen .film-note{margin-top:22px;padding-top:15px;border-top:var(--hair);font-size:14px;color:var(--dim)}
+@media(min-width:961px){.cinema .screen{position:sticky;top:calc(var(--bar) + 22px)}}

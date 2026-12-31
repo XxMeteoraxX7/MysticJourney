@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Development log · Web MSO</title>
-  <meta name="description" content="Review all 18 milestones from v0.6.0 to the unsealed v0.23.0 candidate, earlier images and six playtest recordings.">
+  <meta name="description" content="Trace 21 milestones from v0.6.0 through sealed v0.26.0. Explore the original gallery and watch gameplay from earlier private tests.">
   <meta name="theme-color" content="#090f19">
   <link rel="canonical" href="https://meridianscar.com/web-journal.html">
   <meta property="og:title" content="Development log · Meridianscar Online">
-  <meta property="og:description" content="Review all 18 milestones from v0.6.0 to the unsealed v0.23.0 candidate, earlier images and six playtest recordings.">
+  <meta property="og:description" content="Trace 21 milestones from v0.6.0 through sealed v0.26.0. Explore the original gallery and watch gameplay from earlier private tests.">
   <meta property="og:image" content="https://meridianscar.com/showcase/keystone/frames/vanguard-courtyard-desktop.webp">
   <link rel="icon" href="assets/art/meridianscar/mso-icon-64.png">
-  <link rel="stylesheet" href="showcase/keystone/site.css">
+  <link rel="stylesheet" href="showcase/keystone/site.css?v=26">
 
-  <script defer src="showcase/keystone/site.js"></script>
+  <script defer src="showcase/keystone/site.js?v=26"></script>
   <noscript><style>
     .panel + .panel { margin-top:44px }
     .mode, .expand, .switcher, .menu-toggle {display:none}
@@ -46,7 +46,7 @@
 <main id="main">
 <div class="banner journal"><div class="wrap"><div class="kicker">Keystone milestones</div>
 <h1>Development log</h1>
-<p>A record of the private builds, from the first walkable square to the Western Quarter. The latest sealed version is v0.22.0.</p>
+<p>A record of the private builds, from the first walkable square to the Western Quarter. The latest sealed version is v0.26.0.</p>
 <nav class="choices" aria-label="Page sections"><a href="#gameplay3d" data-to="gameplay3d">Milestones</a><a href="#archive" data-to="archive">Early gallery</a><a href="#films" data-to="films">Playtest films</a></nav>
 </div>
 </div>
@@ -113,7 +113,7 @@
 </div>
 </article>
 </details>
-<details class="era" open><summary><span>v0.20.0 – v0.23.0</span><strong>Character creation and the Western Quarter</strong><svg class="i down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<details class="era"><summary><span>v0.20.0 – v0.23.0</span><strong>Character creation and the Western Quarter</strong><svg class="i down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
 <article><span>v0.20.0</span><div><h3>Four slots, four stories</h3>
 <p>The creator introduced a four-step path through Body, Build, Class and Colors/Name. Each saved hero kept separate gear, experience and trial progress across visits.</p>
 </div>
@@ -126,10 +126,24 @@
 <p>Female Vanguard and Arcanist models joined the male heroes in character previews and play. The western lane opened onto workshops, a bell shrine and a stone court, with 30 new pieces of scenery.</p>
 </div>
 </article>
+<p class="chronology">Original review entry below. The scale and reliability update was subsequently sealed as v0.23.0.</p>
 <article><span>v0.23.0</span><div><h3>In review · A question of scale</h3>
 <p>This unsealed candidate adjusts nine village props and three passages to fit the heroes. It also refines Vanguard gauntlets, keeps labels clear of the HUD and fixes a startup cache issue.</p>
 </div>
 </article>
+</details>
+<details class="era" open><summary><span>v0.24.0 – v0.26.0</span><strong>Wilderness, motion and magic</strong><svg class="i down" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<article><span>v0.24.0</span><div><h3>Beyond the square</h3>
+<p>Three wilderness routes opened, with active encounters along the way and a portal home at the end of each route. Enemies keep their own levels. What you wear and how close you get matter in a fight.</p>
+<p>Gathering spots now share three harvests between visitors. Materials stack, the vault holds items as well as gold, and the repair station quotes a price for fixing everything at once.</p></div></article>
+<article><span>v0.25.0</span><div><h3>A different stride</h3>
+<p>Heroes turn, jump, land and dodge with distinct movements. A wounded hero limps, a running hero’s cape lifts, and turning the camera leaves a standing hero in place. Miners lift the pick overhead while woodcutters swing across the trunk.</p></div></article>
+<article class="new-seal"><span>v0.26.0</span><div><h3>Fire, frost and forged steel</h3>
+<time datetime="2026-12-31">Sealed · December 31, 2026</time>
+<p>An Arcanist’s spell begins at the scepter crystal. Rings of light form as the spell charges, then the shot crosses the gap. A hit scatters embers, ice shards, water or wind. Layered GLSL shaders follow the timing of the fight from the first glow to the last spark.</p>
+<p>The blacksmith steadies a hot billet with tongs, swings one-handed and strikes the anvil squarely. The hammer rebounds as the sparks rise.</p>
+<p>Chat notices now stay on separate lines, and the wilderness signs sit clear of the fence. We checked the desktop and landscape touch layouts and tested equipped animations across nine builds for each body. All 121,212 equipment checks passed without a mesh crossing.</p>
+<a class="textlink" href="web-world.html#village-26">Tour the latest build <svg class="i east" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></article>
 </details>
 </div>
  <aside class="side-note"><div class="kicker">From the archive</div>
@@ -280,20 +294,26 @@
 <section id="films" data-pane class="panel" aria-label="Films">
 <div class="film-block"><div class="kicker">Playtest recordings</div>
 <div class="heading"><h2>Earlier builds in motion</h2>
-<small>Six silent clips · 7 min 18 sec</small></div>
+<small>Seven silent films · 8 min 13 sec</small></div>
 <div class="cinema">
   <div class="screen">
-  <video controls playsinline preload="none" poster="showcase/clips/01.webp" aria-label="From Bronze Hall to the plaza" src="showcase/clips/01.mp4"></video>
-  <h3 id="film-title">From Bronze Hall to the plaza</h3>
-<p id="film-summary">Leave the trial hall, follow the path to the fishing pond and check the forge.</p>
-  <a id="film-file" href="showcase/clips/01.mp4">Open MP4 file</a></div>
+  <video controls playsinline preload="none" poster="showcase/keystone/v026/v0.26.0-trial-gates.webp" aria-label="Through the Trial Gates" src="showcase/keystone/v026/v0.26.0-trial-gates.mp4"></video>
+  <h3 id="film-title">Through the Trial Gates</h3>
+  <p id="film-summary">Cross the square with a Vanguard and step into Bronze, Jade and Crown Hall before returning to the village.</p>
+  <a id="film-file" href="showcase/keystone/v026/v0.26.0-trial-gates.mp4">Open MP4 file</a>
+  <p class="film-note">Adam recorded these tests before v0.26.0. Combat levels and gathering rules have changed since filming.</p>
+  </div>
   <div class="playlist">
+<div class="kicker">December 30, 2026</div>
+<a class="film" href="showcase/keystone/v026/v0.26.0-trial-gates.mp4" data-summary="Cross the square with a Vanguard and step into Bronze, Jade and Crown Hall before returning to the village."><img src="showcase/keystone/v026/v0.26.0-trial-gates.webp" loading="lazy" alt="" width="1920" height="686"><span>Through the Trial Gates</span><time>0:26</time></a>
+<a class="film" href="showcase/keystone/v026/v0.26.0-village-gathering.mp4" data-summary="Chop timber under the red leaves, fish at the pond and swing a pick at the ore seam."><img src="showcase/keystone/v026/v0.26.0-village-gathering.webp" loading="lazy" alt="" width="1920" height="686"><span>Gathering around the square</span><time>0:24</time></a>
+<div class="kicker">From the archive</div>
 <a class="film" href="showcase/clips/01.mp4" data-summary="Leave the trial hall, follow the path to the fishing pond and check the forge."><img src="showcase/clips/01.webp" loading="lazy" alt="" width="1280" height="470"><span>From Bronze Hall to the plaza</span><time>0:34</time></a>
 <a class="film" href="showcase/clips/02.mp4" data-summary="Gather supplies, work at the forge and face the sentinels in Bronze, Jade and Crown Hall."><img src="showcase/clips/02.webp" loading="lazy" alt="" width="1280" height="470"><span>A gathering run and three trials</span><time>2:30</time></a>
 <a class="film" href="showcase/clips/03.mp4" data-summary="See the skill tree, spellbook, gear, recipes, map and controls over the village."><img src="showcase/clips/03.webp" loading="lazy" alt="" width="1280" height="470"><span>Inside the village menus</span><time>1:03</time></a>
 <a class="film" href="showcase/clips/04.mp4" data-summary="Try the practice rails, harvest materials and take a forged blade into the trials."><img src="showcase/clips/04.webp" loading="lazy" alt="" width="1280" height="454"><span>From the training yard to Crown Hall</span><time>2:54</time></a>
-<a class="film" href="showcase/clips/05.mp4" data-summary="Follow a short run from the compass across the market and back."><img src="showcase/clips/05.webp" loading="lazy" alt="" width="1280" height="454"><span>A sprint through the plaza</span><time>0:08</time></a>
-<a class="film" href="showcase/clips/06.mp4" data-summary="Approach the slope from the side, jump up the ledge and look back toward the training rails."><img src="showcase/clips/06.webp" loading="lazy" alt="" width="1280" height="454"><span>Testing the ramp</span><time>0:10</time></a></div>
+<a class="film" href="showcase/keystone/v026/v0.26.0-plaza-and-ramp.mp4" data-summary="Follow a short run from the compass across the market and back. Approach the slope from the side, jump up the ledge and look back toward the training rails."><img src="showcase/clips/05.webp" loading="lazy" alt="" width="1280" height="454"><span>A sprint through the plaza · Testing the ramp</span><time>0:23</time></a>
+  </div>
  </div>
 </div>
 </section>

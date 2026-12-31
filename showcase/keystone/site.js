@@ -69,7 +69,10 @@
     const viewport = all('[data-mode]', fig);
     const options = exhibit ? all('[data-key]',exhibit) : [];
     const classes = exhibit ? all('[data-class]',exhibit) : [];
-    let shot = options[0], hero = 'vanguard', override;
+    // The latest tour has five distinct original views, with no synthetic viewport pairs.
+    const originalTour = options[0]?.dataset.file;
+    const initial = () => originalTour && phone.matches ? options.find(b=>b.dataset.key==='touch-landscape') : options[0];
+    let shot = initial(), hero = 'vanguard', override;
     function draw() {
       const mode = override || (phone.matches ? 'touch' : 'desktop');
       let key = shot ? shot.dataset.key : fig.dataset.shot;
@@ -80,15 +83,16 @@
         one('.classes',exhibit).hidden = !specific;
         if (specific) key = key.replace('vanguard',hero);
       }
-      const file = 'showcase/keystone/frames/' + key + '-' + mode + '.webp';
+      const file = shot?.dataset.file || 'showcase/keystone/frames/' + key + '-' + mode + '.webp';
       const alt = shot ? shot.dataset.caption : img.alt;
       if (shot) {
         setActive(options,shot);
         one('.caption',exhibit).textContent = alt;
       }
       setActive(viewport,viewport.find(b => b.dataset.mode === mode));
-      img.width = mode === 'touch' ? 1600 : 1440;
-      img.height = mode === 'touch' ? 720 : 900;
+      const narrow = originalTour ? key === 'touch-landscape' : mode === 'touch';
+      img.width = narrow ? (originalTour ? 1830 : 1600) : 1440;
+      img.height = narrow ? (originalTour ? 824 : 720) : 900;
       img.alt = alt;
       link.href = file;
       link.setAttribute('aria-label','Enlarge ' + label);
@@ -109,9 +113,9 @@
     link.addEventListener('click',enlarge);
     one('.expand',fig).addEventListener('click',enlarge);
     viewport.forEach(b => b.onclick = () => { override = b.dataset.mode; draw(); });
-    options.forEach(b => b.onclick = () => { shot = b; draw(); });
+    options.forEach(b => b.onclick = () => { shot = b; if (originalTour) override = "chosen"; draw(); });
     classes.forEach(b => b.onclick = () => { hero=b.dataset.class; setActive(classes,b); draw(); });
-    phone.addEventListener('change', () => { if (!override) draw(); });
+    phone.addEventListener('change', () => { if (!override) { if (originalTour) shot = initial(); draw(); } });
     // The picture element supplies the right first paint even before scripting.
     draw();
     one('source',picture).remove();
